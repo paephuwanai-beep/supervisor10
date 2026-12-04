@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>KSH SUPERVISOR SYSTEM</title>
   
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%231e3c72' d='M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C71.2 304 0 375.2 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 375.2 376.8 304 269.7 304H178.3zm72.9-41.2l-22.5 78.8c-1.3 4.6-5.5 7.7-10.2 7.7s-8.9-3.2-10.2-7.7l-22.5-78.8c3.1-1.3 6.4-2.1 9.9-2.6L224 285.3l28.2-24.9c3.5.4 6.8 1.3 9.9 2.6z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%23c87a4b' d='M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C71.2 304 0 375.2 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 375.2 376.8 304 269.7 304H178.3zm72.9-41.2l-22.5 78.8c-1.3 4.6-5.5 7.7-10.2 7.7s-8.9-3.2-10.2-7.7l-22.5-78.8c3.1-1.3 6.4-2.1 9.9-2.6L224 285.3l28.2-24.9c3.5.4 6.8 1.3 9.9 2.6z'/%3E%3C/svg%3E">
 
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
@@ -20,344 +20,459 @@
 
   <style>
     :root {
-      --bg-deep: #0f1d24;
-      --bg-mist: #1c333d;
-      --bg-sage: #2e4e58;
-      --glass-surface: rgba(255, 255, 255, 0.08);
-      --glass-surface-hover: rgba(255, 255, 255, 0.13);
-      --glass-card-light: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --accent-amber: #f5b942;
-      --accent-amber-glow: rgba(245, 185, 66, 0.35);
-      --text-light: #f1f5f9;
-      --text-muted-light: #cbd5e1;
-      --primary-color: #16303b;
-      --accent-color: #d97706;
+      --obsidian: #0b0c0e;
+      --charcoal: #141619;
+      --slate-blue: #1e2d3b;
+      --bronze: #c87a4b;
+      --bronze-soft: rgba(200, 122, 75, 0.25);
+      --alabaster: #f7f6f2;
+      --alabaster-card: #ffffff;
+      --ink-dark: #141517;
+      --ink-muted: #646870;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --border-light: rgba(20, 21, 23, 0.09);
     }
 
     * { box-sizing: border-box; }
 
     body {
       font-family: 'Prompt', 'Sarabun', sans-serif;
-      background: radial-gradient(circle at 15% 15%, #3a5f6b 0%, #1d3640 45%, #0c181e 100%);
-      background-attachment: fixed;
-      color: var(--text-light);
+      background-color: var(--alabaster);
+      color: var(--ink-dark);
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
       min-height: 100vh;
-      position: relative;
+      margin: 0;
     }
 
-    /* Environmental Ambient Glow & Mist Motion */
-    body::before, body::after {
-      content: "";
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      z-index: -1;
-      pointer-events: none;
-      animation: ambientFloat 16s ease-in-out infinite alternate;
-    }
-    body::before {
-      width: 45vw; height: 45vw;
-      top: -10%; right: -5%;
-      background: rgba(245, 185, 66, 0.12);
-    }
-    body::after {
-      width: 50vw; height: 50vw;
-      bottom: -15%; left: -10%;
-      background: rgba(56, 189, 248, 0.10);
-      animation-delay: -8s;
-    }
-    @keyframes ambientFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-30px, 25px) scale(1.08); }
+    .font-serif-editorial {
+      font-family: 'Playfair Display', 'Noto Serif Thai', serif;
     }
 
-    /* Cinematic Desktop Hero Header */
-    .app-header {
-      background: linear-gradient(180deg, rgba(15, 29, 36, 0.65) 0%, rgba(15, 29, 36, 0.25) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: #fff;
-      padding: 42px 20px 65px 20px;
-      border-bottom: 1px solid var(--glass-border);
+    /* ============================================================
+       REALISTIC 3D STUDIO & VOLUMETRIC HERO STAGE (DESKTOP)
+       ============================================================ */
+    .cinematic-stage {
       position: relative;
+      background: radial-gradient(circle at 52% 45%, #1d2d3c 0%, #101215 48%, #08090a 100%);
+      color: #f5f5f4;
+      padding: 26px 24px 110px 24px;
       overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .hero-badge {
-      display: inline-flex;
+
+    /* Volumetric Amber & Steel Studio Spotlights (Interactive Parallax) */
+    .volumetric-beam-amber {
+      position: absolute;
+      width: 65vw; height: 65vw;
+      top: -25%; left: -12%;
+      background: radial-gradient(circle, rgba(200, 122, 75, 0.28) 0%, rgba(200, 122, 75, 0.05) 45%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      transform: translate(var(--mx, 0px), var(--my, 0px));
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: pulseGlow 9s ease-in-out infinite alternate;
+    }
+    .volumetric-beam-steel {
+      position: absolute;
+      width: 55vw; height: 55vw;
+      bottom: -20%; right: -8%;
+      background: radial-gradient(circle, rgba(56, 108, 148, 0.32) 0%, rgba(200, 122, 75, 0.14) 45%, transparent 72%);
+      filter: blur(65px);
+      pointer-events: none;
+      transform: translate(calc(var(--mx, 0px) * -1.2), calc(var(--my, 0px) * -1.2));
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.78; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Realistic Floating Dust Motes Canvas */
+    #ambientParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Top Architectural Navigation inside Dark Stage */
+    .top-editorial-bar {
+      max-width: 1160px;
+      margin: 0 auto 42px auto;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
-      color: var(--accent-amber);
-      margin-bottom: 12px;
-      backdrop-filter: blur(8px);
-    }
-    .app-header h2 {
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: -0.5px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-    }
-    .app-header p {
-      color: var(--text-muted-light);
-      font-weight: 300;
-      font-size: 0.98rem;
-    }
-
-    /* Mobile App Top Bar (Only on Mobile) */
-    .mobile-app-bar {
-      display: none;
-    }
-
-    .container-main {
-      max-width: 1140px;
-      margin: -34px auto 40px auto;
-      padding: 0 16px;
+      justify-content: space-between;
       position: relative;
       z-index: 10;
     }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+    }
+    .brand-icon-box {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--bronze);
+    }
 
-    /* Floating Glass Pill Navigation (Desktop) */
+    /* Center Pill Nav matching Assent Mockup */
     .nav-pills {
-      background: rgba(15, 29, 36, 0.65);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: 50px;
-      padding: 6px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--glass-border);
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .nav-pills .nav-link {
-      color: var(--text-muted-light);
-      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 400;
       border-radius: 40px;
-      padding: 11px 16px;
-      font-size: 0.92rem;
+      padding: 8px 18px;
+      font-size: 0.88rem;
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
       border: none;
-      width: 100%;
     }
     .nav-pills .nav-link:hover {
       color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
     }
     .nav-pills .nav-link.active {
-      background: var(--accent-amber);
-      color: #111827;
+      background: #f5f5f4;
+      color: #0b0c0e;
       font-weight: 600;
-      box-shadow: 0 4px 18px var(--accent-amber-glow);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
-    /* Smooth Section Transitions */
-    .section-content {
-      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .btn-bronze-pill {
+      background: linear-gradient(135deg, rgba(200, 122, 75, 0.35), rgba(200, 122, 75, 0.12));
+      border: 1px solid rgba(200, 122, 75, 0.55);
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
     }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+    .btn-bronze-pill:hover {
+      background: var(--bronze);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(200, 122, 75, 0.35);
+    }
+
+    /* Hero Content Grid (Editorial Left + 3D Glass Floating Bento Right) */
+    .hero-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.76rem;
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
+    }
+    .hero-headline {
+      font-size: 3.1rem;
+      line-height: 1.12;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .hero-subtext {
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.96rem;
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-ivory-action {
+      background: #f8f7f4;
+      color: #0b0c0e;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .btn-ivory-action:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.4);
+    }
+
+    /* Right Side Floating 3D Glass Widget Cards (Like "3d to signature" in mockup) */
+    .hero-glass-cluster {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      perspective: 1000px;
+    }
+    .glass-bento-tile {
+      background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: floatCard 6s ease-in-out infinite alternate;
+    }
+    .glass-bento-tile:nth-child(2) { animation-delay: -2s; }
+    .glass-bento-tile:nth-child(3) { animation-delay: -4s; grid-column: span 2; }
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-6px); }
+    }
+    .glass-bento-tile:hover {
+      border-color: rgba(200, 122, 75, 0.65);
+      transform: translateY(-6px) scale(1.01);
+    }
+    .glass-bento-num {
+      font-family: 'Playfair Display', 'Noto Serif Thai', serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .glass-bento-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.65);
+      text-align: right;
+    }
+
+    /* ============================================================
+       MAIN CONTENT CONTAINER (TRANSITIONS INTO ALABASTER CANVAS)
+       ============================================================ */
+    .container-main {
+      max-width: 1160px;
+      margin: -64px auto 60px auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Architectural Stat Strip (98.4% | 3 days | 14. | 62% style from mockup) */
+    .arch-stat-strip {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 50px rgba(11, 12, 14, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .arch-stat-cell {
+      padding: 26px 24px;
+      border-right: 1px solid var(--border-light);
+      position: relative;
+      transition: background 0.3s ease;
+    }
+    .arch-stat-cell:last-child { border-right: none; }
+    .arch-stat-cell:hover { background: #fcfbf9; }
+    .arch-stat-value {
+      font-family: 'Playfair Display', 'Noto Serif Thai', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.05;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .arch-stat-unit {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .arch-stat-caption {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Smooth Section Reveal */
+    .section-content {
+      animation: editorialReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes editorialReveal {
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Soft Glassmorphism Cards */
+    /* Editorial Light Cards (Matching "See the work, not just the result") */
     .custom-card {
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
-      background: rgba(22, 42, 51, 0.62);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      margin-bottom: 22px;
+      background: var(--alabaster-card);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(11, 12, 14, 0.045);
+      margin-bottom: 24px;
       overflow: hidden;
-      color: var(--text-light);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .custom-card:hover {
+      box-shadow: 0 18px 42px rgba(11, 12, 14, 0.075);
     }
     .card-title-bar {
-      background: rgba(255, 255, 255, 0.06);
-      padding: 15px 22px;
+      background: #fbfaf7;
+      padding: 18px 24px;
       font-weight: 600;
-      font-size: 1.05rem;
-      border-bottom: 1px solid var(--glass-border);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
-      color: #fff !important;
+      color: var(--ink-dark) !important;
     }
     .card-title-bar i {
-      margin-right: 10px;
-      font-size: 1.15rem;
-      color: var(--accent-amber);
+      margin-right: 12px;
+      font-size: 1.1rem;
+      color: var(--bronze);
     }
-    .card-body-custom { padding: 20px; }
+    .card-body-custom { padding: 24px; }
 
-    /* Form Controls inside Glass */
+    /* Form Controls */
     .form-label {
       font-weight: 500;
-      font-size: 0.85rem;
-      color: var(--text-muted-light);
+      font-size: 0.84rem;
+      color: #3f434a;
       margin-bottom: 6px;
     }
     .form-control, .form-select {
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      border: 1px solid rgba(20, 21, 23, 0.14);
       padding: 11px 14px;
       font-size: 15px;
-      background-color: rgba(255, 255, 255, 0.92);
-      color: #1e293b;
+      background-color: #fcfbf9;
+      color: var(--ink-dark);
       transition: all 0.25s ease;
     }
     .form-control:focus, .form-select:focus {
-      border-color: var(--accent-amber);
+      border-color: var(--bronze);
       background-color: #fff;
-      box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.25);
+      box-shadow: 0 0 0 4px rgba(200, 122, 75, 0.15);
     }
     .form-control[readonly] {
-      background-color: rgba(226, 232, 240, 0.85);
+      background-color: #f1efe9;
       border-style: dashed;
     }
 
-    /* Select2 Dark-Glass Compatibility */
     .select2-container--bootstrap-5 .select2-selection {
       font-size: 15px !important;
-      border-radius: 14px !important;
-      border-color: rgba(255, 255, 255, 0.2) !important;
-      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-radius: 12px !important;
+      border-color: rgba(20, 21, 23, 0.14) !important;
+      background-color: #fcfbf9 !important;
       min-height: 44px;
       display: flex;
       align-items: center;
     }
-    .select2-dropdown { color: #1e293b; border-radius: 14px; overflow: hidden; }
 
-    /* Stats Inner Container */
+    /* Inner Stats Container */
     .stats-container {
-      background: rgba(15, 29, 36, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #f7f6f2;
+      border: 1px solid var(--border-light);
       border-radius: 16px;
-      padding: 15px;
-      margin-top: 15px;
+      padding: 16px;
+      margin-top: 16px;
     }
     .stat-title {
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--accent-amber) !important;
+      color: var(--bronze) !important;
       margin-bottom: 10px;
       display: block;
     }
-    .stats-container label.small { color: #cbd5e1 !important; }
-
-    /* Dashboard Metric Cards (Cinematic Glass Style) */
-    .dash-card {
-      border-radius: 22px;
-      padding: 22px 20px;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 135px;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dash-card:hover {
-      transform: translateY(-4px);
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-    .dash-card .bg-icon {
-      position: absolute;
-      right: -8px;
-      bottom: -14px;
-      font-size: 5.2rem;
-      opacity: 0.12;
-      color: #fff;
-    }
-    .dash-card .title {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-muted-light);
-      z-index: 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dash-card .value {
-      font-size: 2.5rem;
-      font-weight: 600;
-      line-height: 1.1;
-      z-index: 1;
-      position: relative;
-      margin-top: 8px;
-      color: #fff;
-    }
-    .dash-card .unit { font-size: 0.95rem; font-weight: 400; color: var(--text-muted-light); }
-    .bg-blue-light {
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.22), rgba(255, 255, 255, 0.08));
-      border-color: rgba(245, 185, 66, 0.45);
-    }
-    .bg-blue-light .title { color: var(--accent-amber); }
-    .bg-orange { border-left: 3px solid #fb923c; }
-    .bg-green { border-left: 3px solid #34d399; }
-    .bg-purple { border-left: 3px solid #38bdf8; }
-
-    .clickable-card { cursor: pointer; }
-    .clickable-card:active { transform: scale(0.97); }
 
     /* Filter Box */
     .filter-box {
-      background: rgba(22, 42, 51, 0.62);
-      backdrop-filter: blur(18px);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-      margin-bottom: 20px;
-      border: 1px solid var(--glass-border);
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 35px rgba(11, 12, 14, 0.045);
+      margin-bottom: 24px;
+      border: 1px solid var(--border-light);
     }
 
     /* Buttons */
     .btn-gradient {
-      background: linear-gradient(135deg, #f5b942, #d97706);
-      color: #111827 !important;
-      border: none;
-      padding: 15px;
+      background: var(--obsidian);
+      color: #ffffff !important;
+      border: 1px solid var(--obsidian);
+      padding: 16px;
       font-weight: 600;
-      font-size: 1.05rem;
-      border-radius: 50px;
-      box-shadow: 0 8px 24px var(--accent-amber-glow);
+      font-size: 1.02rem;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(11, 12, 14, 0.22);
       transition: all 0.3s ease;
       width: 100%;
     }
     .btn-gradient:hover {
+      background: var(--bronze);
+      border-color: var(--bronze);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(245, 185, 66, 0.5);
+      box-shadow: 0 14px 32px rgba(200, 122, 75, 0.35);
     }
     .btn-primary {
-      background-color: var(--accent-amber);
-      border-color: var(--accent-amber);
-      color: #111827;
-      font-weight: 600;
-      border-radius: 14px;
+      background-color: var(--obsidian);
+      border-color: var(--obsidian);
+      color: #fff;
+      font-weight: 500;
+      border-radius: 12px;
     }
     .btn-primary:hover {
-      background-color: #eab308;
-      border-color: #eab308;
-      color: #111827;
+      background-color: var(--bronze);
+      border-color: var(--bronze);
     }
 
     /* Signature Pad */
     .signature-wrapper {
-      border: 2px dashed rgba(245, 185, 66, 0.5);
+      border: 2px dashed rgba(200, 122, 75, 0.45);
       border-radius: 16px;
       background-color: #fff;
       position: relative;
@@ -366,84 +481,50 @@
     #signaturePad { width: 100%; height: 200px; touch-action: none; cursor: crosshair; }
     .btn-clear-sig { position: absolute; top: 10px; right: 10px; z-index: 10; border-radius: 20px; font-size: 0.8rem; }
 
-    /* Table Styling inside Glass */
-    .table-responsive { border-radius: 16px; }
-    #dataTable { color: #f8fafc; }
-    #dataTable thead th {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--accent-amber);
-      border-bottom: 1px solid var(--glass-border);
-      font-weight: 600;
-    }
-    #dataTable tbody td {
-      background: transparent;
-      color: #f1f5f9;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    #dataTable tbody tr:hover td { background: rgba(255, 255, 255, 0.06); }
-    .dataTables_wrapper .dataTables_filter input,
-    .dataTables_wrapper .dataTables_length select {
-      background: rgba(255, 255, 255, 0.9);
-      color: #1e293b;
-      border-radius: 10px;
-      border: none;
-      padding: 4px 10px;
-    }
-    .dataTables_wrapper .dataTables_info,
-    .dataTables_wrapper .dataTables_filter label,
-    .dataTables_wrapper .dataTables_length label { color: #cbd5e1; }
-
-    /* Problem Table inside Form */
-    #formSection .table { color: #f1f5f9; }
-    #formSection .table thead th { background: rgba(255, 255, 255, 0.12); color: var(--accent-amber); border: none; }
-    #formSection .table tbody td { background: rgba(255, 255, 255, 0.03); color: #f1f5f9; border-color: rgba(255, 255, 255, 0.08); }
-
-    /* Settings Cards */
+    /* Settings & Contact Items */
     .setting-card {
-      background: rgba(22, 42, 51, 0.65);
-      backdrop-filter: blur(16px);
+      background: #ffffff;
       border-radius: 20px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 28px rgba(11, 12, 14, 0.04);
       height: 100%;
       overflow: hidden;
     }
     .setting-header {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 12px 18px;
+      background: #fbfaf7;
+      padding: 13px 18px;
       font-weight: 600;
-      color: var(--accent-amber);
-      border-bottom: 1px solid var(--glass-border);
+      color: var(--ink-dark);
+      border-bottom: 1px solid var(--border-light);
     }
     .setting-list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid var(--border-light);
       font-size: 0.9rem;
-      color: #1e293b;
     }
-
-    /* Emergency Directory Cards */
-    .contact-glass-item {
-      background: rgba(255, 255, 255, 0.94);
-      color: #1e293b;
+    .contact-item-card {
+      background: #fcfbf9;
+      border: 1px solid var(--border-light);
       border-radius: 16px;
       padding: 16px;
       height: 100%;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-      transition: transform 0.2s ease;
+      transition: all 0.25s ease;
     }
-    .contact-glass-item:hover { transform: translateY(-2px); }
+    .contact-item-card:hover {
+      background: #ffffff;
+      border-color: var(--bronze);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(11, 12, 14, 0.06);
+    }
 
     /* Handout / Manual Section */
-    .ho-bg { font-family: 'Prompt', 'Sarabun', sans-serif; }
     .ho-header {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
+      background: radial-gradient(circle at 20% 20%, #243342 0%, #0d0f12 100%);
       color: white;
-      padding: 1.8rem;
+      padding: 2rem;
       border-radius: 24px;
       margin-bottom: 1.5rem;
       display: flex;
@@ -451,32 +532,33 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
+      box-shadow: 0 16px 36px rgba(11, 12, 14, 0.16);
     }
     .ho-card {
-      background: rgba(255, 255, 255, 0.94);
-      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
       border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 26px rgba(11, 12, 14, 0.05);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       height: 100%;
       position: relative;
-      border-top: 4px solid var(--accent-amber);
+      border-top: 4px solid var(--bronze);
     }
-    .ho-card-header { padding: 1rem; display: flex; align-items: center; gap: 0.75rem; background-color: #f8fafc; }
-    .ho-icon-box { background: white; padding: 0.5rem; border-radius: 0.75rem; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; justify-content: center; align-items: center; width: 3rem; height: 3rem; font-size: 1.4rem; color: #16303b; }
-    .ho-module-badge { font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
-    .ho-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; margin-bottom: 0; }
-    .ho-subtitle { font-size: 0.8rem; color: #64748b; margin-bottom: 0; }
+    .ho-card-header { padding: 1rem; display: flex; align-items: center; gap: 0.75rem; background-color: #fbfaf7; }
+    .ho-icon-box { background: white; padding: 0.5rem; border-radius: 0.75rem; border: 1px solid var(--border-light); display: flex; justify-content: center; align-items: center; width: 3rem; height: 3rem; font-size: 1.4rem; color: var(--obsidian); }
+    .ho-module-badge { font-size: 0.72rem; font-weight: 700; color: var(--bronze); text-transform: uppercase; }
+    .ho-title { font-size: 1.05rem; font-weight: 700; color: var(--ink-dark); line-height: 1.25; margin-bottom: 0; }
+    .ho-subtitle { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0; }
     .ho-card-body { padding: 1.2rem; flex-grow: 1; }
     .ho-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; }
     .ho-list li { display: flex; align-items: flex-start; }
-    .ho-bullet { min-width: 6px; width: 6px; height: 6px; border-radius: 50%; background-color: #94a3b8; margin-top: 0.45rem; margin-right: 0.6rem; }
+    .ho-bullet { min-width: 6px; width: 6px; height: 6px; border-radius: 50%; background-color: var(--bronze); margin-top: 0.45rem; margin-right: 0.6rem; }
     .ho-tags-area { padding: 0 1rem 0.75rem 1rem; display: flex; flex-wrap: wrap; gap: 4px; }
-    .ho-tag { background: #f1f5f9; color: #475569; font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; font-weight: 500; }
-    .ho-alert-area { padding: 0.9rem 1rem; font-size: 0.82rem; font-weight: 500; border-top: 1px solid #e2e8f0; background: #f8fafc; color: #334155; }
-    .theme-blue { border-top-color: #3b82f6; } .theme-orange { border-top-color: #f97316; } .theme-teal { border-top-color: #14b8a6; } .theme-green { border-top-color: #22c55e; } .theme-purple { border-top-color: #a855f7; } .theme-indigo { border-top-color: #6366f1; } .theme-cyan { border-top-color: #06b6d4; } .theme-emerald { border-top-color: #10b981; } .theme-rose { border-top-color: #f43f5e; } .theme-fuchsia { border-top-color: #d946ef; }
+    .ho-tag { background: #f3f1ec; color: #4b4f56; font-size: 0.72rem; padding: 3px 9px; border-radius: 6px; font-weight: 500; }
+    .ho-alert-area { padding: 0.9rem 1rem; font-size: 0.82rem; font-weight: 500; border-top: 1px solid var(--border-light); background: #fbfaf7; color: var(--ink-dark); }
+    .theme-blue { border-top-color: #3b82f6; } .theme-orange { border-top-color: #c87a4b; } .theme-teal { border-top-color: #14b8a6; } .theme-green { border-top-color: #22c55e; } .theme-purple { border-top-color: #a855f7; } .theme-indigo { border-top-color: #6366f1; } .theme-cyan { border-top-color: #06b6d4; } .theme-emerald { border-top-color: #10b981; } .theme-rose { border-top-color: #f43f5e; } .theme-fuchsia { border-top-color: #d946ef; }
     .ho-step-badge { position: absolute; top: 0; right: 0; color: white; padding: 0.25rem 0.75rem; border-bottom-left-radius: 0.75rem; font-size: 0.7rem; font-weight: 700; }
     .bg-indigo { background-color: #6366f1; } .bg-cyan { background-color: #06b6d4; } .bg-emerald { background-color: #10b981; } .bg-rose { background-color: #f43f5e; } .bg-fuchsia { background-color: #d946ef; }
     .ho-mini-badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 0.375rem; font-size: 0.7rem; font-weight: 700; margin-bottom: 0.2rem; margin-right: 0.2rem; }
@@ -485,24 +567,24 @@
     .handout-menu-wrapper { overflow-x: auto; scrollbar-width: none; margin-bottom: 1.5rem; }
     .handout-menu-wrapper::-webkit-scrollbar { display: none; }
     .handout-menu {
-      background: rgba(15, 29, 36, 0.7);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
       border-radius: 50px;
       padding: 6px;
       gap: 6px;
       white-space: nowrap;
       display: inline-flex;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
     }
-    .handout-menu .nav-link { color: #cbd5e1; border-radius: 40px; font-weight: 500; padding: 8px 18px; }
-    .handout-menu .nav-link.active { background-color: var(--accent-amber); color: #111827; font-weight: 600; }
+    .handout-menu .nav-link { color: var(--ink-muted); border-radius: 40px; font-weight: 500; padding: 8px 18px; }
+    .handout-menu .nav-link.active { background-color: var(--obsidian); color: #fff; font-weight: 600; }
 
     /* Loading Overlay */
     #loadingOverlay {
       display: none;
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(12, 24, 30, 0.88);
+      background: rgba(11, 12, 14, 0.88);
       z-index: 99999;
       flex-direction: column;
       justify-content: center;
@@ -512,19 +594,31 @@
       color: #fff;
     }
 
+    /* Mobile-Only Top App Bar */
+    .mobile-app-bar { display: none; }
+
     /* ============================================================
        MOBILE-ONLY NATIVE APP EXPERIENCE (max-width: 767px)
        ============================================================ */
     @media (max-width: 767px) {
       body {
-        padding-top: 68px;
-        padding-bottom: 96px;
+        padding-top: 66px;
+        padding-bottom: 94px;
+        background-color: #f4f3ef;
       }
 
-      /* Hide Desktop Hero Header on Mobile */
-      .app-header { display: none !important; }
+      /* Hide Desktop Stage on Mobile, show Compact Mobile Dark Hero Card */
+      .cinematic-stage {
+        padding: 18px 16px 46px 16px;
+        border-radius: 0 0 28px 28px;
+      }
+      .top-editorial-bar { display: none !important; }
+      .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+      .hero-headline { font-size: 1.85rem; margin-bottom: 10px; }
+      .hero-subtext { font-size: 0.84rem; margin-bottom: 16px; }
+      .hero-glass-cluster { display: none; }
 
-      /* Native Mobile App Sticky Top Bar */
+      /* Sticky Native Mobile App Header */
       .mobile-app-bar {
         display: flex;
         align-items: center;
@@ -532,140 +626,112 @@
         position: fixed;
         top: 0; left: 0; right: 0;
         height: 62px;
-        padding: 0 18px;
-        background: rgba(15, 29, 36, 0.82);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 0 16px;
+        background: rgba(11, 12, 14, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         z-index: 1040;
       }
-      .mobile-app-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
+      .mobile-app-brand { display: flex; align-items: center; gap: 10px; }
       .mobile-app-logo {
-        width: 36px; height: 36px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #f5b942, #d97706);
-        color: #111827;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.05rem;
-        box-shadow: 0 4px 12px rgba(245, 185, 66, 0.35);
-      }
-      .mobile-app-title {
-        font-size: 0.95rem;
-        font-weight: 600;
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #c87a4b, #8f4f28);
         color: #fff;
-        line-height: 1.1;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.95rem;
       }
-      .mobile-app-sub {
-        font-size: 0.68rem;
-        color: var(--accent-amber);
-        font-weight: 400;
-      }
+      .mobile-app-title { font-size: 0.94rem; font-weight: 600; color: #fff; line-height: 1.1; }
+      .mobile-app-sub { font-size: 0.68rem; color: #e2a47e; }
       .mobile-app-action {
         width: 36px; height: 36px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.9rem;
+        display: flex; align-items: center; justify-content: center;
       }
 
       .container-main {
-        margin-top: 8px;
+        margin-top: -28px;
         padding: 0 12px;
       }
 
+      /* 2x2 Architectural Stat Grid on Mobile */
+      .arch-stat-strip {
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 20px;
+        margin-bottom: 18px;
+      }
+      .arch-stat-cell {
+        padding: 16px 14px;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .arch-stat-cell:nth-child(2n) { border-right: none; }
+      .arch-stat-value { font-size: 1.9rem; margin-bottom: 6px; }
+
       /* Floating Dock Bottom Navigation Bar */
-      #mainNav {
+      #mainNavMobile {
         position: fixed;
         bottom: 12px;
         left: 12px;
         right: 12px;
         border-radius: 28px !important;
-        margin-bottom: 0 !important;
         padding: 6px 8px !important;
-        background: rgba(15, 29, 36, 0.88) !important;
+        background: rgba(11, 12, 14, 0.92) !important;
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4) !important;
         z-index: 1050;
-        display: flex;
+        display: flex !important;
         justify-content: space-around;
         align-items: center;
-        flex-wrap: nowrap;
       }
-      #mainNav .nav-item {
-        flex: 1;
-        margin: 0;
-        min-width: 0;
-      }
-      #mainNav .nav-link {
+      #mainNavMobile .nav-item { flex: 1; text-align: center; }
+      #mainNavMobile .nav-link {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         font-size: 0.65rem !important;
         padding: 6px 2px !important;
-        color: #94a3b8 !important;
+        color: rgba(255, 255, 255, 0.55) !important;
         background: transparent !important;
-        border-radius: 18px !important;
+        border-radius: 16px !important;
         gap: 3px;
+        width: 100%;
       }
-      #mainNav .nav-link i {
-        font-size: 1.15rem;
-        margin-bottom: 0;
-        transition: transform 0.25s ease;
+      #mainNavMobile .nav-link i { font-size: 1.15rem; }
+      #mainNavMobile .nav-link.active {
+        color: var(--bronze) !important;
+        background: rgba(200, 122, 75, 0.15) !important;
       }
-      #mainNav .nav-link.active {
-        color: var(--accent-amber) !important;
-        background: rgba(245, 185, 66, 0.14) !important;
-        box-shadow: none !important;
-      }
-      #mainNav .nav-link.active i {
-        transform: translateY(-2px);
-      }
-
-      /* Center Elevated Action Button ("บันทึกเวร") */
-      #mainNav .nav-item:nth-child(2) .nav-link {
+      /* Center Floating Plus Button */
+      #mainNavMobile .nav-item:nth-child(2) .nav-link {
         position: relative;
         top: -14px;
-        background: linear-gradient(135deg, #f5b942, #d97706) !important;
-        color: #111827 !important;
+        background: linear-gradient(135deg, #c87a4b, #9e562b) !important;
+        color: #fff !important;
         width: 54px;
         height: 54px;
         border-radius: 50% !important;
         margin: 0 auto;
-        box-shadow: 0 8px 20px rgba(245, 185, 66, 0.45) !important;
-        border: 3px solid #13252e;
+        box-shadow: 0 8px 22px rgba(200, 122, 75, 0.45) !important;
+        border: 3px solid #141619;
         padding: 0 !important;
         font-size: 0 !important;
       }
-      #mainNav .nav-item:nth-child(2) .nav-link i {
-        font-size: 1.35rem;
-        margin: 0;
-        transform: none;
-      }
+      #mainNavMobile .nav-item:nth-child(2) .nav-link i { font-size: 1.35rem; margin: 0; }
 
-      /* Mobile Card & Typography Refinements */
-      .dash-card {
-        min-height: 112px;
-        padding: 16px 14px;
-        border-radius: 20px;
-      }
-      .dash-card .value { font-size: 1.85rem; }
       .custom-card { border-radius: 20px; margin-bottom: 16px; }
-      .card-title-bar { padding: 13px 16px; font-size: 0.96rem; }
-      .card-body-custom { padding: 14px; }
-      .form-control, .form-select { font-size: 16px; padding: 10px 12px; }
+      .card-title-bar { padding: 14px 16px; font-size: 0.95rem; }
+      .card-body-custom { padding: 15px; }
+    }
+
+    @media (min-width: 768px) {
+      #mainNavMobile { display: none !important; }
     }
 
     /* ============================================================
@@ -697,8 +763,7 @@
 
     @media print {
       body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: white !important; padding: 0 !important; }
-      body::before, body::after { display: none !important; }
-      .print-hide, .mobile-app-bar, .app-header, #mainNav, .filter-box, #dashboardSection, #formSection, #tableSection, #settingsSection, .handout-menu-wrapper { display: none !important; }
+      .print-hide, .mobile-app-bar, .cinematic-stage, #mainNavMobile, .filter-box, #dashboardSection, #formSection, #tableSection, #settingsSection, .handout-menu-wrapper { display: none !important; }
       #handoutSection { display: block !important; width: 100%; margin: 0; padding: 0; }
       #handoutTabContent .tab-pane { display: block !important; opacity: 1 !important; visibility: visible !important; }
       .container-main { max-width: 100%; margin: 0; padding: 0; }
@@ -712,12 +777,12 @@
 <body>
 
 <div id="loadingOverlay">
-  <div class="spinner-border text-warning" style="width: 3.5rem; height: 3.5rem;"></div>
-  <h5 class="mt-3 text-warning fw-bold" id="loadingText">กำลังประมวลผล...</h5>
+  <div class="spinner-border" style="width: 3.5rem; height: 3.5rem; color: #c87a4b;"></div>
+  <h5 class="mt-3 fw-bold" style="color: #e2a47e;" id="loadingText">กำลังประมวลผล...</h5>
   <p class="text-light opacity-75 small mt-1">กรุณารอสักครู่ ห้ามปิดหน้าจอ</p>
 </div>
 
-<!-- Mobile App Sticky Top Bar (Visible on Mobile Only) -->
+<!-- Mobile Native App Sticky Top Bar -->
 <header class="mobile-app-bar print-hide">
   <div class="mobile-app-brand" onclick="showSection('dashboard')">
     <div class="mobile-app-logo"><i class="fas fa-user-shield"></i></div>
@@ -728,13 +793,22 @@
   </div>
   <div class="d-flex align-items-center gap-2">
     <button class="mobile-app-action" onclick="showSection('table')" title="ประวัติรายงาน">
-      <i class="fas fa-history"></i>
+      <i class="fas fa-layer-group"></i>
     </button>
     <button class="mobile-app-action" onclick="showSection('settings')" title="ตั้งค่า">
       <i class="fas fa-sliders-h"></i>
     </button>
   </div>
 </header>
+
+<!-- Mobile Floating Bottom Navigation Dock -->
+<ul class="nav nav-pills print-hide" id="mainNavMobile">
+  <li class="nav-item"><button class="nav-link active mob-tab" data-sec="dashboard" onclick="showSection('dashboard')"><i class="fas fa-compass"></i><span>หน้าหลัก</span></button></li>
+  <li class="nav-item"><button class="nav-link mob-tab" data-sec="form" onclick="showSection('form')"><i class="fas fa-plus"></i><span>บันทึกเวร</span></button></li>
+  <li class="nav-item"><button class="nav-link mob-tab" data-sec="table" onclick="showSection('table')"><i class="fas fa-folder-open"></i><span>ประวัติ</span></button></li>
+  <li class="nav-item"><button class="nav-link mob-tab" data-sec="handout" onclick="showSection('handout')"><i class="fas fa-book-medical"></i><span>คู่มือ</span></button></li>
+  <li class="nav-item"><button class="nav-link mob-tab" data-sec="settings" onclick="showSection('settings')"><i class="fas fa-cog"></i><span>ตั้งค่า</span></button></li>
+</ul>
 
 <!-- Modal ป็อปอัพแสดงเมื่อกด "ดูตัวอย่าง" -->
 <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
@@ -826,64 +900,119 @@
   </div>
 </div>
 
-<!-- Desktop Cinematic Header -->
-<div class="app-header text-center print-hide" id="mainHeader">
-  <div class="hero-badge"><i class="fas fa-sparkles"></i> KHON SAN HOSPITAL • NIGHT & OFF-HOUR CARE</div>
-  <h2 class="mb-2">KSH SUPERVISOR SYSTEM</h2>
-  <p class="mb-0">ระบบดิจิทัลรายงานเวรพยาบาลตรวจการนอกเวลา โรงพยาบาลคอนสาร</p>
-</div>
+<!-- ============================================================
+     DARK VOLUMETRIC CINEMATIC STAGE (WITH 3D MOVEMENT & PARTICLES)
+     ============================================================ -->
+<section class="cinematic-stage print-hide" id="cinematicHero">
+  <div class="volumetric-beam-amber"></div>
+  <div class="volumetric-beam-steel"></div>
+  <canvas id="ambientParticles"></canvas>
 
+  <!-- Desktop Top Navigation Bar -->
+  <div class="top-editorial-bar">
+    <a href="javascript:void(0)" onclick="showSection('dashboard')" class="brand-mark">
+      <span class="brand-icon-box"><i class="fas fa-user-shield"></i></span>
+      <span>KSH Supervisor</span>
+    </a>
+
+    <ul class="nav nav-pills" id="mainNav">
+      <li class="nav-item"><button class="nav-link active desk-tab" data-sec="dashboard" onclick="showSection('dashboard')">ภาพรวม</button></li>
+      <li class="nav-item"><button class="nav-link desk-tab" data-sec="form" onclick="showSection('form')">บันทึกเวร</button></li>
+      <li class="nav-item"><button class="nav-link desk-tab" data-sec="table" onclick="showSection('table')">ประวัติรายงาน</button></li>
+      <li class="nav-item"><button class="nav-link desk-tab" data-sec="handout" onclick="showSection('handout')">คู่มือปฏิบัติงาน</button></li>
+      <li class="nav-item"><button class="nav-link desk-tab" data-sec="settings" onclick="showSection('settings')">ตั้งค่า</button></li>
+    </ul>
+
+    <button class="btn-bronze-pill" onclick="showSection('form')">
+      บันทึกเวรใหม่ <i class="fas fa-arrow-right ms-1"></i>
+    </button>
+  </div>
+
+  <!-- Editorial Hero Grid -->
+  <div class="hero-grid">
+    <div>
+      <span class="hero-tag">Khon San Hospital • Off-Hour Governance</span>
+      <h1 class="hero-headline font-serif-editorial">
+        Care oversight at the speed of precision.
+      </h1>
+      <p class="hero-subtext">
+        ระบบบริหารจัดการและรายงานเวรพยาบาลตรวจการนอกเวลา โรงพยาบาลคอนสาร บันทึกสถิติ อัตรากำลัง การส่งต่อ และออกรายงาน PDF/PNG อัตโนมัติแบบเรียลไทม์
+      </p>
+      <div class="hero-actions">
+        <button class="btn-ivory-action" onclick="showSection('form')">
+          เริ่มบันทึกเวรตรวจการ <i class="fas fa-arrow-turn-down fa-rotate-270"></i>
+        </button>
+        <button class="btn-bronze-pill py-2 px-4" onclick="showSection('table')">
+          ดูประวัติทั้งหมด
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating 3D Glass Bento Tiles -->
+    <div class="hero-glass-cluster">
+      <div class="glass-bento-tile">
+        <div class="glass-bento-num" id="hero_total_reports">0</div>
+        <div class="glass-bento-label">รายงานทั้งหมดในระบบ</div>
+      </div>
+      <div class="glass-bento-tile">
+        <div class="glass-bento-num" style="color: #e2a47e;" id="hero_latest_shift">-</div>
+        <div class="glass-bento-label">เวรล่าสุดที่บันทึก</div>
+      </div>
+      <div class="glass-bento-tile d-flex align-items-center justify-content-between">
+        <div>
+          <div class="small text-white-50">ผู้ตรวจการเวรล่าสุด</div>
+          <div class="fw-semibold text-white fs-6 mt-1" id="hero_latest_sup">กำลังซิงค์ข้อมูล...</div>
+        </div>
+        <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="showSection('handout')">
+          คู่มือ <i class="fas fa-arrow-up-right-from-square ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ALABASTER EDITORIAL CONTENT STAGE
+     ============================================================ -->
 <div class="container-main" id="mainContentArea">
-
-  <!-- Navigation (Desktop Pill Bar / Mobile Floating Dock) -->
-  <ul class="nav nav-pills nav-fill mb-4 d-flex flex-row print-hide" id="mainNav">
-    <li class="nav-item"><button class="nav-link active" onclick="showSection('dashboard')" id="btnTabDash"><i class="fas fa-compass"></i><span>หน้าหลัก</span></button></li>
-    <li class="nav-item"><button class="nav-link" onclick="showSection('form')" id="btnTabForm"><i class="fas fa-plus"></i><span>บันทึกเวร</span></button></li>
-    <li class="nav-item"><button class="nav-link" onclick="showSection('table')" id="btnTabTable"><i class="fas fa-layer-group"></i><span>ประวัติ</span></button></li>
-    <li class="nav-item"><button class="nav-link" onclick="showSection('handout')" id="btnTabHandout"><i class="fas fa-book-medical"></i><span>คู่มือ</span></button></li>
-    <li class="nav-item"><button class="nav-link" onclick="showSection('settings')" id="btnTabSettings"><i class="fas fa-sliders-h"></i><span>ตั้งค่า</span></button></li>
-  </ul>
 
   <!-- ================= 1. DASHBOARD SECTION ================= -->
   <div id="dashboardSection" class="section-content">
     <div id="pdfDashboardArea">
 
-      <!-- Glass KPI Cards -->
-      <div class="row g-3 mb-4">
-        <div class="col-6 col-md-3">
-          <div class="dash-card bg-blue-light clickable-card" onclick="showSection('form')" title="คลิกเพื่อบันทึกเวร">
-            <i class="fas fa-pen-nib bg-icon"></i>
-            <div class="title"><i class="fas fa-calendar-day"></i> วันที่ปัจจุบัน</div>
-            <div>
-              <div class="value" id="dash_date" style="font-size: 1.25rem;">-</div>
-              <small class="text-warning d-block mt-1" style="font-size:0.75rem;"><i class="fas fa-arrow-right me-1"></i>แตะเพื่อบันทึกเวร</small>
-            </div>
+      <!-- Architectural 4-Column Stat Strip (Inspired by 98.4% | 3 days | 14. | 62%) -->
+      <div class="arch-stat-strip">
+        <div class="arch-stat-cell" style="cursor:pointer;" onclick="showSection('form')" title="แตะเพื่อบันทึกเวร">
+          <div class="arch-stat-value" id="dash_date" style="font-size: 1.55rem; padding-top: 8px;">-</div>
+          <div class="arch-stat-caption">
+            <span>วันที่ปัจจุบัน</span>
+            <span style="color: var(--bronze); font-weight:600;">บันทึกเวร &rarr;</span>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="dash-card bg-orange">
-            <i class="fas fa-ambulance bg-icon"></i>
-            <div class="title"><i class="fas fa-route text-warning"></i> Refer (ล่าสุด)</div>
-            <div class="value"><span id="dash_refer">0</span> <span class="unit">ราย</span></div>
+        <div class="arch-stat-cell">
+          <div class="arch-stat-value"><span id="dash_refer">0</span><span class="arch-stat-unit">ราย</span></div>
+          <div class="arch-stat-caption">
+            <span>ยอดส่งต่อ (Refer ล่าสุด)</span>
+            <i class="fas fa-ambulance text-muted"></i>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="dash-card bg-green">
-            <i class="fas fa-bed bg-icon"></i>
-            <div class="title"><i class="fas fa-procedures text-success"></i> IPD รวม (ล่าสุด)</div>
-            <div class="value"><span id="dash_ipd">0</span> <span class="unit">ราย</span></div>
+        <div class="arch-stat-cell">
+          <div class="arch-stat-value"><span id="dash_ipd">0</span><span class="arch-stat-unit">ราย</span></div>
+          <div class="arch-stat-caption">
+            <span>ผู้ป่วยในคงเหลือ (IPD รวม)</span>
+            <i class="fas fa-bed text-muted"></i>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="dash-card bg-purple">
-            <i class="fas fa-heartbeat bg-icon"></i>
-            <div class="title"><i class="fas fa-user-injured text-info"></i> ER (ล่าสุด)</div>
-            <div class="value"><span id="dash_er">0</span> <span class="unit">ราย</span></div>
+        <div class="arch-stat-cell">
+          <div class="arch-stat-value"><span id="dash_er">0</span><span class="arch-stat-unit">ราย</span></div>
+          <div class="arch-stat-caption">
+            <span>ผู้รับบริการฉุกเฉิน (ER)</span>
+            <i class="fas fa-heartbeat text-muted"></i>
           </div>
         </div>
       </div>
 
-      <!-- Export Data Box -->
+      <!-- Export Data Card -->
       <div class="custom-card print-hide">
           <div class="card-title-bar"><i class="fas fa-file-export"></i> ส่งออกข้อมูลประวัติ (Export Data)</div>
           <div class="card-body-custom">
@@ -895,7 +1024,7 @@
           </div>
       </div>
 
-      <!-- Chart Filter Box -->
+      <!-- Analytics Filter & Chart -->
       <div class="filter-box" data-html2canvas-ignore="true">
         <div class="row g-3 align-items-end">
           <div class="col-6 col-md-3"><label class="form-label">ตั้งแต่วันที่</label><input type="date" class="form-control" id="filterStartDate" onchange="renderChart()"></div>
@@ -913,39 +1042,37 @@
             <select class="form-select" id="filterChartType" onchange="renderChart()"><option value="bar">แท่ง</option><option value="line">เส้น</option><option value="pie">วงกลม</option></select>
           </div>
         </div>
-      </div>
-
-      <!-- Chart Container -->
-      <div class="custom-card card-body-custom mt-3" style="background: rgba(255, 255, 255, 0.94); color: #1e293b;">
-        <canvas id="mainDashboardChart" style="max-height: 340px;"></canvas>
+        <div class="mt-4 pt-3 border-top">
+          <canvas id="mainDashboardChart" style="max-height: 340px;"></canvas>
+        </div>
       </div>
 
       <!-- Emergency & Forensic Directory -->
       <div class="custom-card mt-4 print-hide">
         <div class="card-title-bar"><i class="fas fa-phone-volume"></i> สมุดโทรศัพท์และสายด่วนฉุกเฉิน (แตะเพื่อโทร)</div>
         <div class="card-body-custom">
-          <h6 class="fw-bold text-warning mb-3 border-bottom border-secondary pb-2"><i class="fas fa-ambulance me-2"></i>1. งานฉุกเฉิน / กู้ชีพ / เหตุด่วน</h6>
+          <h6 class="fw-bold mb-3 pb-2 border-bottom" style="color: var(--bronze);"><i class="fas fa-ambulance me-2"></i>1. งานฉุกเฉิน / กู้ชีพ / เหตุด่วน</h6>
           <div class="row g-3 mb-4">
-            <div class="col-6 col-md-6 col-lg-3"><div class="contact-glass-item"><div class="fw-bold">ศูนย์กู้ชีพทั่วไทย</div><div class="text-muted small mb-2">เจ็บป่วยฉุกเฉิน วิ่งเหตุ</div><a href="tel:1669" class="btn btn-danger btn-sm w-100 fw-bold rounded-pill"><i class="fas fa-phone-alt me-1"></i> 1669</a></div></div>
-            <div class="col-6 col-md-6 col-lg-3"><div class="contact-glass-item"><div class="fw-bold">เหตุด่วนเหตุร้าย</div><div class="text-muted small mb-2">แจ้งตำรวจ / อุบัติเหตุ</div><a href="tel:191" class="btn btn-danger btn-sm w-100 fw-bold rounded-pill"><i class="fas fa-phone-alt me-1"></i> 191</a></div></div>
-            <div class="col-6 col-md-6 col-lg-3"><div class="contact-glass-item"><div class="fw-bold">ศูนย์พิษวิทยา</div><div class="text-muted small mb-2">สารพิษ ยาเกินขนาด</div><a href="tel:1367" class="btn btn-warning btn-sm w-100 fw-bold text-dark rounded-pill"><i class="fas fa-phone-alt me-1"></i> 1367</a></div></div>
-            <div class="col-6 col-md-6 col-lg-3"><div class="contact-glass-item"><div class="fw-bold">สายด่วนสุขภาพจิต</div><div class="text-muted small mb-2">ปรึกษาภาวะวิกฤต</div><a href="tel:1323" class="btn btn-warning btn-sm w-100 fw-bold text-dark rounded-pill"><i class="fas fa-phone-alt me-1"></i> 1323</a></div></div>
+            <div class="col-6 col-md-6 col-lg-3"><div class="contact-item-card"><div class="fw-bold">ศูนย์กู้ชีพทั่วไทย</div><div class="text-muted small mb-2">เจ็บป่วยฉุกเฉิน วิ่งเหตุ</div><a href="tel:1669" class="btn btn-danger btn-sm w-100 fw-bold rounded-pill"><i class="fas fa-phone-alt me-1"></i> 1669</a></div></div>
+            <div class="col-6 col-md-6 col-lg-3"><div class="contact-item-card"><div class="fw-bold">เหตุด่วนเหตุร้าย</div><div class="text-muted small mb-2">แจ้งตำรวจ / อุบัติเหตุ</div><a href="tel:191" class="btn btn-danger btn-sm w-100 fw-bold rounded-pill"><i class="fas fa-phone-alt me-1"></i> 191</a></div></div>
+            <div class="col-6 col-md-6 col-lg-3"><div class="contact-item-card"><div class="fw-bold">ศูนย์พิษวิทยา</div><div class="text-muted small mb-2">สารพิษ ยาเกินขนาด</div><a href="tel:1367" class="btn btn-warning btn-sm w-100 fw-bold text-dark rounded-pill"><i class="fas fa-phone-alt me-1"></i> 1367</a></div></div>
+            <div class="col-6 col-md-6 col-lg-3"><div class="contact-item-card"><div class="fw-bold">สายด่วนสุขภาพจิต</div><div class="text-muted small mb-2">ปรึกษาภาวะวิกฤต</div><a href="tel:1323" class="btn btn-warning btn-sm w-100 fw-bold text-dark rounded-pill"><i class="fas fa-phone-alt me-1"></i> 1323</a></div></div>
   
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold">สภ.คอนสาร / ห้วยยาง</div><div class="text-muted small mb-2">สถานีตำรวจภูธรในพื้นที่</div><div class="d-flex gap-2"><a href="tel:044876686" class="btn btn-outline-danger btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> คอนสาร</a><a href="tel:044876223" class="btn btn-outline-danger btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ห้วยยาง</a></div></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold">ห้องฉุกเฉิน รพ.ภูเขียวฯ</div><div class="text-muted small mb-2">เบอร์ รพ. 044-861700</div><div class="d-flex gap-2"><a href="tel:0958480540" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-mobile-alt me-1"></i> ER 1</a><a href="tel:0610276364" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-mobile-alt me-1"></i> ER 2</a></div></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold">ห้องฉุกเฉิน รพ.ชัยภูมิ</div><div class="text-muted small mb-2">เบอร์ รพ. 044-104610</div><a href="tel:044822364" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-phone-alt me-1"></i> เบอร์ตรง ER</a></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold">ห้องฉุกเฉิน รพ.ชุมแพ</div><div class="text-muted small mb-2">เบอร์ รพ. 043-311044</div><a href="tel:043311162" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-phone-alt me-1"></i> เบอร์ตรง ER</a></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold">ห้องฉุกเฉิน รพ.ขอนแก่น</div><div class="text-muted small mb-2">เบอร์ รพ. 043-009900</div><a href="tel:043236544" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-phone-alt me-1"></i> ศูนย์กู้ชีพ ER</a></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold">ห้องฉุกเฉิน รพ.ศรีนครินทร์</div><div class="text-muted small mb-2">เบอร์ รพ. 043-348888</div><div class="d-flex gap-2"><a href="tel:043363191" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ER 1</a><a href="tel:043202419" class="btn btn-outline-primary btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ER 2</a></div></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">สภ.คอนสาร / ห้วยยาง</div><div class="text-muted small mb-2">สถานีตำรวจภูธรในพื้นที่</div><div class="d-flex gap-2"><a href="tel:044876686" class="btn btn-outline-danger btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> คอนสาร</a><a href="tel:044876223" class="btn btn-outline-danger btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ห้วยยาง</a></div></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">ห้องฉุกเฉิน รพ.ภูเขียวฯ</div><div class="text-muted small mb-2">เบอร์ รพ. 044-861700</div><div class="d-flex gap-2"><a href="tel:0958480540" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-mobile-alt me-1"></i> ER 1</a><a href="tel:0610276364" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-mobile-alt me-1"></i> ER 2</a></div></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">ห้องฉุกเฉิน รพ.ชัยภูมิ</div><div class="text-muted small mb-2">เบอร์ รพ. 044-104610</div><a href="tel:044822364" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone-alt me-1"></i> เบอร์ตรง ER</a></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">ห้องฉุกเฉิน รพ.ชุมแพ</div><div class="text-muted small mb-2">เบอร์ รพ. 043-311044</div><a href="tel:043311162" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone-alt me-1"></i> เบอร์ตรง ER</a></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">ห้องฉุกเฉิน รพ.ขอนแก่น</div><div class="text-muted small mb-2">เบอร์ รพ. 043-009900</div><a href="tel:043236544" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone-alt me-1"></i> ศูนย์กู้ชีพ ER</a></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">ห้องฉุกเฉิน รพ.ศรีนครินทร์</div><div class="text-muted small mb-2">เบอร์ รพ. 043-348888</div><div class="d-flex gap-2"><a href="tel:043363191" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ER 1</a><a href="tel:043202419" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ER 2</a></div></div></div>
           </div>
   
-          <h6 class="fw-bold text-info mb-3 border-bottom border-secondary pb-2"><i class="fas fa-microscope me-2"></i>2. งานนิติเวช (ปรึกษาการส่งศพ / ตรวจทางคดี / ข้อกฎหมาย)</h6>
+          <h6 class="fw-bold mb-3 pb-2 border-bottom" style="color: var(--ink-dark);"><i class="fas fa-microscope me-2"></i>2. งานนิติเวช (ปรึกษาการส่งศพ / ตรวจทางคดี / ข้อกฎหมาย)</h6>
           <div class="row g-3">
-            <div class="col-12 col-lg-6"><div class="contact-glass-item"><div class="fw-bold text-primary">นิติเวชศาสตร์ รพ.ศรีนครินทร์ (มข.)</div><div class="text-muted small mb-2">แจ้ง จนท. ว่า "เป็นแพทย์/พยาบาล ขอสายปรึกษาอาจารย์แพทย์เวร หรือแพทย์ประจำบ้านนิติเวช"</div><div class="d-flex gap-2"><a href="tel:043363559" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ธุรการ/DNA</a><a href="tel:043363386" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ชันสูตรศพ</a></div></div></div>
-            <div class="col-12 col-lg-6"><div class="contact-glass-item"><div class="fw-bold text-primary">กลุ่มงานนิติเวช รพ.ขอนแก่น</div><div class="text-muted small mb-2">ปรึกษาเรื่องการส่งศพผ่าชันสูตรในเขตสุขภาพ และการออกใบรายงานบาดแผล (ต่อ "กลุ่มงานนิติเวช")</div><a href="tel:043009900" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 043-009900</a></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold text-primary">กลุ่มงานนิติเวช รพ.ชัยภูมิ</div><div class="text-muted small mb-2">ปรึกษาเคสนิติเวชในเขตจังหวัดชัยภูมิ</div><a href="tel:044104610" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 044-104610</a></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold text-primary">สถาบันนิติเวชวิทยา รพ.ตำรวจ</div><div class="text-muted small mb-2">ปรึกษาข้อกฎหมาย/ศพคดีซับซ้อน</div><a href="tel:022076108" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 02-2076108</a></div></div>
-            <div class="col-12 col-md-6 col-lg-4"><div class="contact-glass-item"><div class="fw-bold text-primary">สถาบันนิติวิทยาศาสตร์</div><div class="text-muted small mb-2">ปรึกษาเคสญาติร้องเรียน/คลางแคลงใจ</div><a href="tel:021423456" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 02-142-3456</a></div></div>
+            <div class="col-12 col-lg-6"><div class="contact-item-card"><div class="fw-bold">นิติเวชศาสตร์ รพ.ศรีนครินทร์ (มข.)</div><div class="text-muted small mb-2">แจ้ง จนท. ว่า "เป็นแพทย์/พยาบาล ขอสายปรึกษาอาจารย์แพทย์เวร หรือแพทย์ประจำบ้านนิติเวช"</div><div class="d-flex gap-2"><a href="tel:043363559" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ธุรการ/DNA</a><a href="tel:043363386" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> ชันสูตรศพ</a></div></div></div>
+            <div class="col-12 col-lg-6"><div class="contact-item-card"><div class="fw-bold">กลุ่มงานนิติเวช รพ.ขอนแก่น</div><div class="text-muted small mb-2">ปรึกษาเรื่องการส่งศพผ่าชันสูตรในเขตสุขภาพ และการออกใบรายงานบาดแผล (ต่อ "กลุ่มงานนิติเวช")</div><a href="tel:043009900" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 043-009900</a></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">กลุ่มงานนิติเวช รพ.ชัยภูมิ</div><div class="text-muted small mb-2">ปรึกษาเคสนิติเวชในเขตจังหวัดชัยภูมิ</div><a href="tel:044104610" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 044-104610</a></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">สถาบันนิติเวชวิทยา รพ.ตำรวจ</div><div class="text-muted small mb-2">ปรึกษาข้อกฎหมาย/ศพคดีซับซ้อน</div><a href="tel:022076108" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 02-2076108</a></div></div>
+            <div class="col-12 col-md-6 col-lg-4"><div class="contact-item-card"><div class="fw-bold">สถาบันนิติวิทยาศาสตร์</div><div class="text-muted small mb-2">ปรึกษาเคสญาติร้องเรียน/คลางแคลงใจ</div><a href="tel:021423456" class="btn btn-outline-dark btn-sm w-100 rounded-pill"><i class="fas fa-phone me-1"></i> 02-142-3456</a></div></div>
           </div>
         </div>
       </div>
@@ -954,18 +1081,18 @@
 
   <!-- ================= 2. SETTINGS SECTION ================= -->
   <div id="settingsSection" class="section-content" style="display:none;">
-    <div class="custom-card p-3 mb-4 border-warning">
-      <i class="fas fa-info-circle text-warning me-2"></i> เพิ่มหรือลบรายชื่อต่างๆ ได้ที่นี่ ระบบจะอัปเดตไปที่ช่องให้เลือกตอนบันทึกเวร และใน PDF โดยอัตโนมัติ
+    <div class="custom-card p-3 mb-4">
+      <i class="fas fa-info-circle me-2" style="color: var(--bronze);"></i> เพิ่มหรือลบรายชื่อต่างๆ ได้ที่นี่ ระบบจะอัปเดตไปที่ช่องให้เลือกตอนบันทึกเวร และใน PDF โดยอัตโนมัติ
     </div>
     <div class="row g-3">
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ผู้ตรวจการ</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_supervisors" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('supervisors')">เพิ่ม</button></div><div id="list_supervisors" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ตำแหน่งผู้ตรวจการ</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_positions" class="form-control" placeholder="ระบุตำแหน่ง..."><button class="btn btn-primary" onclick="addDropdownItem('positions')">เพิ่ม</button></div><div id="list_positions" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">แพทย์</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_doctors" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('doctors')">เพิ่ม</button></div><div id="list_doctors" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">พยาบาล</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_nurses" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('nurses')">เพิ่ม</button></div><div id="list_nurses" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">EMT</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_emt" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('emt')">เพิ่ม</button></div><div id="list_emt" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ผู้ช่วยเหลือ (NA)</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_helpers" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('helpers')">เพิ่ม</button></div><div id="list_helpers" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">พนักงานเปล</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_porters" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('porters')">เพิ่ม</button></div><div id="list_porters" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
-      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ห้องบัตร</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_cardStaff" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('cardStaff')">เพิ่ม</button></div><div id="list_cardStaff" class="bg-white rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ผู้ตรวจการ</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_supervisors" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('supervisors')">เพิ่ม</button></div><div id="list_supervisors" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ตำแหน่งผู้ตรวจการ</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_positions" class="form-control" placeholder="ระบุตำแหน่ง..."><button class="btn btn-primary" onclick="addDropdownItem('positions')">เพิ่ม</button></div><div id="list_positions" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">แพทย์</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_doctors" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('doctors')">เพิ่ม</button></div><div id="list_doctors" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">พยาบาล</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_nurses" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('nurses')">เพิ่ม</button></div><div id="list_nurses" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">EMT</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_emt" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('emt')">เพิ่ม</button></div><div id="list_emt" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ผู้ช่วยเหลือ (NA)</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_helpers" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('helpers')">เพิ่ม</button></div><div id="list_helpers" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">พนักงานเปล</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_porters" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('porters')">เพิ่ม</button></div><div id="list_porters" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-6"><div class="setting-card"><div class="setting-header">ห้องบัตร</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_cardStaff" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('cardStaff')">เพิ่ม</button></div><div id="list_cardStaff" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
       
       <div class="col-md-6">
         <div class="setting-card">
@@ -978,7 +1105,7 @@
               <div class="col-12"><input type="file" id="add_head_sig" class="form-control" accept="image/*" title="อัปโหลดลายเซ็น"></div>
               <div class="col-12"><button class="btn btn-primary w-100" onclick="addDropdownItemComplex('head')">เพิ่ม / อัปเดต</button></div>
             </div>
-            <div id="list_head" class="bg-white rounded-3 overflow-hidden mt-2"></div>
+            <div id="list_head" class="bg-light rounded-3 overflow-hidden mt-2"></div>
           </div>
         </div>
       </div>
@@ -993,7 +1120,7 @@
               <div class="col-12"><input type="file" id="add_director_sig" class="form-control" accept="image/*" title="อัปโหลดลายเซ็น"></div>
               <div class="col-12"><button class="btn btn-primary w-100" onclick="addDropdownItemComplex('director')">เพิ่ม / อัปเดต</button></div>
             </div>
-            <div id="list_director" class="bg-white rounded-3 overflow-hidden mt-2"></div>
+            <div id="list_director" class="bg-light rounded-3 overflow-hidden mt-2"></div>
           </div>
         </div>
       </div>
@@ -1033,7 +1160,7 @@
         <div class="col-6"><label class="form-label">พยาบาล 2</label><select class="form-select select2-input list-nurses" name="NurseER2"></select></div>
         <div class="col-6"><label class="form-label">พยาบาล 3</label><select class="form-select select2-input list-nurses" name="NurseER3"></select></div>
         <div class="col-6"><label class="form-label">พยาบาล 4</label><select class="form-select select2-input list-nurses" name="NurseER4"></select></div>
-        <div class="col-12"><label class="form-label text-warning">EMT</label><select class="form-select select2-input list-emt" name="EMT"></select></div>
+        <div class="col-12"><label class="form-label fw-bold text-danger">EMT</label><select class="form-select select2-input list-emt" name="EMT"></select></div>
         <div class="col-12"><label class="form-label">ผู้ช่วยเหลือ ER</label><select class="form-select select2-input list-helpers" name="HelperER"></select></div>
       </div>
       <div class="stats-container mt-3"><span class="stat-title"><i class="fas fa-chart-line me-1"></i> สถิติผู้ป่วย ER</span><div class="row g-2">
@@ -1044,15 +1171,15 @@
         <div class="col-6 col-md"><input type="number" class="form-control text-center" name="StatER_Autopsy" placeholder="ชันสูตร" id="input_ER_Autopsy"></div>
         
         <div class="col-12 mt-2" id="box_ER_EMS_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคส EMS (ER)</label>
+            <label class="form-label text-danger">รายละเอียดเคส EMS (ER)</label>
             <input type="text" class="form-control" name="EMS_Detail" placeholder="ระบุรายละเอียดเคส EMS...">
         </div>
         <div class="col-12 mt-2" id="box_ER_Dead_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคส Dead (ER)</label>
+            <label class="form-label text-danger">รายละเอียดเคส Dead (ER)</label>
             <input type="text" class="form-control" name="ER_Dead_Detail" placeholder="ระบุรายละเอียดเคสเสียชีวิต...">
         </div>
         <div class="col-12 mt-2" id="box_ER_Autopsy_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคสชันสูตร (ER)</label>
+            <label class="form-label text-danger">รายละเอียดเคสชันสูตร (ER)</label>
             <input type="text" class="form-control" name="Autopsy_Detail" placeholder="ระบุรายละเอียดเคสชันสูตร...">
         </div>
       </div></div></div></div>
@@ -1063,22 +1190,22 @@
         <div class="col-12"><label class="form-label">ผู้ช่วยเหลือ</label><select class="form-select select2-input list-helpers" name="HelperLR"></select></div>
       </div>
       <div class="stats-container mt-3"><div class="row g-2 text-center">
-        <div class="col-3 col-md"><label class="small mb-1">ยกมา</label><input type="number" class="form-control text-center" name="StatLR_Carry"></div>
-        <div class="col-3 col-md"><label class="small mb-1">รับใหม่</label><input type="number" class="form-control text-center" name="StatLR_New"></div>
-        <div class="col-3 col-md"><label class="small mb-1">ย้ายไป</label><input type="number" class="form-control text-center" name="StatLR_Move"></div>
-        <div class="col-3 col-md"><label class="small mb-1">Refer</label><input type="number" class="form-control text-center" name="StatLR_Refer"></div>
-        <div class="col-3 col-md"><label class="small mb-1">D/C</label><input type="number" class="form-control text-center" name="StatLR_DC"></div>
-        <div class="col-3 col-md"><label class="small mb-1">ปฏิเสธ</label><input type="number" class="form-control text-center" name="StatLR_Refuse" id="input_LR_Refuse"></div>
-        <div class="col-3 col-md"><label class="small mb-1">คลอด</label><input type="number" class="form-control text-center" name="StatLR_Birth"></div>
-        <div class="col-3 col-md"><label class="small mb-1">Dead</label><input type="number" class="form-control text-center" name="StatLR_Dead" id="input_LR_Dead"></div>
-        <div class="col-12 col-md"><label class="small mb-1 text-warning">คงเหลือ</label><input type="number" class="form-control text-center" name="StatLR_Remain"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ยกมา</label><input type="number" class="form-control text-center" name="StatLR_Carry"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">รับใหม่</label><input type="number" class="form-control text-center" name="StatLR_New"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ย้ายไป</label><input type="number" class="form-control text-center" name="StatLR_Move"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">Refer</label><input type="number" class="form-control text-center" name="StatLR_Refer"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">D/C</label><input type="number" class="form-control text-center" name="StatLR_DC"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ปฏิเสธ</label><input type="number" class="form-control text-center" name="StatLR_Refuse" id="input_LR_Refuse"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">คลอด</label><input type="number" class="form-control text-center" name="StatLR_Birth"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">Dead</label><input type="number" class="form-control text-center" name="StatLR_Dead" id="input_LR_Dead"></div>
+        <div class="col-12 col-md"><label class="small text-muted mb-1">คงเหลือ</label><input type="number" class="form-control text-center" name="StatLR_Remain"></div>
         
         <div class="col-12 mt-2 text-start" id="box_LR_Dead_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคส Dead (LR)</label>
+            <label class="form-label text-danger">รายละเอียดเคส Dead (LR)</label>
             <input type="text" class="form-control" name="LR_Dead_Detail" placeholder="ระบุรายละเอียด...">
         </div>
         <div class="col-12 mt-2 text-start" id="box_LR_Refuse_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคสปฏิเสธการรักษา (LR)</label>
+            <label class="form-label text-danger">รายละเอียดเคสปฏิเสธการรักษา (LR)</label>
             <input type="text" class="form-control" name="LR_Refuse_Detail" placeholder="ระบุรายละเอียด...">
         </div>
       </div></div></div></div>
@@ -1090,23 +1217,23 @@
         <div class="col-12"><label class="form-label">ผู้ช่วยเหลือ</label><select class="form-select select2-input list-helpers" name="HelperIPD2"></select></div>
       </div>
       <div class="stats-container mt-3"><div class="row g-2 text-center">
-        <div class="col-3 col-md"><label class="small mb-1">ยกมา</label><input type="number" class="form-control text-center" name="StatIPD2_Carry"></div>
-        <div class="col-3 col-md"><label class="small mb-1">รับใหม่</label><input type="number" class="form-control text-center" name="StatIPD2_New"></div>
-        <div class="col-3 col-md"><label class="small mb-1">รับย้าย</label><input type="number" class="form-control text-center" name="StatIPD2_RecMove"></div>
-        <div class="col-3 col-md"><label class="small mb-1">ย้ายไป</label><input type="number" class="form-control text-center" name="StatIPD2_Move"></div>
-        <div class="col-3 col-md"><label class="small mb-1">Refer</label><input type="number" class="form-control text-center" name="StatIPD2_Refer"></div>
-        <div class="col-3 col-md"><label class="small mb-1">D/C</label><input type="number" class="form-control text-center" name="StatIPD2_DC"></div>
-        <div class="col-3 col-md"><label class="small mb-1">ปฏิเสธ</label><input type="number" class="form-control text-center" name="StatIPD2_Refuse" id="input_IPD2_Refuse"></div>
-        <div class="col-3 col-md"><label class="small mb-1">Dead</label><input type="number" class="form-control text-center" name="StatIPD2_Dead" id="input_IPD2_Dead"></div>
-        <div class="col-6 col-md"><label class="small text-warning mb-1 fw-bold">คงเหลือ</label><input type="number" class="form-control text-center fw-bold" name="StatIPD2_Remain" readonly></div>
-        <div class="col-6 col-md"><label class="small mb-1">HW</label><input type="number" class="form-control text-center" name="StatIPD2_HW"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ยกมา</label><input type="number" class="form-control text-center" name="StatIPD2_Carry"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">รับใหม่</label><input type="number" class="form-control text-center" name="StatIPD2_New"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">รับย้าย</label><input type="number" class="form-control text-center" name="StatIPD2_RecMove"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ย้ายไป</label><input type="number" class="form-control text-center" name="StatIPD2_Move"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">Refer</label><input type="number" class="form-control text-center" name="StatIPD2_Refer"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">D/C</label><input type="number" class="form-control text-center" name="StatIPD2_DC"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ปฏิเสธ</label><input type="number" class="form-control text-center" name="StatIPD2_Refuse" id="input_IPD2_Refuse"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">Dead</label><input type="number" class="form-control text-center" name="StatIPD2_Dead" id="input_IPD2_Dead"></div>
+        <div class="col-6 col-md"><label class="small mb-1 fw-bold" style="color: var(--bronze);">คงเหลือ</label><input type="number" class="form-control text-center fw-bold" name="StatIPD2_Remain" readonly></div>
+        <div class="col-6 col-md"><label class="small text-muted mb-1">HW</label><input type="number" class="form-control text-center" name="StatIPD2_HW"></div>
 
         <div class="col-12 mt-2 text-start" id="box_IPD2_Dead_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคส Dead (IPD หญิง)</label>
+            <label class="form-label text-danger">รายละเอียดเคส Dead (IPD หญิง)</label>
             <input type="text" class="form-control" name="IPD2_Dead_Detail" placeholder="ระบุรายละเอียด...">
         </div>
         <div class="col-12 mt-2 text-start" id="box_IPD2_Refuse_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคสปฏิเสธการรักษา (IPD หญิง)</label>
+            <label class="form-label text-danger">รายละเอียดเคสปฏิเสธการรักษา (IPD หญิง)</label>
             <input type="text" class="form-control" name="IPD2_Refuse_Detail" placeholder="ระบุรายละเอียด...">
         </div>
       </div></div></div></div>
@@ -1118,23 +1245,23 @@
         <div class="col-12"><label class="form-label">ผู้ช่วยเหลือ</label><select class="form-select select2-input list-helpers" name="HelperIPD3"></select></div>
       </div>
       <div class="stats-container mt-3"><div class="row g-2 text-center">
-        <div class="col-3 col-md"><label class="small mb-1">ยกมา</label><input type="number" class="form-control text-center" name="StatIPD3_Carry"></div>
-        <div class="col-3 col-md"><label class="small mb-1">รับใหม่</label><input type="number" class="form-control text-center" name="StatIPD3_New"></div>
-        <div class="col-3 col-md"><label class="small mb-1">รับย้าย</label><input type="number" class="form-control text-center" name="StatIPD3_RecMove"></div>
-        <div class="col-3 col-md"><label class="small mb-1">ย้ายไป</label><input type="number" class="form-control text-center" name="StatIPD3_Move"></div>
-        <div class="col-3 col-md"><label class="small mb-1">Refer</label><input type="number" class="form-control text-center" name="StatIPD3_Refer"></div>
-        <div class="col-3 col-md"><label class="small mb-1">D/C</label><input type="number" class="form-control text-center" name="StatIPD3_DC"></div>
-        <div class="col-3 col-md"><label class="small mb-1">ปฏิเสธ</label><input type="number" class="form-control text-center" name="StatIPD3_Refuse" id="input_IPD3_Refuse"></div>
-        <div class="col-3 col-md"><label class="small mb-1">Dead</label><input type="number" class="form-control text-center" name="StatIPD3_Dead" id="input_IPD3_Dead"></div>
-        <div class="col-6 col-md"><label class="small text-warning mb-1 fw-bold">คงเหลือ</label><input type="number" class="form-control text-center fw-bold" name="StatIPD3_Remain" readonly></div>
-        <div class="col-6 col-md"><label class="small mb-1">HW</label><input type="number" class="form-control text-center" name="StatIPD3_HW"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ยกมา</label><input type="number" class="form-control text-center" name="StatIPD3_Carry"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">รับใหม่</label><input type="number" class="form-control text-center" name="StatIPD3_New"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">รับย้าย</label><input type="number" class="form-control text-center" name="StatIPD3_RecMove"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ย้ายไป</label><input type="number" class="form-control text-center" name="StatIPD3_Move"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">Refer</label><input type="number" class="form-control text-center" name="StatIPD3_Refer"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">D/C</label><input type="number" class="form-control text-center" name="StatIPD3_DC"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">ปฏิเสธ</label><input type="number" class="form-control text-center" name="StatIPD3_Refuse" id="input_IPD3_Refuse"></div>
+        <div class="col-3 col-md"><label class="small text-muted mb-1">Dead</label><input type="number" class="form-control text-center" name="StatIPD3_Dead" id="input_IPD3_Dead"></div>
+        <div class="col-6 col-md"><label class="small mb-1 fw-bold" style="color: var(--bronze);">คงเหลือ</label><input type="number" class="form-control text-center fw-bold" name="StatIPD3_Remain" readonly></div>
+        <div class="col-6 col-md"><label class="small text-muted mb-1">HW</label><input type="number" class="form-control text-center" name="StatIPD3_HW"></div>
 
         <div class="col-12 mt-2 text-start" id="box_IPD3_Dead_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคส Dead (IPD ชาย)</label>
+            <label class="form-label text-danger">รายละเอียดเคส Dead (IPD ชาย)</label>
             <input type="text" class="form-control" name="IPD3_Dead_Detail" placeholder="ระบุรายละเอียด...">
         </div>
         <div class="col-12 mt-2 text-start" id="box_IPD3_Refuse_Detail" style="display:none;">
-            <label class="form-label text-warning">รายละเอียดเคสปฏิเสธการรักษา (IPD ชาย)</label>
+            <label class="form-label text-danger">รายละเอียดเคสปฏิเสธการรักษา (IPD ชาย)</label>
             <input type="text" class="form-control" name="IPD3_Refuse_Detail" placeholder="ระบุรายละเอียด...">
         </div>
       </div></div></div></div>
@@ -1168,9 +1295,9 @@
       </div></div>
 
       <div class="custom-card"><div class="card-title-bar"><i class="fas fa-exclamation-triangle"></i> 9. ปัญหาที่พบ</div><div class="card-body-custom">
-        <div class="table-responsive border border-secondary rounded-4 mb-3">
-          <table class="table table-sm mb-0 align-middle">
-            <thead><tr class="text-center"><th class="text-start ps-3 py-2" width="60%">ประเด็น</th><th class="py-2">พบ</th><th class="py-2">ไม่พบ</th></tr></thead>
+        <div class="table-responsive border rounded-4 mb-3">
+          <table class="table table-striped table-sm mb-0 align-middle">
+            <thead class="table-light"><tr class="text-center"><th class="text-start ps-3 py-2" width="60%">ประเด็น</th><th class="py-2">พบ</th><th class="py-2">ไม่พบ</th></tr></thead>
             <tbody>
               <tr>
                 <td class="ps-3 align-top pt-2">
@@ -1257,13 +1384,13 @@
         <div class="mb-3"><label class="form-label">ข้อเสนอแนะ หัวหน้ากลุ่มงาน</label><textarea class="form-control" name="HeadNurse_Comment" rows="2"></textarea></div>
       </div></div>
 
-      <div class="custom-card border-warning">
+      <div class="custom-card">
         <div class="card-title-bar"><i class="fas fa-file-signature"></i> 11. ลายมือชื่อผู้รายงาน</div>
         <div class="card-body-custom">
-           <div class="alert alert-light small mb-3 border-0 rounded-4 text-dark">
-             <i class="fas fa-info-circle text-warning me-1"></i> รายชื่อผู้อำนวยการ และ หัวหน้ากลุ่มงาน จะถูกประทับลงในเอกสาร PDF และ PNG อัตโนมัติ ตามที่ได้ระบุไว้ในเมนู 'ตั้งค่า'
+           <div class="alert alert-light small mb-3 border rounded-4">
+             <i class="fas fa-info-circle me-1" style="color: var(--bronze);"></i> รายชื่อผู้อำนวยการ และ หัวหน้ากลุ่มงาน จะถูกประทับลงในเอกสาร PDF และ PNG อัตโนมัติ ตามที่ได้ระบุไว้ในเมนู 'ตั้งค่า'
            </div>
-           <label class="form-label text-warning"><i class="fas fa-pen-nib me-1"></i> กรุณาเซ็นชื่อในกรอบด้านล่าง (ผู้ตรวจการเวร)</label>
+           <label class="form-label fw-bold"><i class="fas fa-pen-nib me-1"></i> กรุณาเซ็นชื่อในกรอบด้านล่าง (ผู้ตรวจการเวร)</label>
            <div class="signature-wrapper mb-2">
              <button type="button" class="btn btn-sm btn-light border btn-clear-sig" onclick="clearSignature()"><i class="fas fa-eraser"></i> ลบ/เขียนใหม่</button>
              <canvas id="signaturePad"></canvas>
@@ -1284,7 +1411,7 @@
     <div class="custom-card card-body-custom">
       <div class="table-responsive">
         <table id="dataTable" class="table table-hover align-middle w-100">
-          <thead><tr><th style="min-width:120px;">วันที่/เวร</th><th>ผู้ตรวจการ</th><th class="text-center" style="min-width:210px;">การจัดการไฟล์</th><th class="text-end" style="min-width:90px;">แก้ไข</th></tr></thead>
+          <thead class="table-light"><tr><th style="min-width:120px;">วันที่/เวร</th><th>ผู้ตรวจการ</th><th class="text-center" style="min-width:210px;">การจัดการไฟล์</th><th class="text-end" style="min-width:90px;">แก้ไข</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -1296,9 +1423,9 @@
     <div class="ho-bg pb-5">
       <div class="ho-header">
         <div class="d-flex align-items-center gap-3">
-          <i class="fas fa-heartbeat fa-2x text-warning"></i>
+          <i class="fas fa-heartbeat fa-2x" style="color: var(--bronze);"></i>
           <div>
-            <h1 class="mb-0 fw-bold fs-4">คู่มือพยาบาลตรวจการ</h1>
+            <h1 class="mb-0 fw-bold fs-4 font-serif-editorial">คู่มือพยาบาลตรวจการ</h1>
             <p class="mb-0 opacity-75 small">Nurse Supervisor Guide — โรงพยาบาลชุมชน</p>
           </div>
         </div>
@@ -1307,7 +1434,7 @@
             <p class="mb-0 fw-bold">คู่มือปฏิบัติงานหลัก</p>
             <p class="mb-0 small opacity-75">เลือกหมวดหมู่เพื่ออ่านรายละเอียด</p>
           </div>
-          <button onclick="window.print()" class="btn btn-primary rounded-circle print-hide shadow-sm" style="width:46px; height:46px;" title="พิมพ์ Infographic">
+          <button onclick="window.print()" class="btn btn-light rounded-circle print-hide shadow-sm" style="width:46px; height:46px;" title="พิมพ์ Infographic">
             <i class="fas fa-print"></i>
           </button>
         </div>
@@ -1330,7 +1457,7 @@
             <div class="col"><div class="ho-card theme-teal"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-ambulance"></i></div><div><div class="ho-module-badge">Module 03</div><h3 class="ho-title">ระบบการส่งต่อผู้ป่วย</h3><p class="ho-subtitle">Patient Referral System</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>เคสที่ต้อง Refer:</b><br><span class="ho-mini-badge badge-rose">ผ่าตัดเฉพาะทาง</span> <span class="ho-mini-badge badge-rose">ต้องการ ICU จริง</span><br><span class="ho-mini-badge badge-rose">CT/MRI ฉุกเฉิน</span> <span class="ho-mini-badge badge-rose">ขาดแพทย์เฉพาะทาง</span></div></li><li><div class="ho-bullet"></div><div><b>รายงาน ISBAR:</b> Identify / Situation / Background / Assessment / Recommend</div></li><li><div class="ho-bullet"></div><div><b>เตรียมผู้ป่วย:</b> Stabilize V/S &rarr; เตรียมเอกสาร &rarr; ขอ Consent &rarr; ให้การรักษาต่อ</div></li><li><div class="ho-bullet"></div><div><b>ประสาน EMS:</b> จัดรถพร้อม Escort &rarr; ส่งมอบข้อมูลให้ทีม</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">ISBAR</span><span class="ho-tag">Transfer Decision</span><span class="ho-tag">EMS</span><span class="ho-tag">Referral Audit</span></div><div class="ho-alert-area"><i class="fas fa-clock text-primary me-1"></i> เป้าหมาย: Door-to-Door สำหรับผู้ป่วยวิกฤตไม่ควรเกิน 30 นาที</div></div></div></div>
             <div class="col"><div class="ho-card theme-green"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-shield-alt"></i></div><div><div class="ho-module-badge">Module 04</div><h3 class="ho-title">คุณภาพและความปลอดภัย</h3><p class="ho-subtitle">HA & 2P Safety Goals</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>จัดการทันที:</b> เมื่อเกิดเหตุ (เช่น ตกเตียง) ให้รักษา Situation/ความปลอดภัยผู้ป่วยก่อน</div></li><li><div class="ho-bullet"></div><div><b>Incident Report:</b> บันทึก IR ภายในเวร ระบุข้อเท็จจริง ห้ามซ่อน/ห้ามแก้</div></li><li><div class="ho-bullet"></div><div><b>SIMPLE Goals:</b> Safe Surgery, Infection Control, Med Error, Process, Line, Emergency</div></li><li><div class="ho-bullet"></div><div><b>IC & Med Error:</b> ดู Hand Hygiene / ให้ยาผิดต้องหยุดยา, แจ้งแพทย์, เขียน IR</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">SIMPLE Goals</span><span class="ho-tag">Incident Report</span><span class="ho-tag">Hand Hygiene</span><span class="ho-tag">Open Disclosure</span></div><div class="ho-alert-area"><i class="fas fa-check-circle text-success me-1"></i> วัฒนธรรม 'Just Culture': รายงานเพื่อเรียนรู้และป้องกัน ไม่ใช่เพื่อลงโทษ</div></div></div></div>
             <div class="col"><div class="ho-card theme-purple"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-balance-scale"></i></div><div><div class="ho-module-badge">Module 05</div><h3 class="ho-title">กฎหมายและสิทธิผู้ป่วย</h3><p class="ho-subtitle">Law & Conflict Resolution</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>รับมือร้องเรียน:</b> พาไปห้องเงียบ &rarr; ฟังไม่ขัด &rarr; อธิบายข้อเท็จจริง &rarr; ไม่โต้เถียง</div></li><li><div class="ho-bullet"></div><div><b>Violence:</b> เอาบุคลากรออกก่อน &rarr; แจ้ง รปภ./ตำรวจ &rarr; ดูแล Second Victim</div></li><li><div class="ho-bullet"></div><div><b>สิทธิผู้ป่วย:</b> รับทราบข้อมูล / ปฏิเสธ (AMA) / ความลับ (PDPA) / มีผู้ดูแล</div></li><li><div class="ho-bullet"></div><div><b>จัดการศพ & นิติเวช:</b> ตายผิดธรรมชาติ &rarr; แจ้งตำรวจ &rarr; อย่าทิ้งหลักฐาน</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Patient Rights</span><span class="ho-tag">AMA Form</span><span class="ho-tag">PDPA</span><span class="ho-tag">Medicolegal</span></div><div class="ho-alert-area"><i class="fas fa-gavel text-primary me-1"></i> หลักทอง: ไม่แน่ใจกฎหมาย อย่าทำคนเดียว ให้ปรึกษาผู้บริหารทันที</div></div></div></div>
-            <div class="col"><div class="ho-card text-white p-4 d-flex flex-column justify-content-center border-top-0" style="background: linear-gradient(135deg, #1e293b, #334155);"><div class="d-flex align-items-center gap-2 mb-4"><i class="fas fa-clipboard-check fa-3x mb-3 text-warning"></i><h2 class="fw-bold fs-4 mb-3">Checklist ก่อนส่งเวร</h2></div><ul class="ho-list mt-2 mb-4" style="font-size: 0.95rem;"><li><i class="far fa-square text-warning me-2"></i> บันทึก Supervisor Log ครบถ้วน</li><li><i class="far fa-square text-warning me-2"></i> รายงาน Incident Report เรียบร้อย</li><li><i class="far fa-square text-warning me-2"></i> เคลียร์เคส Refer เรียบร้อย / ดำเนินการอยู่</li><li><i class="far fa-square text-warning me-2"></i> จัดเตรียมอัตรากำลังของเวรถัดไป</li></ul><p class="mt-auto pt-3 border-top border-secondary text-light opacity-75" style="font-size: 0.8rem;">พยาบาลตรวจการคือแกนหลักในการดูแลระบบ รักษามาตรฐาน และดูแลบุคลากรในผลัด</p></div></div>
+            <div class="col"><div class="ho-card text-white p-4 d-flex flex-column justify-content-center border-top-0" style="background: linear-gradient(135deg, #141619, #243342);"><div class="d-flex align-items-center gap-2 mb-4"><i class="fas fa-clipboard-check fa-3x mb-3" style="color: var(--bronze);"></i><h2 class="fw-bold fs-4 mb-3">Checklist ก่อนส่งเวร</h2></div><ul class="ho-list mt-2 mb-4" style="font-size: 0.95rem;"><li><i class="far fa-square me-2" style="color: var(--bronze);"></i> บันทึก Supervisor Log ครบถ้วน</li><li><i class="far fa-square me-2" style="color: var(--bronze);"></i> รายงาน Incident Report เรียบร้อย</li><li><i class="far fa-square me-2" style="color: var(--bronze);"></i> เคลียร์เคส Refer เรียบร้อย / ดำเนินการอยู่</li><li><i class="far fa-square me-2" style="color: var(--bronze);"></i> จัดเตรียมอัตรากำลังของเวรถัดไป</li></ul><p class="mt-auto pt-3 border-top border-secondary text-light opacity-75" style="font-size: 0.8rem;">พยาบาลตรวจการคือแกนหลักในการดูแลระบบ รักษามาตรฐาน และดูแลบุคลากรในผลัด</p></div></div>
           </div>
         </div>
 
@@ -1338,7 +1465,7 @@
           <div class="print-page-break pt-2">
             <div class="d-flex align-items-center gap-3 mb-4">
               <div class="bg-indigo text-white p-3 rounded-4 shadow-sm"><i class="fas fa-briefcase-medical fs-2"></i></div>
-              <div><h2 class="mb-0 fw-bold fs-3 text-white">แนวทางนิติเวชคลินิก</h2><p class="mb-0 fw-bold text-warning">Clinical Forensic Medicine (Step-by-Step)</p></div>
+              <div><h2 class="mb-0 fw-bold fs-3 text-dark">แนวทางนิติเวชคลินิก</h2><p class="mb-0 fw-bold" style="color: var(--bronze);">Clinical Forensic Medicine (Step-by-Step)</p></div>
             </div>
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
               <div class="col"><div class="ho-card theme-indigo"><div class="ho-step-badge bg-indigo">Step 1</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-file-signature"></i></div><div><h3 class="ho-title fs-5">เตรียมพร้อม & สิทธิ</h3><p class="ho-subtitle">Pre-exam & Consent</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>เคสส่งชันสูตร/แจ้งตำรวจ (ตายผิดธรรมชาติ):</b><br><span class="ho-mini-badge badge-indigo">ฆ่าตัวตาย</span> <span class="ho-mini-badge badge-indigo">ถูกทำร้าย</span><br><span class="ho-mini-badge badge-indigo">สัตว์ทำร้าย</span> <span class="ho-mini-badge badge-indigo">อุบัติเหตุ</span><br><span class="ho-mini-badge badge-indigo">ตายไม่ทราบสาเหตุ/ตายใน 24ชม.</span></div></li><li><div class="ho-bullet"></div><div><b>ขอ Consent:</b> ขอความยินยอมก่อนตรวจ/เก็บหลักฐาน/ถ่ายภาพ (ใบ Consent แยก)</div></li><li><div class="ho-bullet"></div><div><b>ความลับ:</b> ห้ามเปิดเผยข้อมูลถ้าไม่มีหนังสือราชการสั่ง</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Police</span><span class="ho-tag">Consent</span><span class="ho-tag">PDPA</span></div><div class="ho-alert-area"><i class="fas fa-ambulance text-danger me-1"></i> หากฉุกเฉิน: ชีวิตผู้ป่วยมาก่อน รักษาก่อนได้ทันทีไม่ต้องรอตำรวจ</div></div></div></div>
@@ -1346,7 +1473,7 @@
               <div class="col"><div class="ho-card theme-emerald"><div class="ho-step-badge bg-emerald">Step 3</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-box"></i></div><div><h3 class="ho-title fs-5">การเก็บวัตถุพยาน</h3><p class="ho-subtitle">Evidence Collection</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>คดีทางเพศ:</b> <span class="text-success fw-bold">หากไม่มีชุด SAEK ให้ Refer ส่งแม่ข่ายทันที (< 72 ชม.)</span></div></li><li><div class="ho-bullet"></div><div><b>ถุงกระดาษ:</b> เสื้อผ้า/หลักฐานชีวภาพต้องใส่ 'ถุงกระดาษ' แยกชิ้น ห้ามพลาสติก</div></li><li><div class="ho-bullet"></div><div><b>DNA Swab:</b> ปล่อยให้แห้งในอากาศเย็นก่อนเก็บ ห้ามใช้ความร้อนเป่า</div></li><li><div class="ho-bullet"></div><div><b>เก็บเลือด:</b> เจาะก่อนให้สารน้ำ ห้ามใช้แอลกอฮอล์เช็ด (ใช้ Povidone-iodine แทน)</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Paper Bag</span><span class="ho-tag">DNA Swab</span><span class="ho-tag">Toxicology</span></div><div class="ho-alert-area"><i class="fas fa-tag text-success me-1"></i> Label ทันที: ระบุชื่อ HN วันเวลา ผู้เก็บ และซีลปิดทับลายเซ็น</div></div></div></div>
               <div class="col"><div class="ho-card theme-rose"><div class="ho-step-badge bg-rose">Step 4</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-camera"></i></div><div><h3 class="ho-title fs-5">ถ่ายภาพ & เวชระเบียน</h3><p class="ho-subtitle">Photo & Documentation</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>ถ่ายภาพ:</b> ถ่ายก่อนล้างแผลเสมอ ถ่าย 3 ระยะ: ภาพรวม &rarr; อ้างอิง &rarr; Close-up</div></li><li><div class="ho-bullet"></div><div><b>ใช้ Scale:</b> วางไม้บรรทัดระนาบเดียวกับแผล ถ่ายทั้งแบบมี/ไม่มี Scale คู่กัน</div></li><li><div class="ho-bullet"></div><div><b>บันทึก 5W1H:</b> ใคร ทำอะไร ที่ไหน เมื่อไหร่ อย่างไร บันทึกเฉพาะข้อเท็จจริง ห้ามเดา</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Scale Rule</span><span class="ho-tag">5W1H</span><span class="ho-tag">Metadata</span></div><div class="ho-alert-area"><i class="fas fa-exclamation-circle text-danger me-1"></i> ถ่ายรูปก่อนรักษา: เพราะเมื่อเย็บแผลหรือล้างแล้ว ลักษณะแผลจะเปลี่ยนไป</div></div></div></div>
               <div class="col"><div class="ho-card theme-fuchsia"><div class="ho-step-badge bg-fuchsia">Step 5</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-link"></i></div><div><h3 class="ho-title fs-5">ส่งมอบหลักฐาน & ศพ</h3><p class="ho-subtitle">Chain of Custody & Autopsy</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>บันทึกส่งมอบ:</b> ใช้ Chain of Custody Form ระบุผู้ส่ง-รับทุกครั้ง ห้ามวางทิ้งไว้</div></li><li><div class="ho-bullet"></div><div><b>การส่งต่อ:</b> ตรวจสอบ Seal ก่อนส่งมอบตำรวจ/Lab พร้อมเก็บสำเนาฟอร์ม</div></li><li><div class="ho-bullet"></div><div><b>ส่งชันสูตรศพ:</b> <span class="text-danger fw-bold">ตายผิดธรรมชาติ ห้ามล้างศพ ห้ามถอดสาย IV/Tube ผูกป้ายส่งชันสูตรทันที</span></div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Chain of Custody</span><span class="ho-tag">Autopsy</span><span class="ho-tag">Transfer Form</span></div><div class="ho-alert-area"><i class="fas fa-link text-primary me-1"></i> ห้ามขาดสาย: หาก Chain of Custody ขาด หลักฐานอาจถูกปฏิเสธในศาล</div></div></div></div>
-              <div class="col"><div class="ho-card text-white p-4 d-flex flex-column border-top-0" style="background: linear-gradient(135deg, #1e293b, #0f172a);"><div class="d-flex align-items-center gap-2 mb-4"><i class="fas fa-exclamation-circle fs-3 text-danger"></i><h2 class="fw-bold fs-5 mb-0">สิ่งที่ต้องจำเสมอ (Quick Ref)</h2></div><ul class="ho-list mb-0 flex-grow-1" style="font-size: 0.85rem; color: #cbd5e1;"><li><span class="text-danger fw-bold font-monospace me-2">01</span> <span>ถ่ายรูปบาดแผล <b class="text-white">ก่อนล้าง/รักษาเสมอ</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">02</span> <span>หลักฐานชีวภาพใช้ <b class="text-white">ถุงกระดาษเท่านั้น</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">03</span> <span><b class="text-white">Label ทันที</b> หลังเก็บ ห้ามรอ</span></li><li><span class="text-danger fw-bold font-monospace me-2">04</span> <span>ปล่อย DNA Swab ให้ <b class="text-white">แห้งก่อนปิด</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">05</span> <span>ห้ามใช้แอลกอฮอล์เช็ดผิวก่อนเจาะเลือด</span></li><li><span class="text-danger fw-bold font-monospace me-2">06</span> <span>บันทึกคำพูด (Verbatim) ห้ามตีความเอง</span></li><li><span class="text-danger fw-bold font-monospace me-2">07</span> <span><b class="text-white">อย่าขาดสาย</b> Chain of Custody</span></li><li><span class="text-danger fw-bold font-monospace me-2">08</span> <span>ห้ามระบุรอยยิงเข้า/ออกเอง</span></li><li><span class="text-danger fw-bold font-monospace me-2">09</span> <span>พบเด็กถูกทำร้าย <b class="text-white">ต้องรายงานตามกฎหมาย</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">10</span> <span>ตายผิดธรรมชาติ 5 แบบ <b class="text-white">แจ้งตำรวจ+ส่งชันสูตร</b></span></li></ul></div></div>
+              <div class="col"><div class="ho-card text-white p-4 d-flex flex-column border-top-0" style="background: linear-gradient(135deg, #141619, #243342);"><div class="d-flex align-items-center gap-2 mb-4"><i class="fas fa-exclamation-circle fs-3 text-danger"></i><h2 class="fw-bold fs-5 mb-0">สิ่งที่ต้องจำเสมอ (Quick Ref)</h2></div><ul class="ho-list mb-0 flex-grow-1" style="font-size: 0.85rem; color: #cbd5e1;"><li><span class="text-danger fw-bold font-monospace me-2">01</span> <span>ถ่ายรูปบาดแผล <b class="text-white">ก่อนล้าง/รักษาเสมอ</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">02</span> <span>หลักฐานชีวภาพใช้ <b class="text-white">ถุงกระดาษเท่านั้น</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">03</span> <span><b class="text-white">Label ทันที</b> หลังเก็บ ห้ามรอ</span></li><li><span class="text-danger fw-bold font-monospace me-2">04</span> <span>ปล่อย DNA Swab ให้ <b class="text-white">แห้งก่อนปิด</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">05</span> <span>ห้ามใช้แอลกอฮอล์เช็ดผิวก่อนเจาะเลือด</span></li><li><span class="text-danger fw-bold font-monospace me-2">06</span> <span>บันทึกคำพูด (Verbatim) ห้ามตีความเอง</span></li><li><span class="text-danger fw-bold font-monospace me-2">07</span> <span><b class="text-white">อย่าขาดสาย</b> Chain of Custody</span></li><li><span class="text-danger fw-bold font-monospace me-2">08</span> <span>ห้ามระบุรอยยิงเข้า/ออกเอง</span></li><li><span class="text-danger fw-bold font-monospace me-2">09</span> <span>พบเด็กถูกทำร้าย <b class="text-white">ต้องรายงานตามกฎหมาย</b></span></li><li><span class="text-danger fw-bold font-monospace me-2">10</span> <span>ตายผิดธรรมชาติ 5 แบบ <b class="text-white">แจ้งตำรวจ+ส่งชันสูตร</b></span></li></ul></div></div>
             </div>
           </div>
         </div>
@@ -1355,7 +1482,7 @@
           <div class="print-page-break pt-2">
             <div class="d-flex align-items-center gap-3 mb-4">
               <div class="bg-rose text-white p-3 rounded-4 shadow-sm"><i class="fas fa-hand-holding-heart fs-2"></i></div>
-              <div><h2 class="mb-0 fw-bold fs-3 text-white">แนวทางปฏิบัติ OSCC (ศูนย์พึ่งได้)</h2><p class="mb-0 fw-bold text-warning">One Stop Crisis Center - การจัดการความรุนแรงต่อเด็ก สตรี และครอบครัว</p></div>
+              <div><h2 class="mb-0 fw-bold fs-3 text-dark">แนวทางปฏิบัติ OSCC (ศูนย์พึ่งได้)</h2><p class="mb-0 fw-bold text-danger">One Stop Crisis Center - การจัดการความรุนแรงต่อเด็ก สตรี และครอบครัว</p></div>
             </div>
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
               <div class="col"><div class="ho-card theme-rose"><div class="ho-step-badge bg-rose">Step 1</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-user-shield"></i></div><div><h3 class="ho-title fs-5">คัดกรอง & ความปลอดภัย</h3><p class="ho-subtitle">Screening & Safety</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>แยกพื้นที่ (Privacy):</b> จัดให้อยู่ในห้องที่เป็นสัดส่วน มิดชิด เพื่อปกป้องสิทธิ ลดความหวาดระแวง และป้องกันผู้ก่อเหตุตามมาซ้ำเติม</div></li><li><div class="ho-bullet"></div><div><b>ประเมินความปลอดภัย:</b> หากผู้ก่อเหตุมาด้วยหรือมีแนวโน้มคุกคาม ให้ประสาน รปภ. / ตำรวจ ทันที</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Privacy</span><span class="ho-tag">Security</span></div><div class="ho-alert-area"><i class="fas fa-lock text-danger me-1"></i> ความปลอดภัยของผู้ป่วยและเจ้าหน้าที่ ต้องมาก่อนเสมอ</div></div></div></div>
@@ -1363,7 +1490,7 @@
               <div class="col"><div class="ho-card theme-indigo"><div class="ho-step-badge bg-indigo">Step 3</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-comments"></i></div><div><h3 class="ho-title fs-5">ซักประวัติ & เยียวยาจิตใจ</h3><p class="ho-subtitle">Interview & Psych Support</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>Active Listening:</b> รับฟังอย่างตั้งใจ <span class="text-danger fw-bold">ห้ามซักไซ้ ไล่เลียง หรือพูดในเชิงตำหนิผู้ป่วย</span> (เช่น "ทำไมถึงยอมให้เขาทำ")</div></li><li><div class="ho-bullet"></div><div><b>บันทึกคำพูดตรงๆ (Verbatim):</b> จดบันทึกสิ่งที่ผู้ป่วยเล่าด้วยคำพูดของผู้ป่วยเอง ห้ามพยาบาลสรุปหรือตีความไปเอง</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Active Listening</span><span class="ho-tag">Verbatim</span></div><div class="ho-alert-area"><i class="fas fa-hand-holding-heart text-danger me-1"></i> ให้ความมั่นใจว่า "คุณไม่ได้เป็นคนผิด" และ "เราพร้อมช่วยเหลือ"</div></div></div></div>
               <div class="col"><div class="ho-card theme-cyan"><div class="ho-step-badge bg-cyan">Step 4</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-microscope"></i></div><div><h3 class="ho-title fs-5">ตรวจร่างกาย & หลักฐาน</h3><p class="ho-subtitle">Forensic Evidence</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>ขอ Consent:</b> แจ้งวัตถุประสงค์และขอความยินยอมก่อนตรวจ/ถ่ายภาพเสมอ</div></li><li><div class="ho-bullet"></div><div><b>บันทึกแผล & เก็บหลักฐาน:</b> วาดแผลลง Body Diagram ระบุขนาด (cm), สี, รูปร่าง เก็บเสื้อผ้า/วัตถุพยานใน <span class="text-primary fw-bold">ถุงกระดาษ</span> เท่านั้น ห้ามใช้ถุงพลาสติก</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Body Diagram</span><span class="ho-tag">Paper Bag</span></div><div class="ho-alert-area"><i class="fas fa-box-open text-primary me-1"></i> ส่งมอบหลักฐานต้องมีการเซ็นชื่อกำกับ (Chain of Custody) ทุกครั้ง</div></div></div></div>
               <div class="col"><div class="ho-card theme-emerald"><div class="ho-step-badge bg-emerald">Step 5</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-people-arrows"></i></div><div><h3 class="ho-title fs-5">ประสานทีมสหวิชาชีพ</h3><p class="ho-subtitle">Multidisciplinary Team</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>แจ้งทีม OSCC:</b> ประสานแพทย์เฉพาะทาง, นักสังคมสงเคราะห์, หรือนักจิตวิทยาของโรงพยาบาลเข้าประเมินร่วม</div></li><li><div class="ho-bullet"></div><div><b>ประเมินก่อนจำหน่าย:</b> ห้ามให้กลับบ้านหากประเมินแล้วว่ากลับไปจะถูกทำร้ายซ้ำ ต้องประสานหาที่พักพิงปลอดภัย (Shelter) หรือแจ้งเจ้าหน้าที่ตำรวจ</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Social Worker</span><span class="ho-tag">Police</span></div><div class="ho-alert-area"><i class="fas fa-home text-success me-1"></i> ความปลอดภัยหลังจำหน่าย (Safe Discharge) สำคัญที่สุด</div></div></div></div>
-              <div class="col"><div class="ho-card text-white p-4 d-flex flex-column border-top-0" style="background: linear-gradient(135deg, #4c1d95, #881337);"><div class="d-flex align-items-center gap-2 mb-4"><i class="fas fa-star-of-life fs-3 text-warning"></i><h2 class="fw-bold fs-5 mb-0 text-white">ข้อควรระวังพิเศษ (OSCC)</h2></div><ul class="ho-list mb-0 flex-grow-1" style="font-size: 0.85rem; color: #fbcfe8;"><li><span class="text-white fw-bold font-monospace me-2">01</span> <span>เคสข่มขืน <b class="text-white">ห้ามให้ผู้ป่วยล้างหน้า/อาบน้ำ</b> ก่อนตรวจเก็บหลักฐาน (SAEK)</span></li><li><span class="text-white fw-bold font-monospace me-2">02</span> <span>เคสเด็กถูกทำร้าย พยาบาล<b class="text-white">มีหน้าที่ตามกฎหมาย</b>ต้องรายงาน พม. / ทีม OSCC ทันที แม้ผู้ปกครองจะปฏิเสธ</span></li><li><span class="text-white fw-bold font-monospace me-2">03</span> <span>รักษาความลับอย่างเคร่งครัด ห้ามให้ข้อมูลแก่บุคคลอื่นที่ไม่เกี่ยวข้องกับรูปคดี</span></li><li><span class="text-white fw-bold font-monospace me-2">04</span> <span>ระวังเรื่อง <b class="text-white">Second Victimization</b> จากคำพูดหรือท่าทีของเจ้าหน้าที่</span></li></ul></div></div>
+              <div class="col"><div class="ho-card text-white p-4 d-flex flex-column border-top-0" style="background: linear-gradient(135deg, #141619, #4c1d95);"><div class="d-flex align-items-center gap-2 mb-4"><i class="fas fa-star-of-life fs-3 text-warning"></i><h2 class="fw-bold fs-5 mb-0 text-white">ข้อควรระวังพิเศษ (OSCC)</h2></div><ul class="ho-list mb-0 flex-grow-1" style="font-size: 0.85rem; color: #fbcfe8;"><li><span class="text-white fw-bold font-monospace me-2">01</span> <span>เคสข่มขืน <b class="text-white">ห้ามให้ผู้ป่วยล้างหน้า/อาบน้ำ</b> ก่อนตรวจเก็บหลักฐาน (SAEK)</span></li><li><span class="text-white fw-bold font-monospace me-2">02</span> <span>เคสเด็กถูกทำร้าย พยาบาล<b class="text-white">มีหน้าที่ตามกฎหมาย</b>ต้องรายงาน พม. / ทีม OSCC ทันที แม้ผู้ปกครองจะปฏิเสธ</span></li><li><span class="text-white fw-bold font-monospace me-2">03</span> <span>รักษาความลับอย่างเคร่งครัด ห้ามให้ข้อมูลแก่บุคคลอื่นที่ไม่เกี่ยวข้องกับรูปคดี</span></li><li><span class="text-white fw-bold font-monospace me-2">04</span> <span>ระวังเรื่อง <b class="text-white">Second Victimization</b> จากคำพูดหรือท่าทีของเจ้าหน้าที่</span></li></ul></div></div>
             </div>
           </div>
         </div>
@@ -1373,11 +1500,11 @@
             <div class="d-flex align-items-center gap-3 mb-4">
               <div class="bg-danger text-white p-3 rounded-4 shadow-sm"><i class="fas fa-ribbon fs-2"></i></div>
               <div>
-                <h2 class="mb-0 fw-bold fs-3 text-white">SOP & Checklist ผู้ถูกกระทำชำเรา</h2>
-                <p class="mb-0 fw-bold text-warning">Sexual Assault Care & Evidence Collection</p>
+                <h2 class="mb-0 fw-bold fs-3 text-dark">SOP & Checklist ผู้ถูกกระทำชำเรา</h2>
+                <p class="mb-0 fw-bold text-danger">Sexual Assault Care & Evidence Collection</p>
               </div>
             </div>
-            <h4 class="fw-bold mb-3 mt-4 text-warning"><i class="fas fa-stopwatch me-2"></i>ส่วนที่ 1: ขั้นตอนการตรวจรักษาและกรอบเวลา</h4>
+            <h4 class="fw-bold mb-3 mt-4 text-dark"><i class="fas fa-stopwatch me-2" style="color: var(--bronze);"></i>ส่วนที่ 1: ขั้นตอนการตรวจรักษาและกรอบเวลา</h4>
             <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-5">
               <div class="col"><div class="ho-card theme-rose h-100"><div class="ho-step-badge bg-rose">Phase 1</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-door-closed"></i></div><div><h3 class="ho-title fs-5">แรกรับ (0-1 ชม.)</h3><p class="ho-subtitle">Arrival & Consent</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>แยกห้องตรวจ:</b> ปกป้องความลับและดูแลจิตใจ (ภายใน 5-10 นาที)</div></li><li><div class="ho-bullet"></div><div><b>Informed Consent:</b> ลงนามยินยอม ซักประวัติ/เวลาเกิดเหตุ/การชำระล้างร่างกาย</div></li><li><div class="ho-bullet"></div><div><b>เก็บเสื้อผ้าภายนอก:</b> ทำทันทีก่อนเข้าห้องน้ำ หากปวดปัสสาวะให้เก็บ Swab ร่องรอยก่อน</div></li></ul></div></div></div>
               <div class="col"><div class="ho-card theme-fuchsia h-100"><div class="ho-step-badge bg-fuchsia">Phase 2</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-microscope"></i></div><div><h3 class="ho-title fs-5">เก็บหลักฐาน (2-3 ชม.)</h3><p class="ho-subtitle">Evidence Collection</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>แผลภายนอก:</b> วาดลง Body map ถ่ายภาพเทียบไม้บรรทัด (Scale)</div></li><li><div class="ho-bullet"></div><div><b>Swab สิ่งคัดหลั่ง:</b> ช่องคลอด/ทวาร (<b class="text-danger">ใน 72 ชม.</b>), ช่องปาก (<b class="text-danger">ใน 24 ชม.</b>)</div></li><li><div class="ho-bullet"></div><div><b>เลือด/ปัสสาวะ:</b> Baseline (HIV/VDRL/Preg) เจาะทันที, ตรวจสารพิษ เลือด (<b class="text-danger">ใน 24 ชม.</b>) ปัสสาวะ (<b class="text-danger">ใน 48-72 ชม.</b>)</div></li></ul></div></div></div>
@@ -1385,7 +1512,7 @@
               <div class="col"><div class="ho-card theme-cyan h-100"><div class="ho-step-badge bg-cyan">Phase 4</div><div class="ho-card-header pt-4"><div class="ho-icon-box"><i class="fas fa-calendar-check"></i></div><div><h3 class="ho-title fs-5">ติดตามผล (ระยะยาว)</h3><p class="ho-subtitle">Follow-up & Support</p></div></div><div class="ho-card-body pt-2"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>ประสานงาน:</b> ทีม OSCC, นักสังคมสงเคราะห์, จิตแพทย์ เพื่อเยียวยาจิตใจ</div></li><li><div class="ho-bullet"></div><div><b>2 สัปดาห์:</b> ติดตามแผล/ผลข้างเคียง PEP</div></li><li><div class="ho-bullet"></div><div><b>4-6 สัปดาห์:</b> เจาะ Syphilis/Hep ครั้งที่ 1 + ตรวจตั้งครรภ์ซ้ำ</div></li><li><div class="ho-bullet"></div><div><b>3 และ 6 เดือน:</b> ตรวจ HIV ซ้ำ (พ้น Window period)</div></li></ul></div></div></div>
             </div>
 
-            <h4 class="fw-bold mb-3 mt-4 text-warning"><i class="fas fa-box me-2"></i>ส่วนที่ 2: วิธีการเก็บและแพ็คหลักฐาน</h4>
+            <h4 class="fw-bold mb-3 mt-4 text-dark"><i class="fas fa-box me-2" style="color: var(--bronze);"></i>ส่วนที่ 2: วิธีการเก็บและแพ็คหลักฐาน</h4>
             <div class="alert alert-danger border-0 border-start border-5 border-danger shadow-sm mb-4 bg-white text-dark">
               <h5 class="fw-bold text-danger mb-3"><i class="fas fa-ban me-2"></i>กฎเหล็กทางนิติวิทยาศาสตร์</h5>
               <div class="d-flex flex-column gap-2">
@@ -1441,6 +1568,58 @@
 <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Volumetric Light Parallax & Floating Dust Particles Script -->
+<script>
+  (function() {
+    const stage = document.getElementById('cinematicHero');
+    if (stage) {
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 45;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 35;
+        stage.style.setProperty('--mx', `${x}px`);
+        stage.style.setProperty('--my', `${y}px`);
+      });
+    }
+
+    const pCanvas = document.getElementById('ambientParticles');
+    if (pCanvas) {
+      const pCtx = pCanvas.getContext('2d');
+      let w, h, particles = [];
+      const initParticles = () => {
+        w = pCanvas.width = pCanvas.offsetWidth;
+        h = pCanvas.height = pCanvas.offsetHeight;
+        particles = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.3 - 0.08,
+          alpha: Math.random() * 0.55 + 0.15
+        }));
+      };
+      const animateParticles = () => {
+        pCtx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < 0) p.y = h;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(226, 178, 138, ${p.alpha})`;
+          pCtx.fill();
+        });
+        requestAnimationFrame(animateParticles);
+      };
+      initParticles();
+      animateParticles();
+      window.addEventListener('resize', initParticles);
+    }
+  })();
+</script>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
@@ -1691,8 +1870,8 @@
 
         $('#c_stat_er').text(`รวม ${r.StatER_Total||0} | Refer ${r.StatER_Refer||0} | ${emsText} | Dead ${r.StatER_Dead||0} | ${autopsyText}`);
         $('#c_stat_lr').text(`ยกมา ${r.StatLR_Carry||0} | รับ ${r.StatLR_New||0} | ย้าย ${r.StatLR_Move||0} | Ref ${r.StatLR_Refer||0} | D/C ${r.StatLR_DC||0} | ปฏิเสธ ${r.StatLR_Refuse||0} | คลอด ${r.StatLR_Birth||0} | Dead ${r.StatLR_Dead||0} | คงเหลือ ${r.StatLR_Remain||0}`);
-        $('#c_stat_ipd2').text(`ยกมา ${r.StatIPD2_Carry||0} | รับ ${r.StatIPD2_New||0} | รับย้าย ${r.StatIPD2_RecMove||0} | ย้าย ${r.StatIPD2_Move||0} | Ref ${r.StatIPD2_Refer||0} | D/C ${r.StatIPD2_DC||0} | ปฏิเสธ ${r.StatIPD2_Refuse||0} | Dead ${r.StatIPD2_Dead||0} | คงเหลือ ${r.StatIPD2_Remain||0} | HW ${r.StatIPD2_HW||0}`);
-        $('#c_stat_ipd3').text(`ยกมา ${r.StatIPD3_Carry||0} | รับ ${r.StatIPD3_New||0} | รับย้าย ${r.StatIPD3_RecMove||0} | ย้าย ${r.StatIPD3_Move||0} | Ref ${r.StatIPD3_Refer||0} | D/C ${r.StatIPD3_DC||0} | ปฏิเสธ ${r.StatIPD3_Refuse||0} | Dead ${r.StatIPD3_Dead||0} | คงเหลือ ${r.StatIPD3_Remain||0} | HW ${r.StatIPD3_HW||0}`);
+        $('#c_stat_ipd2').text(`ยกมา ${r.StatIPD2_Carry||0} | รับ ${r.StatIPD2_New||0} | รับย้าย ${r.StatIPD2_RecMove||0} | ย้ายไป ${r.StatIPD2_Move||0} | Ref ${r.StatIPD2_Refer||0} | D/C ${r.StatIPD2_DC||0} | ปฏิเสธ ${r.StatIPD2_Refuse||0} | Dead ${r.StatIPD2_Dead||0} | คงเหลือ ${r.StatIPD2_Remain||0} | HW ${r.StatIPD2_HW||0}`);
+        $('#c_stat_ipd3').text(`ยกมา ${r.StatIPD3_Carry||0} | รับ ${r.StatIPD3_New||0} | รับย้าย ${r.StatIPD3_RecMove||0} | ย้ายไป ${r.StatIPD3_Move||0} | Ref ${r.StatIPD3_Refer||0} | D/C ${r.StatIPD3_DC||0} | ปฏิเสธ ${r.StatIPD3_Refuse||0} | Dead ${r.StatIPD3_Dead||0} | คงเหลือ ${r.StatIPD3_Remain||0} | HW ${r.StatIPD3_HW||0}`);
         
         let events = [];
         if(r.StatER_EMS >= 1 && r.EMS_Detail) events.push(`ER (EMS) : ${r.EMS_Detail}`);
@@ -1757,7 +1936,7 @@
       window.allData = [];
       if ($.fn.DataTable.isDataTable('#dataTable')) { $('#dataTable').DataTable().destroy(); }
       var tbody = $('#dataTable tbody').empty();
-      if (Object.keys(data).length === 0) { tbody.append('<tr><td colspan="4" class="text-center text-light opacity-75 py-4">ไม่พบข้อมูล</td></tr>'); updateDashboardCards(); return; }
+      if (Object.keys(data).length === 0) { tbody.append('<tr><td colspan="4" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>'); updateDashboardCards(); return; }
       
       Object.keys(data).forEach(key => { let r = data[key]; r.id = key; window.allData.push(r); });
       
@@ -1769,14 +1948,14 @@
       });
 
       window.allData.forEach(function(r) {
-        var shiftTxt = r.Shift ? ` <span class="badge bg-warning text-dark ms-1">เวร${r.Shift}</span>` : '';
+        var shiftTxt = r.Shift ? ` <span class="badge bg-dark ms-1">เวร${r.Shift}</span>` : '';
         var imgBtn = `
-            <button class="btn btn-sm btn-outline-light mb-1 me-1 rounded-pill" onclick="previewRecord('${r.id}')" title="ดูตัวอย่าง"><i class="fas fa-eye"></i> ดูตัวอย่าง</button>
+            <button class="btn btn-sm btn-outline-dark mb-1 me-1 rounded-pill" onclick="previewRecord('${r.id}')" title="ดูตัวอย่าง"><i class="fas fa-eye"></i> ดูตัวอย่าง</button>
             <button class="btn btn-sm btn-outline-danger mb-1 me-1 rounded-pill" onclick="downloadFromTable('${r.id}', 'pdf')" title="โหลด PDF"><i class="fas fa-file-pdf"></i> PDF</button>
             <button class="btn btn-sm btn-outline-success mb-1 rounded-pill" onclick="downloadFromTable('${r.id}', 'png')" title="โหลด PNG"><i class="fas fa-image"></i> PNG</button>
         `;
         
-        tbody.append(`<tr><td class="text-nowrap">${formatDateDisplay(r.ReportDate)}${shiftTxt}</td><td>${r.SupervisorName || '-'}</td><td class="text-center text-nowrap">${imgBtn}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-warning me-1 mb-1 rounded-circle" onclick="editRecord('${r.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-outline-danger mb-1 rounded-circle" onclick="deleteRecord('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`);
+        tbody.append(`<tr><td class="text-nowrap">${formatDateDisplay(r.ReportDate)}${shiftTxt}</td><td>${r.SupervisorName || '-'}</td><td class="text-center text-nowrap">${imgBtn}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-warning me-1 mb-1 rounded-circle" onclick="editRecord('${r.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-light text-danger mb-1 rounded-circle" onclick="deleteRecord('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`);
       });
       $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:" } });
       updateDashboardCards(); renderChart();
@@ -2046,8 +2225,16 @@
     const todayStr = new Date().toLocaleDateString('th-TH', { year:'numeric', month:'short', day:'numeric' });
     $('#dash_date').text(todayStr);
     $('#mobile_date_badge').text(todayStr);
+    $('#hero_total_reports').text(window.allData.length);
     if(window.allData.length){
-        let l = window.allData[0]; $('#dash_refer').text(l.Refer_Total || 0); $('#dash_er').text(l.StatER_Total || 0); $('#dash_ipd').text((Number(l.StatIPD2_Remain)||0)+(Number(l.StatIPD3_Remain)||0));
+        let l = window.allData[0];
+        $('#dash_refer').text(l.Refer_Total || 0);
+        $('#dash_er').text(l.StatER_Total || 0);
+        $('#dash_ipd').text((Number(l.StatIPD2_Remain)||0)+(Number(l.StatIPD3_Remain)||0));
+        $('#hero_latest_shift').text(l.Shift ? `เวร${l.Shift}` : '-');
+        $('#hero_latest_sup').text(l.SupervisorName || '-');
+    } else {
+        $('#hero_latest_sup').text('ยังไม่มีข้อมูลรายงาน');
     }
   }
 
@@ -2076,7 +2263,7 @@
             if(t==='ipd_total') sum += (Number(r.StatIPD2_Remain)||0) + (Number(r.StatIPD3_Remain)||0);
           }); return sum;
         });
-        datasets.push({ label: $(`#filterDataSelect option[value='${t}']`).text(), data: dp, backgroundColor: ['#16303b','#f5b942','#10b981'][i%3]+'66', borderColor: ['#16303b','#d97706','#059669'][i%3], borderWidth: 2 });
+        datasets.push({ label: $(`#filterDataSelect option[value='${t}']`).text(), data: dp, backgroundColor: ['#141619','#c87a4b','#2c5364'][i%3]+'66', borderColor: ['#141619','#c87a4b','#2c5364'][i%3], borderWidth: 2 });
       });
     } else if (isCount) {
       let counts = {};
@@ -2085,7 +2272,7 @@
         if(types.includes('problem_count')) for(let i=1;i<=9;i++) if(r["Prob"+i]==="พบ") counts["ข้อ "+i] = (counts["ข้อ "+i]||0)+1;
       });
       Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).forEach(k => { labels.push(k); datasets.push(counts[k]); });
-      datasets = [{ label: "ครั้ง", data: datasets, backgroundColor: cType==='pie'?['#16303b','#f5b942','#0ea5e9','#10b981','#f43f5e']:'rgba(245,185,66,0.8)' }];
+      datasets = [{ label: "ครั้ง", data: datasets, backgroundColor: cType==='pie'?['#141619','#c87a4b','#2c5364','#10b981','#f43f5e']:'rgba(200,122,75,0.85)' }];
     }
 
     if (window.dashboardChart) window.dashboardChart.destroy();
@@ -2094,11 +2281,9 @@
 
   window.showSection = (id) => {
     $('.section-content').hide();
-    $('#mainNav .nav-link').removeClass('active');
-    $(`#${id}Section`).fadeIn(250);
-    let btnId = id.charAt(0).toUpperCase()+id.slice(1);
-    if(id === 'dashboard') btnId = 'Dash';
-    $(`#btnTab${btnId}`).addClass('active');
+    $('.desk-tab, .mob-tab').removeClass('active');
+    $(`#${id}Section`).fadeIn(260);
+    $(`.desk-tab[data-sec="${id}"], .mob-tab[data-sec="${id}"]`).addClass('active');
     if(id==='form') setTimeout(resizeCanvas, 100);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
