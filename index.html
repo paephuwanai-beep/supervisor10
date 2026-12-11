@@ -1278,6 +1278,457 @@
       .print-page-break { page-break-before: always; }
       .ho-card { break-inside: avoid; margin-bottom: 15px; }
     }
+
+    /* ============================================================
+       1. PREMIUM MOTTO HERO BANNER (REPLACES 2.00 REPORT COUNT)
+       ============================================================ */
+    .sf-motto-hero-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 14px 22px;
+      box-shadow: 0 12px 30px rgba(59, 45, 113, 0.08);
+      max-width: 100%;
+    }
+    .sf-motto-badge-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3b2d71 0%, #6366f1 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 20px rgba(59, 45, 113, 0.28);
+    }
+    .sf-motto-title {
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #0d9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .sf-motto-sub {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sf-motto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #ede9fe 0%, #d1fae5 100%);
+      color: #3b2d71;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(59, 45, 113, 0.15);
+    }
+
+    /* ============================================================
+       2. DASHBOARD LAYOUT INSPIRED BY IMAGE 2 (BEATSTREET STYLE)
+       ============================================================ */
+    .bs-dashboard-shell {
+      background: linear-gradient(160deg, #dcfce7 0%, #e0f2fe 48%, #f3e8ff 100%);
+      border-radius: 26px;
+      padding: 22px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+    }
+    .bs-greeting-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .bs-greeting-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .bs-period-pill {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Top Row: 2 Wide White Hero Cards */
+    .bs-top-2grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .bs-wide-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .bs-wide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+    .bs-wide-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .bs-avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+    .bs-stack-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #ffffff;
+      margin-left: -12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .bs-stack-circle:first-child { margin-left: 0; }
+    .bs-big-stat-num {
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.05;
+    }
+    .bs-big-stat-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .bs-card-footer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #16a34a;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Middle Row: Trend Line/Bar Chart (Left) + Donut Breakdown (Right) */
+    .bs-mid-2grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .bs-chart-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+    .bs-chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bs-donut-wrap {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 12px 0;
+    }
+    .bs-donut-badge {
+      position: absolute;
+      right: 12%;
+      top: 38%;
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(34, 197, 94, 0.35);
+      pointer-events: none;
+    }
+    .bs-donut-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .bs-legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Bottom Row: 4 Compact White Metric Cards with Pill Badges */
+    .bs-bottom-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .bs-mini-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.25s ease;
+    }
+    .bs-mini-card:hover { transform: translateY(-3px); }
+    .bs-mini-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bs-mini-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .bs-mini-val {
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .bs-mini-lbl {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .bs-mini-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .bs-pill-neutral {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .bs-pill-red {
+      background: #ef4444;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .bs-pill-green {
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    /* ============================================================
+       3. MOBILE HISTORY CARD VIEW (COMPLETE & INTERACTIVE)
+       ============================================================ */
+    #mobileHistoryCardsWrapper { display: none; }
+
+    @media (max-width: 991px) {
+      .bs-mid-2grid { grid-template-columns: 1fr; }
+      .bs-bottom-4grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 767px) {
+      .sf-motto-hero-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px 14px;
+        gap: 10px;
+      }
+      .sf-motto-title { font-size: 1.15rem; }
+      .sf-motto-sub { justify-content: center; font-size: 0.86rem; }
+
+      .bs-dashboard-shell { padding: 14px; border-radius: 22px; }
+      .bs-greeting-title { font-size: 1.25rem; }
+      .bs-top-2grid { grid-template-columns: 1fr; gap: 12px; }
+      .bs-bottom-4grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .bs-big-stat-num { font-size: 1.75rem; }
+
+      /* Hide desktop table on phone, show full interactive mobile cards */
+      #desktopHistoryTableWrapper { display: none !important; }
+      #mobileHistoryCardsWrapper { display: block !important; }
+
+      .mob-hist-toolbar {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 12px;
+        margin-bottom: 14px;
+      }
+      .mob-hist-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .mob-hist-card::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 5px;
+        background: linear-gradient(180deg, #3b2d71 0%, #0d9488 100%);
+      }
+      .mob-hist-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #e2e8f0;
+        margin-bottom: 10px;
+      }
+      .mob-hist-date {
+        font-weight: 800;
+        font-size: 0.98rem;
+        color: #0f172a;
+      }
+      .mob-hist-shift-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 50px;
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+      .shift-night { background: #ede9fe; color: #4c1d95; }
+      .shift-morning { background: #fef3c7; color: #92400e; }
+      .shift-afternoon { background: #dbeafe; color: #1e40af; }
+
+      .mob-hist-sup {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .mob-hist-kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 8px 6px;
+        margin-bottom: 12px;
+        text-align: center;
+        border: 1px solid #f1f5f9;
+      }
+      .mob-hist-kpi-item small {
+        display: block;
+        font-size: 0.66rem;
+        color: #64748b;
+        font-weight: 600;
+      }
+      .mob-hist-kpi-item strong {
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .mob-hist-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .mob-hist-actions .btn {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 7px 4px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .mob-hist-sub-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .mob-hist-sub-actions .btn {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 6px 8px;
+        border-radius: 12px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1657,14 +2108,13 @@
     <!-- Hero Display Metric & Metadata Row -->
     <div id="homeHeroExclusive">
       <div class="sf-hero-metrics-row">
-        <div class="sf-big-kpi-wrap">
-          <div class="sf-big-kpi-icon"><i class="fas fa-clipboard-check"></i></div>
+        <div class="sf-motto-hero-box">
+          <div class="sf-motto-badge-icon"><i class="fas fa-shield-heart"></i></div>
           <div>
-            <div class="sf-big-kpi-number">
-              <span id="hero_total_reports">0</span><span class="decimals">.00 รายงาน</span>
-            </div>
-            <div class="sf-hero-tagline">
-              SUPERVISOR &amp; Supporter • พลังสนับสนุนของทุกงาน ของทุกคน
+            <div class="sf-motto-title">SUPERVISOR &amp; Supporter</div>
+            <div class="sf-motto-sub">
+              <span class="sf-motto-pill"><i class="fas fa-sparkles text-warning"></i> พลังสนับสนุนของทุกงาน ของทุกคน</span>
+              <span class="small text-muted fw-semibold d-none d-sm-inline">• โรงพยาบาลคอนสาร</span>
             </div>
           </div>
         </div>
@@ -1779,39 +2229,174 @@
   <div id="dashboardSection" class="section-content">
     <div id="pdfDashboardArea">
 
-      <!-- 4-Column Pastel Bento KPI Cards (Reference 1 & 2 Style) -->
-      <div class="bento-pastel-grid">
-        <div class="bento-tile bento-lavender" style="cursor:pointer;" onclick="showSection('form')">
-          <div class="bento-tile-top">
-            <span>วันที่ปัจจุบัน</span>
-            <div class="bento-tile-icon"><i class="fas fa-calendar-day"></i></div>
+      <!-- Image 2 Inspired Modern Dashboard Shell -->
+      <div class="bs-dashboard-shell">
+        <div class="bs-greeting-bar">
+          <div>
+            <h3 class="bs-greeting-title" id="bs_greeting_heading">ภาพรวมการปฏิบัติงานเวรตรวจการ</h3>
+            <div class="small text-muted fw-semibold">Khon San Hospital • ระบบติดตามสถิติผู้ป่วยและการส่งต่อแบบเรียลไทม์</div>
           </div>
-          <div class="bento-tile-val" id="dash_date" style="font-size: 1.25rem; padding-top: 6px;">-</div>
-          <div class="small text-muted mt-1">แตะเพื่อบันทึกเวร &rarr;</div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="bs-period-pill"><i class="far fa-calendar-alt text-success me-1"></i> <span id="dash_date">-</span></span>
+            <button type="button" class="btn btn-sm btn-dark rounded-pill px-3 fw-bold" onclick="showSection('form')">
+              <i class="fas fa-plus me-1"></i> บันทึกเวรใหม่
+            </button>
+          </div>
         </div>
-        <div class="bento-tile bento-lemon">
-          <div class="bento-tile-top">
-            <span>ส่งต่อ (Refer ล่าสุด)</span>
-            <div class="bento-tile-icon"><i class="fas fa-ambulance text-danger"></i></div>
+
+        <!-- Top Row: 2 Wide Cards (Like Total Users & Game Expenses in Image 2) -->
+        <div class="bs-top-2grid">
+          <div class="bs-wide-card">
+            <div class="bs-wide-main">
+              <div class="bs-avatar-stack">
+                <div class="bs-stack-circle" style="background:#22c55e;"><i class="fas fa-user-nurse"></i></div>
+                <div class="bs-stack-circle" style="background:#f59e0b;"><i class="fas fa-heartbeat"></i></div>
+                <div class="bs-stack-circle" style="background:#3b82f6;"><i class="fas fa-hospital-user"></i></div>
+                <div class="bs-stack-circle" style="background:#10b981;"><i class="fas fa-notes-medical"></i></div>
+              </div>
+              <div>
+                <div class="bs-big-stat-num"><span id="dash_er">0</span> <span class="fs-5 fw-bold text-muted">ราย</span></div>
+                <div class="bs-big-stat-label">ผู้ป่วยฉุกเฉิน (ER เวรล่าสุด)</div>
+              </div>
+            </div>
+            <div class="bs-card-footer-link" onclick="showSection('table')">
+              <span>ดูประวัติรายงานเวรทั้งหมด</span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
           </div>
-          <div class="bento-tile-val"><span id="dash_refer">0</span> <small class="fs-6 fw-normal text-muted">ราย</small></div>
-          <div class="small text-muted mt-1">ยอดส่งต่อในเวรล่าสุด</div>
+
+          <div class="bs-wide-card">
+            <div class="bs-wide-main">
+              <div class="bs-stack-circle" style="width:52px; height:52px; background:linear-gradient(135deg,#0ea5e9,#2563eb); font-size:1.25rem; margin-left:0;">
+                <i class="fas fa-bed"></i>
+              </div>
+              <div>
+                <div class="bs-big-stat-num"><span id="dash_ipd">0</span> <span class="fs-5 fw-bold text-muted">ราย</span></div>
+                <div class="bs-big-stat-label">ผู้ป่วยในคงเหลือรวม (IPD2 + IPD3)</div>
+              </div>
+            </div>
+            <div class="bs-card-footer-link" onclick="showSection('form')">
+              <span>อัปเดตยอดผู้ป่วยเวรถัดไป</span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
         </div>
-        <div class="bento-tile bento-mint">
-          <div class="bento-tile-top">
-            <span>ผู้ป่วยในคงเหลือ (IPD)</span>
-            <div class="bento-tile-icon"><i class="fas fa-bed text-success"></i></div>
+
+        <!-- Middle Row: Activity Trend Chart (Left) + Department Donut Breakdown (Right) -->
+        <div class="bs-mid-2grid">
+          <div class="bs-chart-card">
+            <div class="bs-chart-header">
+              <div>
+                <h5 class="fw-bold mb-0 text-dark">สถิติและแนวโน้มภาระงานประจำเวร</h5>
+                <small class="text-muted">เปรียบเทียบยอดผู้ป่วย ER, IPD และ Refer ตามช่วงวันที่</small>
+              </div>
+              <select class="form-select form-select-sm rounded-pill fw-semibold" id="filterChartType" onchange="renderChart()" style="width:auto;">
+                <option value="line" selected>กราฟเส้น (Line)</option>
+                <option value="bar">กราฟแท่ง (Bar)</option>
+                <option value="pie">กราฟวงกลม (Pie)</option>
+              </select>
+            </div>
+
+            <div class="row g-2 mb-3" data-html2canvas-ignore="true">
+              <div class="col-6 col-md-4">
+                <input type="date" class="form-control form-control-sm" id="filterStartDate" onchange="renderChart()" title="ตั้งแต่วันที่">
+              </div>
+              <div class="col-6 col-md-4">
+                <input type="date" class="form-control form-control-sm" id="filterEndDate" onchange="renderChart()" title="ถึงวันที่">
+              </div>
+              <div class="col-12 col-md-4">
+                <select class="form-select form-select-sm" id="filterDataSelect" multiple="multiple" style="width: 100%;" onchange="renderChart()">
+                  <option value="er_total" selected>ยอดผู้ป่วย ER</option>
+                  <option value="ipd_total" selected>ยอดผู้ป่วย IPD</option>
+                  <option value="refer_total" selected>ยอด Refer รวม</option>
+                  <option value="supervisor_count">ความถี่เวรผู้ตรวจการ</option>
+                  <option value="problem_count">สถิติปัญหา</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="height: 245px; position: relative;">
+              <canvas id="mainDashboardChart"></canvas>
+            </div>
           </div>
-          <div class="bento-tile-val"><span id="dash_ipd">0</span> <small class="fs-6 fw-normal text-muted">ราย</small></div>
-          <div class="small text-muted mt-1">รวมหอผู้ป่วยในหญิงและชาย</div>
+
+          <div class="bs-chart-card d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-0 text-dark">สัดส่วนผู้รับบริการแยกแผนก</h5>
+              <small class="text-muted">ข้อมูลสรุปเวรล่าสุด (ER / IPD2 / IPD3 / LR)</small>
+            </div>
+
+            <div class="bs-donut-wrap">
+              <canvas id="deptDonutChart"></canvas>
+              <div class="bs-donut-badge" id="bs_donut_total_badge">0 ราย</div>
+            </div>
+
+            <div class="bs-donut-legend">
+              <div><span class="bs-legend-dot" style="background:#3b82f6;"></span>ER: <strong id="leg_er">0</strong> ราย</div>
+              <div><span class="bs-legend-dot" style="background:#22c55e;"></span>IPD หญิง: <strong id="leg_ipd2">0</strong> ราย</div>
+              <div><span class="bs-legend-dot" style="background:#f59e0b;"></span>IPD ชาย: <strong id="leg_ipd3">0</strong> ราย</div>
+              <div><span class="bs-legend-dot" style="background:#ec4899;"></span>LR คลอด: <strong id="leg_lr">0</strong> ราย</div>
+            </div>
+          </div>
         </div>
-        <div class="bento-tile bento-sky">
-          <div class="bento-tile-top">
-            <span>ผู้ป่วยฉุกเฉิน (ER)</span>
-            <div class="bento-tile-icon"><i class="fas fa-heartbeat text-primary"></i></div>
+
+        <!-- Bottom Row: 4 Compact Cards (Like New users, Left the game, Games completed, New games in Image 2) -->
+        <div class="bs-bottom-4grid">
+          <div class="bs-mini-card">
+            <div class="bs-mini-top">
+              <div class="bs-mini-icon"><i class="fas fa-ambulance text-danger"></i></div>
+              <div>
+                <div class="bs-mini-val" id="dash_refer">0</div>
+                <div class="bs-mini-lbl">ส่งต่อ (Refer ล่าสุด)</div>
+              </div>
+            </div>
+            <div class="bs-mini-foot">
+              <span class="bs-pill-red" id="pill_ref_ems">EMS 0</span>
+              <span>เวรล่าสุด</span>
+            </div>
           </div>
-          <div class="bento-tile-val"><span id="dash_er">0</span> <small class="fs-6 fw-normal text-muted">ราย</small></div>
-          <div class="small text-muted mt-1">ผู้รับบริการแผนกฉุกเฉิน</div>
+
+          <div class="bs-mini-card">
+            <div class="bs-mini-top">
+              <div class="bs-mini-icon" style="background:#eff6ff; color:#2563eb;"><i class="fas fa-female"></i></div>
+              <div>
+                <div class="bs-mini-val" id="dash_ipd2_only">0</div>
+                <div class="bs-mini-lbl">IPD หญิง (คงเหลือ)</div>
+              </div>
+            </div>
+            <div class="bs-mini-foot">
+              <span class="bs-pill-neutral" id="pill_ipd2_new">รับใหม่ +0</span>
+              <span>หอผู้ป่วยในหญิง</span>
+            </div>
+          </div>
+
+          <div class="bs-mini-card">
+            <div class="bs-mini-top">
+              <div class="bs-mini-icon" style="background:#f5f3ff; color:#6d28d9;"><i class="fas fa-male"></i></div>
+              <div>
+                <div class="bs-mini-val" id="dash_ipd3_only">0</div>
+                <div class="bs-mini-lbl">IPD ชาย (คงเหลือ)</div>
+              </div>
+            </div>
+            <div class="bs-mini-foot">
+              <span class="bs-pill-neutral" id="pill_ipd3_new">รับใหม่ +0</span>
+              <span>หอผู้ป่วยในชาย</span>
+            </div>
+          </div>
+
+          <div class="bs-mini-card">
+            <div class="bs-mini-top">
+              <div class="bs-mini-icon" style="background:#fefce8; color:#ca8a04;"><i class="fas fa-exclamation-circle"></i></div>
+              <div>
+                <div class="bs-mini-val" id="dash_prob_count">0</div>
+                <div class="bs-mini-lbl">ประเด็นปัญหาที่พบ</div>
+              </div>
+            </div>
+            <div class="bs-mini-foot">
+              <span class="bs-pill-green" id="pill_lr_remain">LR คงเหลือ 0</span>
+              <span>ในเวรล่าสุด</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1825,29 +2410,6 @@
                   <div class="col-12 col-md-4"><button class="btn btn-primary w-100 py-2" onclick="exportDataPSV()"><i class="fas fa-download me-2"></i> โหลดไฟล์ .PSV</button></div>
               </div>
           </div>
-      </div>
-
-      <!-- Analytics Filter & Chart -->
-      <div class="filter-box" data-html2canvas-ignore="true">
-        <div class="row g-3 align-items-end">
-          <div class="col-6 col-md-3"><label class="form-label">ตั้งแต่วันที่</label><input type="date" class="form-control" id="filterStartDate" onchange="renderChart()"></div>
-          <div class="col-6 col-md-3"><label class="form-label">ถึงวันที่</label><input type="date" class="form-control" id="filterEndDate" onchange="renderChart()"></div>
-          <div class="col-8 col-md-4"><label class="form-label">ข้อมูลที่วิเคราะห์</label>
-            <select class="form-select" id="filterDataSelect" multiple="multiple" style="width: 100%;" onchange="renderChart()">
-              <option value="er_total" selected>ยอดผู้ป่วย ER</option>
-              <option value="refer_total">ยอด Refer รวม</option>
-              <option value="ipd_total">ยอดผู้ป่วย IPD</option>
-              <option value="supervisor_count">ความถี่เวรผู้ตรวจการ</option>
-              <option value="problem_count">สถิติปัญหา</option>
-            </select>
-          </div>
-          <div class="col-4 col-md-2"><label class="form-label">รูปแบบ</label>
-            <select class="form-select" id="filterChartType" onchange="renderChart()"><option value="bar">แท่ง</option><option value="line">เส้น</option><option value="pie">วงกลม</option></select>
-          </div>
-        </div>
-        <div class="mt-4 pt-3 border-top">
-          <canvas id="mainDashboardChart" style="max-height: 340px;"></canvas>
-        </div>
       </div>
 
       <!-- Emergency & Forensic Directory -->
@@ -2280,14 +2842,45 @@
     </form>
   </div>
 
-  <!-- ================= 4. HISTORY TABLE SECTION ================= -->
+  <!-- ================= 4. HISTORY TABLE & MOBILE CARD SECTION ================= -->
   <div id="tableSection" class="section-content" style="display:none;">
-    <div class="custom-card card-body-custom">
+    <!-- Desktop Table View -->
+    <div id="desktopHistoryTableWrapper" class="custom-card card-body-custom">
       <div class="table-responsive">
         <table id="dataTable" class="table table-hover align-middle w-100">
           <thead class="table-light"><tr><th style="min-width:120px;">วันที่/เวร</th><th>ผู้ตรวจการ</th><th class="text-center" style="min-width:210px;">การจัดการไฟล์</th><th class="text-end" style="min-width:90px;">แก้ไข</th></tr></thead>
           <tbody></tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- Mobile Interactive Card View -->
+    <div id="mobileHistoryCardsWrapper">
+      <div class="mob-hist-toolbar">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="fw-bold text-dark"><i class="fas fa-history text-primary me-1"></i> ประวัติรายงานเวร (<span id="mob_hist_total">0</span>)</span>
+          <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" onclick="showSection('form')"><i class="fas fa-plus me-1"></i> บันทึกใหม่</button>
+        </div>
+        <div class="row g-2">
+          <div class="col-7">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white border-end-0 rounded-start-pill"><i class="fas fa-search text-muted"></i></span>
+              <input type="text" class="form-control border-start-0 rounded-end-pill" id="mobHistSearch" placeholder="ค้นหาวันที่ / ผู้ตรวจการ..." oninput="renderMobileHistoryCards()">
+            </div>
+          </div>
+          <div class="col-5">
+            <select class="form-select form-select-sm rounded-pill fw-semibold" id="mobHistShiftFilter" onchange="renderMobileHistoryCards()">
+              <option value="">ทุกเวร</option>
+              <option value="ดึก">เวรดึก</option>
+              <option value="เช้า">เวรเช้า</option>
+              <option value="บ่าย">เวรบ่าย</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileHistoryCardsList">
+        <div class="text-center text-muted py-5">กำลังโหลดรายการประวัติ...</div>
       </div>
     </div>
   </div>
@@ -3180,6 +3773,7 @@
       var tbody = $('#dataTable tbody').empty();
       if (Object.keys(data).length === 0) {
         tbody.append('<tr><td colspan="4" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>');
+        renderMobileHistoryCards();
         updateDashboardCards();
         return;
       }
@@ -3204,10 +3798,117 @@
         tbody.append(`<tr><td class="text-nowrap">${formatDateDisplay(r.ReportDate)}${shiftTxt}</td><td>${r.SupervisorName || '-'}</td><td class="text-center text-nowrap">${imgBtn}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-warning me-1 mb-1 rounded-circle" onclick="editRecord('${r.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-light text-danger mb-1 rounded-circle" onclick="deleteRecord('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`);
       });
       $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:" } });
+      renderMobileHistoryCards();
       updateDashboardCards();
       renderChart();
     });
   }
+
+  window.renderMobileHistoryCards = function() {
+    const container = $('#mobileHistoryCardsList');
+    if (!container.length) return;
+    const q = ($('#mobHistSearch').val() || '').trim().toLowerCase();
+    const shiftFilter = $('#mobHistShiftFilter').val() || '';
+
+    let list = window.allData || [];
+    if (shiftFilter) {
+      list = list.filter(r => (r.Shift || '') === shiftFilter);
+    }
+    if (q) {
+      list = list.filter(r => {
+        const dStr = formatDateDisplay(r.ReportDate).toLowerCase();
+        const sup = (r.SupervisorName || '').toLowerCase();
+        const sh = (r.Shift || '').toLowerCase();
+        return dStr.includes(q) || sup.includes(q) || sh.includes(q);
+      });
+    }
+
+    $('#mob_hist_total').text(list.length);
+    container.empty();
+
+    if (list.length === 0) {
+      container.html(`
+        <div class="text-center py-5 bg-white rounded-4 border">
+          <i class="fas fa-folder-open fa-2x text-muted mb-2"></i>
+          <div class="fw-bold text-muted">ไม่พบรายการประวัติเวร</div>
+          <small class="text-muted">ลองเปลี่ยนคำค้นหา หรือกดปุ่ม "+ บันทึกใหม่"</small>
+        </div>
+      `);
+      return;
+    }
+
+    list.forEach(r => {
+      const dateTxt = formatDateDisplay(r.ReportDate);
+      const shift = r.Shift || '-';
+      let shiftClass = 'shift-morning';
+      let shiftIcon = 'fa-sun';
+      if (shift === 'ดึก') { shiftClass = 'shift-night'; shiftIcon = 'fa-moon'; }
+      else if (shift === 'บ่าย') { shiftClass = 'shift-afternoon'; shiftIcon = 'fa-cloud-sun'; }
+
+      const erTot = Number(r.StatER_Total) || 0;
+      const ipdTot = (Number(r.StatIPD2_Remain) || 0) + (Number(r.StatIPD3_Remain) || 0);
+      const refTot = Number(r.Refer_Total) || 0;
+      let probCnt = 0;
+      for (let i = 1; i <= 9; i++) { if (r['Prob' + i] === 'พบ') probCnt++; }
+
+      container.append(`
+        <div class="mob-hist-card">
+          <div class="mob-hist-header">
+            <div>
+              <div class="mob-hist-date"><i class="far fa-calendar-check text-primary me-1"></i> ${dateTxt}</div>
+              <small class="text-muted">${escapeHtml(r.ShiftTimeDisplay || '')}</small>
+            </div>
+            <span class="mob-hist-shift-badge ${shiftClass}"><i class="fas ${shiftIcon}"></i> เวร${escapeHtml(shift)}</span>
+          </div>
+
+          <div class="mob-hist-sup">
+            <i class="fas fa-user-nurse text-primary"></i>
+            <span>ผู้ตรวจการ: <strong>${escapeHtml(r.SupervisorName || '-')}</strong></span>
+          </div>
+
+          <div class="mob-hist-kpi-strip">
+            <div class="mob-hist-kpi-item">
+              <small>ER รวม</small>
+              <strong class="text-primary">${erTot}</strong>
+            </div>
+            <div class="mob-hist-kpi-item">
+              <small>IPD คงเหลือ</small>
+              <strong class="text-success">${ipdTot}</strong>
+            </div>
+            <div class="mob-hist-kpi-item">
+              <small>Refer</small>
+              <strong class="text-danger">${refTot}</strong>
+            </div>
+            <div class="mob-hist-kpi-item">
+              <small>ปัญหาพบ</small>
+              <strong class="${probCnt > 0 ? 'text-warning' : 'text-muted'}">${probCnt}</strong>
+            </div>
+          </div>
+
+          <div class="mob-hist-actions">
+            <button type="button" class="btn btn-outline-primary" onclick="previewRecord('${r.id}')">
+              <i class="fas fa-eye"></i> ตัวอย่าง
+            </button>
+            <button type="button" class="btn btn-outline-danger" onclick="downloadFromTable('${r.id}', 'pdf')">
+              <i class="fas fa-file-pdf"></i> PDF
+            </button>
+            <button type="button" class="btn btn-outline-success" onclick="downloadFromTable('${r.id}', 'png')">
+              <i class="fas fa-image"></i> PNG
+            </button>
+          </div>
+
+          <div class="mob-hist-sub-actions">
+            <button type="button" class="btn btn-warning text-dark" onclick="editRecord('${r.id}')">
+              <i class="fas fa-pen me-1"></i> แก้ไขข้อมูล
+            </button>
+            <button type="button" class="btn btn-light text-danger border" onclick="deleteRecord('${r.id}')">
+              <i class="fas fa-trash-alt me-1"></i> ลบรายการ
+            </button>
+          </div>
+        </div>
+      `);
+    });
+  };
 
   window.previewRecord = function(id) {
       var r = window.allData.find(x => x.id === id);
@@ -3474,23 +4175,85 @@
   }
 
   var myChart = null;
-  function updateDashboardCards() {
-      const totalReports = window.allData ? window.allData.length : 0;
-      $('#hero_total_reports').text(`${totalReports}`);
+  var deptDonutChart = null;
 
+  function renderDeptDonutChart(erVal, ipd2Val, ipd3Val, lrVal) {
+      const ctxDonut = document.getElementById('deptDonutChart');
+      if (!ctxDonut) return;
+      if (deptDonutChart) deptDonutChart.destroy();
+      const total = erVal + ipd2Val + ipd3Val + lrVal;
+      $('#bs_donut_total_badge').text(`${total} ราย`);
+      $('#leg_er').text(erVal);
+      $('#leg_ipd2').text(ipd2Val);
+      $('#leg_ipd3').text(ipd3Val);
+      $('#leg_lr').text(lrVal);
+
+      deptDonutChart = new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+          labels: ['ER ฉุกเฉิน', 'IPD หญิง', 'IPD ชาย', 'LR ห้องคลอด'],
+          datasets: [{
+            data: total > 0 ? [erVal, ipd2Val, ipd3Val, lrVal] : [1, 1, 1, 1],
+            backgroundColor: ['#3b82f6', '#22c55e', '#f59e0b', '#ec4899'],
+            borderWidth: 3,
+            borderColor: '#ffffff',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+  }
+
+  function updateDashboardCards() {
       if(!window.allData || window.allData.length === 0) {
         $('#hero_latest_shift').text('ยังไม่มีข้อมูล');
         $('#hero_latest_sup').text('พร้อมบันทึกเวรแรก');
+        renderDeptDonutChart(0, 0, 0, 0);
         return;
       }
 
       var latest = window.allData[0];
-      $('#dash_refer').text(latest.Refer_Total || 0);
-      $('#dash_er').text(latest.StatER_Total || 0);
-      const ipdTot = (Number(latest.StatIPD2_Remain)||0) + (Number(latest.StatIPD3_Remain)||0); $('#dash_ipd').text(ipdTot); $('#hero_seg_er').text(latest.StatER_Total || 0); $('#hero_seg_ref').text(latest.Refer_Total || 0); $('#hero_seg_ipd').text(ipdTot);
+      const erVal = Number(latest.StatER_Total) || 0;
+      const ipd2Val = Number(latest.StatIPD2_Remain) || 0;
+      const ipd3Val = Number(latest.StatIPD3_Remain) || 0;
+      const lrVal = Number(latest.StatLR_Remain) || 0;
+      const ipdTot = ipd2Val + ipd3Val;
+      const refVal = Number(latest.Refer_Total) || 0;
+      const emsVal = Number(latest.StatER_EMS) || 0;
+
+      let probCnt = 0;
+      for (let i = 1; i <= 9; i++) { if (latest['Prob' + i] === 'พบ') probCnt++; }
+
+      $('#dash_refer').text(refVal);
+      $('#dash_er').text(erVal);
+      $('#dash_ipd').text(ipdTot);
+      $('#dash_ipd2_only').text(ipd2Val);
+      $('#dash_ipd3_only').text(ipd3Val);
+      $('#dash_prob_count').text(probCnt);
+
+      $('#pill_ref_ems').text(`EMS ${emsVal}`);
+      $('#pill_ipd2_new').text(`รับใหม่ +${Number(latest.StatIPD2_New) || 0}`);
+      $('#pill_ipd3_new').text(`รับใหม่ +${Number(latest.StatIPD3_New) || 0}`);
+      $('#pill_lr_remain').text(`LR คงเหลือ ${lrVal}`);
+
+      $('#hero_seg_er').text(erVal);
+      $('#hero_seg_ref').text(refVal);
+      $('#hero_seg_ipd').text(ipdTot);
 
       $('#hero_latest_shift').text(`${formatDateDisplay(latest.ReportDate)} (${latest.Shift || '-'})`);
       $('#hero_latest_sup').text(latest.SupervisorName || '-');
+      if (latest.SupervisorName) {
+        $('#bs_greeting_heading').text(`สวัสดีคุณ${latest.SupervisorName.replace(/^คุณ/, '')} • ภาพรวมเวรตรวจการ`);
+      }
+
+      renderDeptDonutChart(erVal, ipd2Val, ipd3Val, lrVal);
   }
 
   window.renderChart = function() {
