@@ -1204,67 +1204,327 @@
     .snap-block { background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee; }
 
     /* ============================================================
-       2. ONE-PAGE DUAL-SHEET INFOGRAPHIC PNG TEMPLATE (UNCHANGED)
+       2. ONE-PAGE VERTICAL POSTER INFOGRAPHIC PNG TEMPLATE
+       (Modeled after Reference Poster Layout - Blue/Slate/White)
        ============================================================ */
     #infographicCaptureArea {
       position: absolute;
       left: -9999px;
       top: 0;
-      width: 1460px;
-      background: #cbd5e1;
-      padding: 28px;
+      width: 900px;
+      background: linear-gradient(135deg, #d7e5f2 0%, #eef4f9 50%, #c8dced 100%);
+      padding: 20px;
       font-family: 'Google Sans', 'Sarabun', sans-serif;
       color: #1e293b;
-      display: flex;
-      gap: 28px;
       box-sizing: border-box;
     }
-    .ig-sheet {
-      width: 688px;
-      min-height: 970px;
-      background: #ffffff;
+    .ig-poster-frame {
+      background: #f4f7fa;
+      border-radius: 16px;
+      border: 4px solid #3b82c4;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-      display: flex;
-      flex-direction: column;
-      position: relative;
       overflow: hidden;
-      border-radius: 6px;
+      position: relative;
+      padding: 22px 24px 20px 24px;
     }
-    .ig-top-grid { display: grid; grid-template-columns: 1fr 195px; padding: 28px 28px 0 28px; gap: 18px; }
-    .ig-title { font-family: 'Montserrat', 'Google Sans', sans-serif; font-size: 27px; font-weight: 800; color: #0284c7; line-height: 1.15; margin-bottom: 6px; text-transform: uppercase; }
-    .ig-subtitle { font-size: 13px; color: #475569; line-height: 1.45; margin-bottom: 14px; }
-    .ig-right-ribbon { background: linear-gradient(180deg, #0284c7 0%, #0d9488 100%); border-radius: 14px 14px 0 0; padding: 18px 14px; color: #ffffff; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .ig-logo-badge { width: 96px; height: 96px; border-radius: 50%; background: #081c26; border: 3px solid #81e6d9; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); margin-bottom: 12px; }
-    .ig-logo-grid { width: 24px; height: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 4px; }
-    .ig-logo-grid span { background: #4fd1c5; border-radius: 2px; }
-    .ig-logo-text { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 800; color: #ffffff; line-height: 1.1; letter-spacing: 0.04em; }
-    .ig-ribbon-meta { font-size: 11.5px; line-height: 1.5; color: #e0f2fe; width: 100%; }
-    .ig-grey-band { background: #e2e8f0; padding: 14px 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
-    .ig-meta-pill { background: #ffffff; border-radius: 8px; padding: 8px 12px; border-left: 4px solid #0284c7; }
-    .ig-meta-pill small { display: block; font-size: 10.5px; color: #64748b; }
-    .ig-meta-pill strong { font-size: 12.5px; color: #0f172a; }
-    .ig-overview-area { padding: 18px 28px; flex-grow: 1; }
-    .ig-sec-heading { font-size: 15px; font-weight: 700; color: #0284c7; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid #e0f2fe; padding-bottom: 4px; }
-    .ig-staff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11.5px; }
-    .ig-staff-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; }
-    .ig-staff-box b { color: #0369a1; display: block; margin-bottom: 2px; }
-    .ig-blue-footer-band { background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%); color: #ffffff; padding: 20px 28px; margin-top: auto; }
-    .ig-blue-footer-band h4 { font-size: 15px; font-weight: 700; margin: 0 0 12px 0; letter-spacing: 0.03em; }
-    .ig-stat-4grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
-    .ig-stat-num-item { display: flex; align-items: flex-start; gap: 10px; background: rgba(255, 255, 255, 0.12); padding: 8px 12px; border-radius: 8px; }
-    .ig-stat-idx { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 800; color: #bae6fd; line-height: 1.1; }
-    .ig-stat-txt { font-size: 11px; line-height: 1.4; color: #f0f9ff; }
-    .ig-p2-top { padding: 26px 28px 16px 28px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
-    .ig-event-card { background: #f1f5f9; border-radius: 10px; padding: 12px; border: 1px solid #cbd5e1; font-size: 11.5px; display: flex; flex-direction: column; justify-content: space-between; }
-    .ig-p2-mid-band { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%); color: #ffffff; padding: 18px 28px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: center; }
-    .ig-circle-kpis { display: flex; justify-content: flex-end; gap: 14px; }
-    .ig-kpi-circle { width: 96px; height: 96px; border-radius: 50%; background: #ffffff; color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); padding: 6px; }
-    .ig-kpi-circle strong { font-family: 'Montserrat', sans-serif; font-size: 21px; font-weight: 800; color: #0284c7; line-height: 1.05; }
-    .ig-kpi-circle span { font-size: 9.5px; font-weight: 600; color: #475569; margin-top: 3px; }
-    .ig-p2-bottom { padding: 18px 28px 22px 28px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .ig-sign-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-top: 14px; }
-    .ig-sign-cell { padding: 10px 8px; text-align: center; border-right: 1px solid #cbd5e1; font-size: 10.5px; background: #f8fafc; }
-    .ig-sign-cell:last-child { border-right: none; }
+    .ig-poster-frame::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 240px; height: 140px;
+      background: linear-gradient(135deg, transparent 48%, rgba(59, 130, 196, 0.14) 50%, rgba(14, 116, 144, 0.18) 100%);
+      pointer-events: none;
+    }
+    .ig-p-header {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .ig-p-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ig-p-logo-circle {
+      width: 62px; height: 62px; min-width: 62px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
+      border: 2px solid #ffffff;
+    }
+    .ig-p-brand-text h5 {
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .ig-p-brand-text small {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .ig-p-banner {
+      background: linear-gradient(135deg, #2b6cb0 0%, #4299e1 65%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(43, 108, 176, 0.25);
+    }
+    .ig-p-banner-title {
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .ig-p-banner-sub {
+      font-size: 12px;
+      color: #e0f2fe;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .ig-p-date-pill {
+      background: #ffffff;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 7px 14px;
+      text-align: center;
+      min-width: 155px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .ig-p-date-pill small { display: block; font-size: 10px; color: #64748b; font-weight: 600; }
+    .ig-p-date-pill strong { font-size: 13px; font-weight: 800; color: #0369a1; }
+
+    /* Main Title Ribbon */
+    .ig-p-title-strip {
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .ig-p-main-h1 {
+      font-size: 27px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.01em;
+    }
+    .ig-p-blue-ribbon {
+      display: inline-block;
+      background: linear-gradient(90deg, #3b82c4 0%, #2563eb 50%, #0d9488 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 28px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .ig-p-motto-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    /* 2-Column Poster Grid */
+    .ig-p-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .ig-p-sec-block {
+      margin-bottom: 14px;
+    }
+    .ig-p-sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .ig-p-icon-sq {
+      width: 40px; height: 40px; min-width: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b6cb0 0%, #3b82c4 100%);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(43, 108, 176, 0.25);
+    }
+    .ig-p-sec-title-wrap { flex: 1; }
+    .ig-p-sec-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.15;
+    }
+    .ig-p-sec-bar {
+      background: #4f93d0;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 10px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .ig-p-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.8px;
+      line-height: 1.48;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    }
+    .ig-p-info-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #e2e8f0;
+      padding: 3px 0;
+    }
+    .ig-p-info-row:last-child { border-bottom: none; }
+    .ig-p-info-row strong { color: #0369a1; }
+
+    /* Staff 2x2 Grid */
+    .ig-p-staff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ig-p-staff-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #3b82c4;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11px;
+    }
+    .ig-p-staff-item b { color: #1d4ed8; display: block; font-size: 11.2px; margin-bottom: 1px; }
+
+    /* 4 KPI Pills */
+    .ig-p-kpi-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .ig-p-kpi-box {
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .ig-p-kpi-box strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #1d4ed8;
+      display: block;
+      line-height: 1.05;
+    }
+    .ig-p-kpi-box span {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Numbered Step Pills (Right Column - Matches Reference 1-2-3-4) */
+    .ig-p-step-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .ig-p-step-num {
+      width: 38px; height: 38px; min-width: 38px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3.5px solid #2b6cb0;
+      color: #1e3a8a;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(43, 108, 176, 0.2);
+    }
+    .ig-p-step-body {
+      flex: 1;
+      background: linear-gradient(90deg, #2b6cb0 0%, #3b82c4 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 11px;
+      line-height: 1.38;
+      box-shadow: 0 4px 10px rgba(43, 108, 176, 0.18);
+    }
+    .ig-p-step-body b { font-size: 11.8px; color: #fef08a; }
+
+    /* Refer Table */
+    .ig-p-ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .ig-p-ref-table th {
+      background: #3b82c4;
+      color: #ffffff;
+      padding: 4px 6px;
+      text-align: center;
+      border: 1px solid #2b6cb0;
+    }
+    .ig-p-ref-table td {
+      padding: 4px 6px;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* Bottom Signature Strip */
+    .ig-p-sign-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .ig-p-sign-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-top: 4px solid #2b6cb0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 10.8px;
+    }
+    .ig-p-footer-note {
+      text-align: center;
+      font-size: 10px;
+      color: #475569;
+      margin-top: 10px;
+      font-weight: 600;
+    }
 
     @media print {
       body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: white !important; padding: 0 !important; }
@@ -1903,167 +2163,227 @@
 </div>
 
 <!-- ============================================================
-     HIDDEN ONE-PAGE 2-SHEET INFOGRAPHIC PNG CAPTURE TEMPLATE
+     HIDDEN ONE-PAGE VERTICAL POSTER INFOGRAPHIC PNG TEMPLATE
      ============================================================ -->
 <div id="infographicCaptureArea">
-  <div class="ig-sheet">
-    <div class="ig-top-grid">
-      <div>
-        <div class="ig-title">SHIFT SUPERVISOR REPORT</div>
-        <div class="ig-subtitle">
-          <strong>รายงานประจำเวรพยาบาลตรวจการนอกเวลา</strong><br>
-          โรงพยาบาลคอนสาร จังหวัดชัยภูมิ • Khon San Hospital
-        </div>
-        <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:12px 14px; font-size:12px;">
-          <div style="margin-bottom:4px;"><strong style="color:#0369a1;">ผู้ตรวจการเวร:</strong> <span id="ig_sup">-</span></div>
-          <div style="margin-bottom:4px;"><strong style="color:#0369a1;">ตำแหน่ง:</strong> <span id="ig_pos">-</span></div>
-          <div style="margin-bottom:4px;"><strong style="color:#0369a1;">แพทย์เวร ER:</strong> <span id="ig_docER">-</span></div>
-          <div><strong style="color:#0369a1;">แพทย์เวร Ward:</strong> <span id="ig_docWard">-</span></div>
+  <div class="ig-poster-frame">
+    <!-- Top Header -->
+    <div class="ig-p-header">
+      <div class="ig-p-brand">
+        <div class="ig-p-logo-circle"><i class="fas fa-shield-heart"></i></div>
+        <div class="ig-p-brand-text">
+          <h5>KSH<br>SUPERVISOR</h5>
+          <small>โรงพยาบาลคอนสาร</small>
         </div>
       </div>
-      <div class="ig-right-ribbon">
-        <div class="ig-logo-badge">
-          <div class="ig-logo-grid"><span></span><span></span><span></span><span></span></div>
-          <div class="ig-logo-text">KSH<br>SUPERVISOR</div>
-        </div>
-        <div class="ig-ribbon-meta">
-          <div style="font-weight:700; color:#ffffff; font-size:12.5px; margin-bottom:4px;">KSH SYSTEM</div>
-          <div>วันที่ปฏิบัติงาน</div>
-          <div style="font-weight:700; color:#81e6d9; margin-bottom:6px;" id="ig_date_badge">-</div>
-          <div>ช่วงเวลาปฏิบัติงาน</div>
-          <div style="font-weight:600; color:#ffffff;" id="ig_time_badge">-</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ig-grey-band mt-3">
-      <div class="ig-meta-pill"><small>ยอดผู้ป่วยฉุกเฉิน (ER)</small><strong id="ig_pill_er">0 ราย</strong></div>
-      <div class="ig-meta-pill"><small>ผู้ป่วยในคงเหลือ (IPD)</small><strong id="ig_pill_ipd">0 ราย</strong></div>
-      <div class="ig-meta-pill"><small>ส่งต่อรักษา (Refer)</small><strong id="ig_pill_ref">0 ราย</strong></div>
-    </div>
-
-    <div class="ig-overview-area">
-      <div class="ig-sec-heading"><i class="fas fa-users"></i> OVERVIEW : อัตรากำลังผู้ปฏิบัติงานประจำเวร</div>
-      <div class="ig-staff-grid">
-        <div class="ig-staff-box">
-          <b><i class="fas fa-ambulance me-1"></i> แผนกฉุกเฉิน (ER)</b>
-          <div>พยาบาล: <span id="ig_nurse_er">-</span></div>
-          <div>EMT: <span id="ig_emt">-</span> | NA: <span id="ig_helper_er">-</span></div>
-        </div>
-        <div class="ig-staff-box">
-          <b><i class="fas fa-baby me-1"></i> ห้องคลอด (LR)</b>
-          <div>พยาบาล: <span id="ig_nurse_lr">-</span></div>
-          <div>ผู้ช่วยเหลือ (NA): <span id="ig_helper_lr">-</span></div>
-        </div>
-        <div class="ig-staff-box">
-          <b><i class="fas fa-bed me-1"></i> หอผู้ป่วยในหญิง (IPD2)</b>
-          <div>พยาบาล: <span id="ig_nurse_ipd2">-</span></div>
-          <div>ผู้ช่วยเหลือ (NA): <span id="ig_helper_ipd2">-</span></div>
-        </div>
-        <div class="ig-staff-box">
-          <b><i class="fas fa-procedures me-1"></i> หอผู้ป่วยในชาย (IPD3)</b>
-          <div>พยาบาล: <span id="ig_nurse_ipd3">-</span></div>
-          <div>ผู้ช่วยเหลือ (NA): <span id="ig_helper_ipd3">-</span></div>
-        </div>
-        <div class="ig-staff-box" style="grid-column: span 2;">
-          <b><i class="fas fa-headset me-1"></i> หน่วยงานสนับสนุน</b>
-          <span>ห้องบัตร: <span id="ig_card">-</span> &nbsp;|&nbsp; พนักงานเปล: <span id="ig_porter">-</span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="ig-blue-footer-band">
-      <h4>PATIENT STATISTICS • สถิติผู้ป่วยประจำเวร</h4>
-      <div class="ig-stat-4grid">
-        <div class="ig-stat-num-item"><div class="ig-stat-idx">01.</div><div class="ig-stat-txt"><strong>ER ฉุกเฉิน:</strong> <span id="ig_stat_er">-</span></div></div>
-        <div class="ig-stat-num-item"><div class="ig-stat-idx">02.</div><div class="ig-stat-txt"><strong>LR ห้องคลอด:</strong> <span id="ig_stat_lr">-</span></div></div>
-        <div class="ig-stat-num-item"><div class="ig-stat-idx">03.</div><div class="ig-stat-txt"><strong>IPD หญิง:</strong> <span id="ig_stat_ipd2">-</span></div></div>
-        <div class="ig-stat-num-item"><div class="ig-stat-idx">04.</div><div class="ig-stat-txt"><strong>IPD ชาย:</strong> <span id="ig_stat_ipd3">-</span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="ig-sheet">
-    <div class="ig-p2-top">
-      <div>
-        <div class="ig-title" style="font-size:23px;">ACTION &amp; REFERRAL</div>
-        <div style="font-size:12px; font-weight:600; color:#0369a1; margin-bottom:6px;">การส่งต่อผู้ป่วย (REFER) &amp; เหตุการณ์สำคัญ</div>
-        <div style="font-size:11.5px; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; margin-bottom:10px; white-space:pre-line;" id="ig_ref_det">-</div>
-        <div style="font-size:12px; font-weight:600; color:#b91c1c; margin-bottom:4px;">เหตุการณ์สำคัญ (Dead / ปฏิเสธ / ชันสูตร / EMS)</div>
-        <div style="font-size:11px; color:#334155; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:9px; white-space:pre-line;" id="ig_imp_events">-</div>
-      </div>
-      <div class="ig-event-card">
+      <div class="ig-p-banner">
         <div>
-          <div style="font-weight:700; color:#0284c7; font-size:12px; margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:4px;">สรุปปลายทาง Refer</div>
-          <div style="font-size:11.5px; line-height:1.6;" id="ig_ref_breakdown">-</div>
+          <div class="ig-p-banner-title">SHIFT SUPERVISOR REPORT</div>
+          <div class="ig-p-banner-sub">One-Page Summary • ระบบพยาบาลตรวจการนอกเวลา</div>
         </div>
-        <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #94a3b8; font-size:10.5px; color:#475569;">
-          <i class="fas fa-shield-alt text-info me-1"></i> KSH Clinical Governance
+        <div class="ig-p-date-pill">
+          <small>วันที่ปฏิบัติงาน / เวร</small>
+          <strong id="ig_date_badge">-</strong>
         </div>
       </div>
     </div>
 
-    <div class="ig-p2-mid-band">
+    <!-- Main Title Ribbon -->
+    <div class="ig-p-title-strip">
+      <h1 class="ig-p-main-h1">รายงานประจำเวรพยาบาลตรวจการนอกเวลา</h1>
+      <div class="ig-p-blue-ribbon">KHON SAN HOSPITAL • SHIFT SUMMARY POSTER</div>
+      <div class="ig-p-motto-line">Lead with vision, support with a heart. &nbsp;|&nbsp; พลังสนับสนุนของทุกงาน ของทุกคน</div>
+    </div>
+
+    <!-- 2-Column Body -->
+    <div class="ig-p-grid">
+      <!-- LEFT COLUMN -->
       <div>
-        <h4 style="font-size:16px; font-weight:700; margin:0 0 6px 0;">SHIFT RESULT &amp; SAFETY</h4>
-        <div style="font-size:11.5px; line-height:1.5; color:#f0f9ff;">
-          <strong>ระบบล็อคประตู/ความปลอดภัย:</strong> <span id="ig_sec">-</span><br>
-          <strong>ปัญหาที่พบ:</strong> <span id="ig_prob_summary">-</span>
+        <!-- 1. ข้อมูลทั่วไป -->
+        <div class="ig-p-sec-block">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-user-nurse"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">ข้อมูลทั่วไปประจำเวร</div>
+              <span class="ig-p-sec-bar">General Information</span>
+            </div>
+          </div>
+          <div class="ig-p-card">
+            <div class="ig-p-info-row"><strong>ผู้ตรวจการเวร:</strong> <span id="ig_sup">-</span></div>
+            <div class="ig-p-info-row"><strong>ตำแหน่ง:</strong> <span id="ig_pos">-</span></div>
+            <div class="ig-p-info-row"><strong>เวลาปฏิบัติงาน:</strong> <span id="ig_time_badge">-</span></div>
+            <div class="ig-p-info-row"><strong>แพทย์เวร ER:</strong> <span id="ig_docER">-</span></div>
+            <div class="ig-p-info-row"><strong>แพทย์เวร Ward:</strong> <span id="ig_docWard">-</span></div>
+          </div>
+        </div>
+
+        <!-- 2. อัตรากำลัง -->
+        <div class="ig-p-sec-block">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-users"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">อัตรากำลังผู้ปฏิบัติงาน</div>
+              <span class="ig-p-sec-bar">Staffing Overview</span>
+            </div>
+          </div>
+          <div class="ig-p-staff-grid">
+            <div class="ig-p-staff-item">
+              <b><i class="fas fa-ambulance me-1"></i> แผนกฉุกเฉิน (ER)</b>
+              <div>พยาบาล: <span id="ig_nurse_er">-</span></div>
+              <div>EMT: <span id="ig_emt">-</span> | NA: <span id="ig_helper_er">-</span></div>
+            </div>
+            <div class="ig-p-staff-item">
+              <b><i class="fas fa-baby me-1"></i> ห้องคลอด (LR)</b>
+              <div>พยาบาล: <span id="ig_nurse_lr">-</span></div>
+              <div>NA: <span id="ig_helper_lr">-</span></div>
+            </div>
+            <div class="ig-p-staff-item">
+              <b><i class="fas fa-bed me-1"></i> IPD หญิง (IPD2)</b>
+              <div>พยาบาล: <span id="ig_nurse_ipd2">-</span></div>
+              <div>NA: <span id="ig_helper_ipd2">-</span></div>
+            </div>
+            <div class="ig-p-staff-item">
+              <b><i class="fas fa-procedures me-1"></i> IPD ชาย (IPD3)</b>
+              <div>พยาบาล: <span id="ig_nurse_ipd3">-</span></div>
+              <div>NA: <span id="ig_helper_ipd3">-</span></div>
+            </div>
+            <div class="ig-p-staff-item" style="grid-column: span 2;">
+              <b><i class="fas fa-headset me-1"></i> หน่วยงานสนับสนุน</b>
+              <span>ห้องบัตร: <span id="ig_card">-</span> &nbsp;|&nbsp; พนักงานเปล: <span id="ig_porter">-</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. KPI Highlight -->
+        <div class="ig-p-sec-block">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-chart-pie"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">สรุปตัวเลขสำคัญประจำเวร</div>
+              <span class="ig-p-sec-bar">Key Performance Indicators</span>
+            </div>
+          </div>
+          <div class="ig-p-kpi-4">
+            <div class="ig-p-kpi-box"><strong id="ig_circle_er">0</strong><span>ER รวม</span></div>
+            <div class="ig-p-kpi-box"><strong id="ig_circle_ipd">0</strong><span>IPD คงเหลือ</span></div>
+            <div class="ig-p-kpi-box"><strong id="ig_pill_ref_num">0</strong><span>Refer รวม</span></div>
+            <div class="ig-p-kpi-box"><strong id="ig_pill_ems_num">0</strong><span>EMS</span></div>
+          </div>
+        </div>
+
+        <!-- 4. ความปลอดภัยและข้อเสนอแนะ -->
+        <div class="ig-p-sec-block" style="margin-bottom:0;">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-shield-alt"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">ความปลอดภัยและอื่นๆ</div>
+              <span class="ig-p-sec-bar">Safety &amp; Comments</span>
+            </div>
+          </div>
+          <div class="ig-p-card">
+            <div style="margin-bottom:4px;"><strong style="color:#0369a1;">ระบบล็อคประตู/ความปลอดภัย:</strong> <span id="ig_sec">-</span></div>
+            <div style="margin-bottom:4px;"><strong style="color:#0369a1;">รายละเอียดอื่นๆ:</strong> <span id="ig_other">-</span></div>
+            <div><strong style="color:#0369a1;">ข้อเสนอแนะหัวหน้ากลุ่มงาน:</strong> <span id="ig_comment">-</span></div>
+          </div>
         </div>
       </div>
-      <div class="ig-circle-kpis">
-        <div class="ig-kpi-circle"><strong id="ig_circle_er">0</strong><span>ER VISITS</span></div>
-        <div class="ig-kpi-circle"><strong id="ig_circle_ipd">0</strong><span>IPD REMAIN</span></div>
-      </div>
-    </div>
 
-    <div class="ig-p2-bottom">
+      <!-- RIGHT COLUMN -->
       <div>
-        <div class="ig-sec-heading"><i class="fas fa-clipboard-list"></i> รายละเอียดปัญหาที่พบ &amp; ข้อเสนอแนะ</div>
-        <div style="font-size:11.5px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; margin-bottom:10px; white-space:pre-line;" id="ig_prob_det">-</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:11px;">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-            <strong style="color:#0369a1;">รายละเอียดอื่นๆ:</strong>
-            <div id="ig_other">-</div>
+        <!-- 1. สถิติผู้ป่วย 4 ขั้นตอน -->
+        <div class="ig-p-sec-block">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-notes-medical"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">สถิติผู้ป่วยรายแผนก</div>
+              <span class="ig-p-sec-bar">Patient Statistics</span>
+            </div>
           </div>
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-            <strong style="color:#0369a1;">ข้อเสนอแนะหัวหน้ากลุ่มงาน:</strong>
-            <div id="ig_comment">-</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="ig-sign-grid">
-        <div class="ig-sign-cell">
-          <div style="height:42px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:4px;">
-            <img id="ig_sig_img" src="" style="max-height:42px; display:none;">
+          <div class="ig-p-step-pill">
+            <div class="ig-p-step-num">1</div>
+            <div class="ig-p-step-body"><b>ER ฉุกเฉิน:</b> <span id="ig_stat_er">-</span></div>
           </div>
-          <div>(<span id="ig_sup_name2">-</span>)</div>
-          <div class="text-muted" id="ig_sup_pos1">-</div>
-          <div class="fw-bold text-primary">ผู้รายงาน (พยาบาลตรวจการ)</div>
+          <div class="ig-p-step-pill">
+            <div class="ig-p-step-num">2</div>
+            <div class="ig-p-step-body"><b>LR ห้องคลอด:</b> <span id="ig_stat_lr">-</span></div>
+          </div>
+          <div class="ig-p-step-pill">
+            <div class="ig-p-step-num">3</div>
+            <div class="ig-p-step-body"><b>IPD หญิง (IPD2):</b> <span id="ig_stat_ipd2">-</span></div>
+          </div>
+          <div class="ig-p-step-pill">
+            <div class="ig-p-step-num">4</div>
+            <div class="ig-p-step-body"><b>IPD ชาย (IPD3):</b> <span id="ig_stat_ipd3">-</span></div>
+          </div>
         </div>
-        <div class="ig-sign-cell">
-          <div style="height:42px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:4px;">
-            <img id="ig_head_sig_img" src="" style="max-height:42px; display:none;">
+
+        <!-- 2. การส่งต่อ Refer & เหตุการณ์สำคัญ -->
+        <div class="ig-p-sec-block">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-ambulance"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">การส่งต่อ &amp; เหตุการณ์สำคัญ</div>
+              <span class="ig-p-sec-bar">Referral &amp; Critical Events</span>
+            </div>
           </div>
-          <div>(<span id="ig_head_name">-</span>)</div>
-          <div class="text-muted" id="ig_head_pos1">หัวหน้ากลุ่มงานการพยาบาลฯ</div>
-          <div class="text-muted" id="ig_head_pos2"></div>
+          <div class="ig-p-card">
+            <table class="ig-p-ref-table">
+              <thead><tr><th>ชัยภูมิ</th><th>ภูเขียวฯ</th><th>ชุมแพ</th><th>ขอนแก่น</th><th>อื่นๆ</th></tr></thead>
+              <tbody><tr><td id="ig_ref_cp">0</td><td id="ig_ref_pk">0</td><td id="ig_ref_cp2">0</td><td id="ig_ref_kk">0</td><td id="ig_ref_oth">0</td></tr></tbody>
+            </table>
+            <div style="font-size:11px; margin-bottom:6px; white-space:pre-line;" id="ig_ref_det">-</div>
+            <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:6px 8px; font-size:10.8px; color:#991b1b;">
+              <strong>เหตุการณ์สำคัญ (Dead / ปฏิเสธ / ชันสูตร / EMS):</strong>
+              <div style="white-space:pre-line; color:#334155;" id="ig_imp_events">-</div>
+            </div>
+          </div>
         </div>
-        <div class="ig-sign-cell">
-          <div style="height:42px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:4px;">
-            <img id="ig_dir_sig_img" src="" style="max-height:42px; display:none;">
+
+        <!-- 3. ปัญหาที่พบ -->
+        <div class="ig-p-sec-block" style="margin-bottom:0;">
+          <div class="ig-p-sec-head">
+            <div class="ig-p-icon-sq"><i class="fas fa-clipboard-check"></i></div>
+            <div class="ig-p-sec-title-wrap">
+              <div class="ig-p-sec-title">สรุปปัญหาที่พบ</div>
+              <span class="ig-p-sec-bar">Issues &amp; Actions (<span id="ig_prob_summary">ไม่พบ</span>)</span>
+            </div>
           </div>
-          <div>(<span id="ig_dir_name">-</span>)</div>
-          <div class="text-muted" id="ig_dir_pos1">ผู้อำนวยการโรงพยาบาล</div>
-          <div class="text-muted" id="ig_dir_pos2"></div>
+          <div class="ig-p-card" style="min-height:82px; white-space:pre-line;" id="ig_prob_det">-</div>
         </div>
       </div>
     </div>
+
+    <!-- Bottom Signature Strip -->
+    <div class="ig-p-sign-strip">
+      <div class="ig-p-sign-box">
+        <div style="height:40px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:3px;">
+          <img id="ig_sig_img" src="" style="max-height:40px; display:none;">
+        </div>
+        <div>(<span id="ig_sup_name2">-</span>)</div>
+        <div class="text-muted" id="ig_sup_pos1">-</div>
+        <div class="fw-bold" style="color:#1d4ed8;">ผู้รายงาน (พยาบาลตรวจการ)</div>
+      </div>
+      <div class="ig-p-sign-box">
+        <div style="height:40px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:3px;">
+          <img id="ig_head_sig_img" src="" style="max-height:40px; display:none;">
+        </div>
+        <div>(<span id="ig_head_name">-</span>)</div>
+        <div class="text-muted" id="ig_head_pos1">หัวหน้ากลุ่มงานการพยาบาลฯ</div>
+        <div class="text-muted" id="ig_head_pos2"></div>
+      </div>
+      <div class="ig-p-sign-box">
+        <div style="height:40px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:3px;">
+          <img id="ig_dir_sig_img" src="" style="max-height:40px; display:none;">
+        </div>
+        <div>(<span id="ig_dir_name">-</span>)</div>
+        <div class="text-muted" id="ig_dir_pos1">ผู้อำนวยการโรงพยาบาล</div>
+        <div class="text-muted" id="ig_dir_pos2"></div>
+      </div>
+    </div>
+    <div class="ig-p-footer-note">KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร จังหวัดชัยภูมิ • Generated One-Page Infographic</div>
   </div>
 </div>
-
-
 
 <!-- ============================================================
      AURORA PASTEL GLASS HERO STAGE & FOLDER TABS (REFERENCE 1 & 2)
@@ -2233,7 +2553,7 @@
       <div class="bs-dashboard-shell">
         <div class="bs-greeting-bar">
           <div>
-            <h3 class="bs-greeting-title" id="bs_greeting_heading">ภาพรวมการปฏิบัติงานเวรตรวจการ</h3>
+            <h3 class="bs-greeting-title" id="bs_greeting_heading">สวัสดีพยาบาลตรวจการ &nbsp;&nbsp; Lead with vision, support with a heart.</h3>
             <div class="small text-muted fw-semibold">Khon San Hospital • ระบบติดตามสถิติผู้ป่วยและการส่งต่อแบบเรียลไทม์</div>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -3694,9 +4014,13 @@
         $('#ig_docER').text(r.DoctorER || '-');
         $('#ig_docWard').text(r.DoctorWard || '-');
 
-        $('#ig_pill_er').text(`${r.StatER_Total || 0} ราย`);
-        $('#ig_pill_ipd').text(`${ipdRemainTotal} ราย`);
-        $('#ig_pill_ref').text(`${r.Refer_Total || 0} ราย`);
+        $('#ig_pill_ref_num').text(r.Refer_Total || 0);
+        $('#ig_pill_ems_num').text(r.StatER_EMS || 0);
+        $('#ig_ref_cp').text(r.Ref_CP || 0);
+        $('#ig_ref_pk').text(r.Ref_PK || 0);
+        $('#ig_ref_cp2').text(r.Ref_CP2 || 0);
+        $('#ig_ref_kk').text(r.Ref_KK || 0);
+        $('#ig_ref_oth').text(`${r.Ref_Other || 0}${r.Ref_OtherName ? ' ('+r.Ref_OtherName+')' : ''}`);
 
         $('#ig_nurse_er').text(j([r.NurseER1,r.NurseER2,r.NurseER3,r.NurseER4])||'-');
         $('#ig_emt').text(r.EMT||'-');
@@ -3753,14 +4077,49 @@
       const igArea = document.getElementById('infographicCaptureArea');
       const origStyle = igArea.getAttribute('style') || '';
       igArea.style.cssText = `
-          position: absolute !important; left: 0 !important; top: 0 !important;
-          width: 1460px !important; background: #cbd5e1 !important; z-index: -9999 !important; display: flex !important;
+          position: fixed !important; left: -10000px !important; top: 0 !important;
+          width: 900px !important; background: #d7e5f2 !important; z-index: -9999 !important; display: block !important;
       `;
-      await new Promise(resolve => setTimeout(resolve, 350));
-      const canvasRender = await html2canvas(igArea, { scale: 2, useCORS: true, backgroundColor: '#cbd5e1' });
+      if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch(e) {}
+      }
+      await new Promise(resolve => setTimeout(resolve, 300));
+      const targetScale = window.innerWidth < 768 ? 1.5 : 2;
+      const canvasRender = await html2canvas(igArea, {
+          scale: targetScale,
+          useCORS: true,
+          allowTaint: true,
+          logging: false,
+          backgroundColor: '#d7e5f2',
+          width: 900
+      });
       const dataUrl = canvasRender.toDataURL('image/png');
       igArea.setAttribute('style', origStyle);
       return dataUrl;
+  }
+
+  async function downloadDataUrlAsFile(dataUrl, filename) {
+      try {
+          const res = await fetch(dataUrl);
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+          return true;
+      } catch (e) {
+          const link = document.createElement('a');
+          link.download = filename;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          return false;
+      }
   }
 
   function loadTableData() {
@@ -3958,10 +4317,7 @@
       try {
           if (format === 'png') {
               const imgData = await renderInfographicPngDataUrl();
-              const link = document.createElement('a');
-              link.download = `${filename}.png`;
-              link.href = imgData;
-              link.click();
+              await downloadDataUrlAsFile(imgData, `${filename}.png`);
           }
 
           if (format === 'pdf') {
@@ -4002,13 +4358,64 @@
   window.downloadFromTable = async function(id, format) {
       var r = window.allData.find(x => x.id === id);
       if(!r) return;
-      $('#loadingText').text(`กำลังดาวน์โหลดไฟล์ ${format.toUpperCase()}...`);
+      const filename = `รายงานเวร_${r.ReportDate}_เวร${r.Shift}`;
+      $('#loadingText').text(`กำลังสร้างไฟล์ ${format.toUpperCase()}...`);
       $('#loadingOverlay').css('display', 'flex');
       populateCaptureArea(r);
       try {
-          await captureAndDownload(format, `รายงานเวร_${r.ReportDate}_เวร${r.Shift}`);
+          if (format === 'png') {
+              const imgData = await renderInfographicPngDataUrl();
+              latestGeneratedPngData = imgData;
+              latestGeneratedPngName = `${filename}.png`;
+              $('#loadingOverlay').hide();
+              $('#loadingText').text('กำลังประมวลผล...');
+              window.playFx('success');
+
+              // Show modal with image preview (supports long-press save on iOS/Android, Blob download, and Share)
+              const htmlImgs = `
+                <div class="mb-2 small text-muted">
+                  <i class="fas fa-image text-primary me-1"></i> ภาพสรุปผล One-Page PNG พร้อมบันทึกและแชร์
+                  <span class="d-block d-md-none text-primary fw-semibold mt-1">(บนมือถือ: กดปุ่มดาวน์โหลด/แชร์ หรือแตะค้างที่รูปภาพเพื่อบันทึกลงเครื่อง)</span>
+                </div>
+                <img src="${imgData}" class="saved-preview-img" style="width:100%; max-width:540px; height:auto; border-radius:12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); border: 1px solid #CBD5E1;">
+              `;
+              $('#afterSaveModalBody').html(htmlImgs);
+              let previewPngModal = new bootstrap.Modal(document.getElementById('afterSaveModal'));
+              previewPngModal.show();
+
+              $('#btnDownloadImgDirect').off('click').on('click', async function() {
+                  if (!latestGeneratedPngData) return;
+                  await downloadDataUrlAsFile(latestGeneratedPngData, latestGeneratedPngName);
+              });
+
+              $('#btnShareImgDirect').off('click').on('click', async function() {
+                  if (!latestGeneratedPngData) return;
+                  try {
+                      const res = await fetch(latestGeneratedPngData);
+                      const blob = await res.blob();
+                      const file = new File([blob], latestGeneratedPngName, { type: 'image/png' });
+                      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                          await navigator.share({
+                              files: [file],
+                              title: 'รายงานประจำเวรพยาบาลตรวจการนอกเวลา โรงพยาบาลคอนสาร',
+                              text: `สรุปรายงานเวรวันที่ ${formatDateDisplay(r.ReportDate)} (เวร${r.Shift})`
+                          });
+                      } else {
+                          await downloadDataUrlAsFile(latestGeneratedPngData, latestGeneratedPngName);
+                          Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: 'เบราว์เซอร์ไม่รองรับการแชร์ตรง จึงดาวน์โหลดภาพลงเครื่องให้แล้ว', showConfirmButton: false, timer: 2500 });
+                      }
+                  } catch (e) { console.log(e); }
+              });
+
+              $('#btnCloseAfterSave').off('click').on('click', function() {
+                  previewPngModal.hide();
+              });
+              return;
+          }
+          await captureAndDownload(format, filename);
       } catch(e) {
-          Swal.fire('ข้อผิดพลาด', 'ดาวน์โหลดไฟล์ไม่สำเร็จ', 'error');
+          console.error(e);
+          Swal.fire('ข้อผิดพลาด', 'สร้าง/ดาวน์โหลดไฟล์ไม่สำเร็จ: ' + e.message, 'error');
       }
       $('#loadingOverlay').hide();
       $('#loadingText').text('กำลังประมวลผล...');
@@ -4077,12 +4484,9 @@
       let afterSaveModal = new bootstrap.Modal(document.getElementById('afterSaveModal'));
       afterSaveModal.show();
 
-      $('#btnDownloadImgDirect').off('click').on('click', function() {
+      $('#btnDownloadImgDirect').off('click').on('click', async function() {
           if (!latestGeneratedPngData) return;
-          const link = document.createElement('a');
-          link.download = latestGeneratedPngName;
-          link.href = latestGeneratedPngData;
-          link.click();
+          await downloadDataUrlAsFile(latestGeneratedPngData, latestGeneratedPngName);
       });
 
       $('#btnShareImgDirect').off('click').on('click', async function() {
@@ -4249,9 +4653,7 @@
 
       $('#hero_latest_shift').text(`${formatDateDisplay(latest.ReportDate)} (${latest.Shift || '-'})`);
       $('#hero_latest_sup').text(latest.SupervisorName || '-');
-      if (latest.SupervisorName) {
-        $('#bs_greeting_heading').text(`สวัสดีคุณ${latest.SupervisorName.replace(/^คุณ/, '')} • ภาพรวมเวรตรวจการ`);
-      }
+      $('#bs_greeting_heading').html('สวัสดีพยาบาลตรวจการ &nbsp;&nbsp; Lead with vision, support with a heart.');
 
       renderDeptDonutChart(erVal, ipd2Val, ipd3Val, lrVal);
   }
