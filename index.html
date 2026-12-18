@@ -2522,9 +2522,9 @@
         <button type="button" class="sf-white-pill" onclick="showSection('event')">
           <i class="fas fa-link text-warning"></i> คลังลิงก์ Event
         </button>
-        <a href="tel:1669" class="sf-white-pill">
-          <i class="fas fa-phone-alt text-danger"></i> ฉุกเฉิน 1669
-        </a>
+        <div class="sf-white-pill" id="liveDateTimePill" style="cursor:default; pointer-events:none;">
+          <i class="far fa-clock text-primary"></i> <span id="liveDateTimeText">--/--/---- --:--:--</span>
+        </div>
         <button type="button" class="sf-white-pill px-2 sound-toggle-btn" onclick="toggleSoundFx()" title="เปิด/ปิดเสียงเอฟเฟกต์">
           <i class="fas fa-volume-up"></i>
         </button>
@@ -2673,6 +2673,9 @@
             </button>
           </div>
         </div>
+
+        <!-- Active Refer Ambulance Status Banner (Auto-hidden when none active) -->
+        <div id="activeReferBanner" class="mb-3" style="display:none;"></div>
 
         <!-- Top Row: 2 Wide Cards (Like Total Users & Game Expenses in Image 2) -->
         <div class="bs-top-2grid">
@@ -2922,6 +2925,10 @@
           </div>
         </div>
 
+        <!-- Single-Link Notice (for IPDหญิง / IPDชาย) -->
+        <div id="singleLinkNotice" class="alert alert-warning rounded-4 py-2 px-3 small mb-3" style="display:none;">
+          <i class="fas fa-lock me-1"></i> แผนกนี้สามารถมีลิงก์ได้เพียง <strong>1 ลิงก์เท่านั้น</strong> หากต้องการเปลี่ยนลิงก์ กรุณากดปุ่มแก้ไข (<i class="fas fa-pen"></i>) หรือลบ (<i class="fas fa-trash-alt"></i>) รายการด้านล่างก่อน
+        </div>
         <!-- Add Link Form Row (Matches Reference 2) -->
         <form id="addEventLinkForm" onsubmit="handleAddEventLink(event)" class="row g-2 align-items-center mb-4">
           <div class="col-12 col-lg-5">
@@ -2985,6 +2992,7 @@
       <div class="col-md-6"><div class="setting-card"><div class="setting-header">ผู้ช่วยเหลือ (NA)</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_helpers" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('helpers')">เพิ่ม</button></div><div id="list_helpers" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
       <div class="col-md-6"><div class="setting-card"><div class="setting-header">พนักงานเปล</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_porters" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('porters')">เพิ่ม</button></div><div id="list_porters" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
       <div class="col-md-6"><div class="setting-card"><div class="setting-header">ห้องบัตร</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_cardStaff" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('cardStaff')">เพิ่ม</button></div><div id="list_cardStaff" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
+      <div class="col-md-12"><div class="setting-card"><div class="setting-header"><i class="fas fa-ambulance me-1 text-danger"></i> พนักงานขับรถ (Refer)</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_drivers" class="form-control" placeholder="ระบุชื่อพนักงานขับรถ..."><button class="btn btn-primary" onclick="addDropdownItem('drivers')">เพิ่ม</button></div><div id="list_drivers" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
       
       <div class="col-md-6">
         <div class="setting-card">
@@ -3197,13 +3205,21 @@
           <div class="col-12"><input type="text" class="form-control" name="Ref_OtherName" placeholder="ระบุชื่อ รพ. ปลายทางอื่นๆ (ถ้ามี)"></div>
         </div>
         <div class="stats-container">
-          <span class="stat-title"><i class="fas fa-clock me-1"></i> รายละเอียด (รพ.ปลายทาง - เวลา)</span>
-          <input type="text" class="form-control mb-2" name="Ref1" placeholder="รอบ 1">
-          <input type="text" class="form-control mb-2" name="Ref2" placeholder="รอบ 2">
-          <input type="text" class="form-control mb-2" name="Ref3" placeholder="รอบ 3">
-          <input type="text" class="form-control mb-2" name="Ref4" placeholder="รอบ 4">
-          <input type="text" class="form-control mb-2" name="Ref5" placeholder="รอบ 5">
-          <input type="text" class="form-control mb-1" name="Ref6" placeholder="รอบ 6">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+            <span class="stat-title mb-0"><i class="fas fa-clock me-1"></i> รายละเอียดการส่งต่อ (สูงสุด 10 เคส) — <span id="refCaseCountLabel">0</span>/10 เคส</span>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="btnToggleRefCases" onclick="toggleRefCasesCollapse()">
+                <i class="fas fa-chevron-down me-1"></i> ขยาย/พับรายการ
+              </button>
+              <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" id="btnAddRefCase" onclick="addReferCase()">
+                <i class="fas fa-plus me-1"></i> เพิ่มเคส Refer
+              </button>
+            </div>
+          </div>
+          <div id="referCasesWrapper" style="display:none;">
+            <div id="referCasesList"></div>
+          </div>
+          <small class="text-muted d-block mt-1"><i class="fas fa-info-circle me-1"></i> ระบบคำนวณเวลากลับฐานอัตโนมัติ (หากไม่ระบุเวลากลับฐาน): รพ.ภูเขียว 2 ชม. 30 นาที • รพ.ชุมแพ 2 ชม. • รพ.ชัยภูมิ / รพ.ขอนแก่น / รพ.ศรีนครินทร์ 4 ชม. • อื่นๆ ไม่คำนวณ</small>
         </div>
       </div></div>
 
@@ -3441,7 +3457,7 @@
       <div class="tab-content" id="handoutTabContent">
         <div class="tab-pane fade show active" id="ho-basic">
           <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            <div class="col"><div class="ho-card theme-blue"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-users"></i></div><div><div class="ho-module-badge">Module 01</div><h3 class="ho-title">การบริหารอัตรากำลัง</h3><p class="ho-subtitle">Human Resource Management</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>ประเมินก่อนรับเวร:</b> IPD ผู้ป่วยหนัก สัดส่วนพยาบาลไม่เกิน 1:4 / ER ไม่เกิน 1:3</div></li><li><div class="ho-bullet"></div><div><b>Patient Acuity:</b> ประเมิน Level 1-3, ผู้ป่วย on vent / drip / post-op</div></li><li><div class="ho-bullet"></div><div><b>Float Staff:</b> เกลี่ยคนเมื่อขาด &rarr; บันทึก Float Log &rarr; แจ้งหัวหน้า/ตาม On-call</div></li><li><div class="ho-bullet"></div><div><b>ติดตามผล:</b> บันทึก Supervisor Log และรายงานตอนส่งเวร</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">Float Policy</span><span class="ho-tag">On-call List</span><span class="ho-tag">Acuity Tool</span><span class="ho-tag">Supervisor Log</span></div><div class="ho-alert-area"><i class="fas fa-exclamation-triangle text-warning me-1"></i> ห้ามหอผู้ป่วยวิกฤตมีพยาบาลคนเดียวเด็ดขาด ขาดคนต้องแจ้งผู้บริหารทันที</div></div></div></div>
+            <div class="col"><div class="ho-card theme-blue"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-users"></i></div><div><div class="ho-module-badge">Module 01</div><h3 class="ho-title">การบริหารอัตรากำลัง</h3><p class="ho-subtitle">รพช. ขนาด 60 เตียง (F2/M2)</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>กรอบมาตรฐาน รพช. 60 เตียง:</b> พยาบาลวิชาชีพ (RN) เวรเช้า ~60% บ่าย ~25% ดึก ~15% • สัดส่วน IPD ทั่วไป 1:6–1:8, ผู้ป่วยหนัก 1:2–1:4, ER ไม่เกิน 1:3–1:4, LR อย่างน้อย 2 คน/เวร</div></li><li><div class="ho-bullet"></div><div><b>Patient Acuity & Productivity:</b> ประเมินระดับความรุนแรง (Level 1-4) คำนวณชั่วโมงการพยาบาล (NHPPD) เป้าหมาย Productivity 90–110%</div></li><li><div class="ho-bullet"></div><div><b>Float Staff & On-call:</b> เกลี่ยกำลังคนข้ามหอเมื่อภาระงานสูง &rarr; บันทึก Float Log &rarr; เรียกเวรเสริม/On-call เมื่อไม่พอ และต้องมีทีมพร้อมออก Refer เสมอ</div></li><li><div class="ho-bullet"></div><div><b>การจัดการเคสส่งชันสูตร (Autopsy):</b> กรณีตายผิดธรรมชาติ (ฆ่าตัวตาย ถูกทำร้าย สัตว์ทำร้าย อุบัติเหตุ ตายไม่ทราบสาเหตุ/ใน 24 ชม.) ต้องแจ้งตำรวจ, ห้ามล้างศพ/ห้ามถอดสาย IV-Tube, จัดคนเฝ้า/ส่งมอบศพด้วย Chain of Custody และประสานรถส่งนิติเวชโดยไม่ให้ ER ขาดกำลังคน</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">รพช. 60 เตียง</span><span class="ho-tag">NHPPD</span><span class="ho-tag">Float Policy</span><span class="ho-tag">เคสส่งชันสูตร</span></div><div class="ho-alert-area"><i class="fas fa-exclamation-triangle text-warning me-1"></i> ห้าม ER/LR/หอผู้ป่วยวิกฤตเหลือพยาบาลคนเดียวเด็ดขาด หากติด Refer หรือเคสชันสูตรต้องเกลี่ยคน/ตาม On-call ทันที</div></div></div></div>
             <div class="col"><div class="ho-card theme-orange"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-exclamation-triangle"></i></div><div><div class="ho-module-badge">Module 02</div><h3 class="ho-title">ฉุกเฉินและอุบัติภัยหมู่</h3><p class="ho-subtitle">Emergency & MCI</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>ประเมินขนาด:</b> แยก 'ฉุกเฉินปกติ' กับ 'MCI' (ผู้บาดเจ็บ > ทรัพยากร)</div></li><li><div class="ho-bullet"></div><div><b>ประกาศรหัส:</b> Code Disaster &rarr; ตาม Key Person &rarr; เปิด Command Post</div></li><li><div class="ho-bullet"></div><div><b>START Triage:</b> <br>🔴 ด่วนมาก (Immediate) 🟡 ปานกลาง (Delayed)<br>🟢 เล็กน้อย (Minor) ⚫ เสียชีวิต (Expectant)</div></li><li><div class="ho-bullet"></div><div><b>Surge Management:</b> จัด Zone &rarr; D/C เคส stable &rarr; เตรียม Supplies/EMS</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">START Triage</span><span class="ho-tag">Code Disaster</span><span class="ho-tag">Command Post</span><span class="ho-tag">Surge Plan</span></div><div class="ho-alert-area"><i class="fas fa-lightbulb text-warning me-1"></i> หลัก MCI: Greatest Good for Greatest Number ช่วยผู้ที่มีโอกาสรอดก่อน</div></div></div></div>
             <div class="col"><div class="ho-card theme-teal"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-ambulance"></i></div><div><div class="ho-module-badge">Module 03</div><h3 class="ho-title">ระบบการส่งต่อผู้ป่วย</h3><p class="ho-subtitle">Patient Referral System</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>เคสที่ต้อง Refer:</b><br><span class="ho-mini-badge badge-rose">ผ่าตัดเฉพาะทาง</span> <span class="ho-mini-badge badge-rose">ต้องการ ICU จริง</span><br><span class="ho-mini-badge badge-rose">CT/MRI ฉุกเฉิน</span> <span class="ho-mini-badge badge-rose">ขาดแพทย์เฉพาะทาง</span></div></li><li><div class="ho-bullet"></div><div><b>รายงาน ISBAR:</b> Identify / Situation / Background / Assessment / Recommend</div></li><li><div class="ho-bullet"></div><div><b>เตรียมผู้ป่วย:</b> Stabilize V/S &rarr; เตรียมเอกสาร &rarr; ขอ Consent &rarr; ให้การรักษาต่อ</div></li><li><div class="ho-bullet"></div><div><b>ประสาน EMS:</b> จัดรถพร้อม Escort &rarr; ส่งมอบข้อมูลให้ทีม</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">ISBAR</span><span class="ho-tag">Transfer Decision</span><span class="ho-tag">EMS</span><span class="ho-tag">Referral Audit</span></div><div class="ho-alert-area"><i class="fas fa-clock text-primary me-1"></i> เป้าหมาย: Door-to-Door สำหรับผู้ป่วยวิกฤตไม่ควรเกิน 30 นาที</div></div></div></div>
             <div class="col"><div class="ho-card theme-green"><div class="ho-card-header"><div class="ho-icon-box"><i class="fas fa-shield-alt"></i></div><div><div class="ho-module-badge">Module 04</div><h3 class="ho-title">คุณภาพและความปลอดภัย</h3><p class="ho-subtitle">HA & 2P Safety Goals</p></div></div><div class="ho-card-body"><ul class="ho-list"><li><div class="ho-bullet"></div><div><b>จัดการทันที:</b> เมื่อเกิดเหตุ (เช่น ตกเตียง) ให้รักษา Situation/ความปลอดภัยผู้ป่วยก่อน</div></li><li><div class="ho-bullet"></div><div><b>Incident Report:</b> บันทึก IR ภายในเวร ระบุข้อเท็จจริง ห้ามซ่อน/ห้ามแก้</div></li><li><div class="ho-bullet"></div><div><b>SIMPLE Goals:</b> Safe Surgery, Infection Control, Med Error, Process, Line, Emergency</div></li><li><div class="ho-bullet"></div><div><b>IC & Med Error:</b> ดู Hand Hygiene / ให้ยาผิดต้องหยุดยา, แจ้งแพทย์, เขียน IR</div></li></ul></div><div class="mt-auto"><div class="ho-tags-area"><span class="ho-tag">SIMPLE Goals</span><span class="ho-tag">Incident Report</span><span class="ho-tag">Hand Hygiene</span><span class="ho-tag">Open Disclosure</span></div><div class="ho-alert-area"><i class="fas fa-check-circle text-success me-1"></i> วัฒนธรรม 'Just Culture': รายงานเพื่อเรียนรู้และป้องกัน ไม่ใช่เพื่อลงโทษ</div></div></div></div>
@@ -3728,6 +3744,15 @@
     const todayStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
     $('#dash_date').text(todayStr);
     $('#mobile_date_badge').text(todayStr);
+    function updateLiveClock() {
+      const now = new Date();
+      const dStr = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+      const tStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      $('#liveDateTimeText').text(`${dStr} • ${tStr} น.`);
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    setInterval(() => { if (window.updateActiveReferBanner) window.updateActiveReferBanner(); }, 30000);
     
     function toggleDetailBox(inputId, boxId) {
         $(inputId).on('input', function() {
@@ -3810,6 +3835,13 @@
     $('#eventDeptHeaderTitle').text(meta.title);
     $('#eventDeptIconBox').css('background', meta.bg).html(`<i class="${meta.icon}"></i>`);
     renderEventLinks();
+
+    if (dept === 'IPDหญิง' || dept === 'IPDชาย') {
+      const existing = window.eventLinksData.find(x => x.department === dept);
+      if (existing && existing.url) {
+        window.open(existing.url, '_blank', 'noopener,noreferrer');
+      }
+    }
   };
 
   function loadEventLinks() {
@@ -3854,6 +3886,15 @@
       const tB = new Date(b.createdAt || 0).getTime();
       return sortOrder === 'newest' ? (tB - tA) : (tA - tB);
     });
+
+    const isSingleDept = (window.currentEventDept === 'IPDหญิง' || window.currentEventDept === 'IPDชาย');
+    if (isSingleDept && list.length >= 1) {
+      $('#addEventLinkForm').hide();
+      $('#singleLinkNotice').show();
+    } else {
+      $('#addEventLinkForm').show();
+      $('#singleLinkNotice').hide();
+    }
 
     container.empty();
     if (list.length === 0) {
@@ -3901,6 +3942,11 @@
     let url = $('#event_link_url').val().trim();
     const title = $('#event_link_title').val().trim();
     if (!url || !title) return;
+    const isSingleDept = (window.currentEventDept === 'IPDหญิง' || window.currentEventDept === 'IPDชาย');
+    if (isSingleDept && window.eventLinksData.some(x => x.department === window.currentEventDept)) {
+      Swal.fire('ไม่สามารถเพิ่มได้', 'แผนกนี้มีลิงก์ได้เพียง 1 ลิงก์เท่านั้น กรุณาแก้ไขหรือลบรายการเดิมก่อน', 'warning');
+      return;
+    }
     if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
 
     try {
@@ -4001,7 +4047,7 @@
       }
 
       window.dropdownData = docSnap.data() || {};
-      const categories = ['supervisors', 'positions', 'doctors', 'nurses', 'emt', 'helpers', 'porters', 'cardStaff', 'head', 'director'];
+      const categories = ['supervisors', 'positions', 'doctors', 'nurses', 'emt', 'helpers', 'porters', 'cardStaff', 'drivers', 'head', 'director'];
       
       categories.forEach(cat => {
         const listDiv = $(`#list_${cat}`); listDiv.empty();
@@ -4693,7 +4739,14 @@
       `;
 
       const recordId = fd.recId || `KSH_${Date.now()}`;
-      const finalData = { ...fd, timestamp: new Date().toISOString() };
+      const referCases = collectReferCases();
+      referCases.forEach((rc, idx) => {
+        if (idx < 6) {
+          const staffStr = [rc.nurse1, rc.nurse2, rc.driver ? `พขร.${rc.driver}` : ''].filter(Boolean).join('/');
+          fd[`Ref${idx+1}`] = `${rc.dest} (${rc.outTime || '-'}-${rc.backTime || (rc.etaTime ? 'คาด'+rc.etaTime : '-')}) ${rc.patient}${staffStr ? ' ['+staffStr+']' : ''}`.trim();
+        }
+      });
+      const finalData = { ...fd, ReferCases: referCases, timestamp: new Date().toISOString() };
       delete finalData.recId;
       await setDoc(doc(db, 'reports', recordId), finalData);
 
@@ -4768,6 +4821,13 @@
       if(r.StatIPD3_Dead >= 1) $('#box_IPD3_Dead_Detail').show(); else $('#box_IPD3_Refuse_Detail').hide();
       if(r.StatIPD3_Refuse >= 1) $('#box_IPD3_Refuse_Detail').show(); else $('#box_IPD3_Refuse_Detail').hide();
 
+      $('#referCasesList').empty();
+      if (Array.isArray(r.ReferCases) && r.ReferCases.length > 0) {
+        r.ReferCases.forEach(c => addReferCase(c));
+      } else {
+        $('#referCasesWrapper').hide();
+        updateRefCaseCount();
+      }
       updateShiftTime(); clearSignature();
       if(r.signatureBase64) { var img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = r.signatureBase64; }
   }
@@ -4783,6 +4843,7 @@
   function resetForm() { 
       $('#mainForm')[0].reset(); $('#recId').val(''); $('.select2-input').val(null).trigger('change'); clearSignature(); 
       $('[id^="box_"]').hide();
+      $('#referCasesList').empty(); $('#referCasesWrapper').hide(); updateRefCaseCount();
   }
 
   window.exportDataPSV = function() {
@@ -4875,6 +4936,7 @@
       $('#bs_greeting_heading').html('สวัสดีพยาบาลตรวจการ &nbsp;&nbsp; Lead with vision, support with a heart.');
 
       renderDeptDonutChart(erVal, ipd2Val, ipd3Val, lrVal);
+      if (window.updateActiveReferBanner) window.updateActiveReferBanner();
   }
 
   window.renderChart = function() {
@@ -5227,6 +5289,198 @@
     } catch (err) {
       Swal.fire('ผิดพลาด', err.message, 'error');
     }
+  };
+
+
+  // ============================================================
+  // DYNAMIC REFER CASES (UP TO 10, COLLAPSIBLE + ETA + HOME BANNER)
+  // ============================================================
+  const REF_DEST_MINUTES = {
+    'รพ.ภูเขียว': 150,      // 2 ชม. 30 นาที
+    'รพ.ชุมแพ': 120,       // 2 ชม.
+    'รพ.ชัยภูมิ': 240,      // 4 ชม.
+    'รพ.ขอนแก่น': 240,     // 4 ชม.
+    'รพ.ศรีนครินทร์': 240,  // 4 ชม.
+    'อื่นๆ': null           // ไม่คำนวณ
+  };
+
+  window.calcReferEta = function(outTime, dest) {
+    if (!outTime || !REF_DEST_MINUTES[dest]) return '';
+    const [h, m] = outTime.split(':').map(Number);
+    if (isNaN(h) || isNaN(m)) return '';
+    const total = (h * 60 + m + REF_DEST_MINUTES[dest]) % 1440;
+    const eh = String(Math.floor(total / 60)).padStart(2, '0');
+    const em = String(total % 60).padStart(2, '0');
+    return `${eh}:${em}`;
+  };
+
+  window.getReferDropdownOptions = function(cat, selectedVal) {
+    const items = (window.dropdownData && window.dropdownData[cat]) ? Object.values(window.dropdownData[cat]) : [];
+    let opts = '<option value="">-- เลือก --</option>';
+    items.forEach(v => {
+      const sel = (v === selectedVal) ? 'selected' : '';
+      opts += `<option value="${escapeHtml(v)}" ${sel}>${escapeHtml(v)}</option>`;
+    });
+    return opts;
+  };
+
+  window.updateRefCaseCount = function() {
+    const cnt = $('#referCasesList .ref-case-card').length;
+    $('#refCaseCountLabel').text(cnt);
+    $('#btnAddRefCase').prop('disabled', cnt >= 10);
+  };
+
+  window.toggleRefCasesCollapse = function() {
+    $('#referCasesWrapper').slideToggle(200);
+  };
+
+  window.addReferCase = function(data = {}) {
+    const list = $('#referCasesList');
+    const cnt = list.find('.ref-case-card').length;
+    if (cnt >= 10) {
+      Swal.fire('แจ้งเตือน', 'เพิ่มเคส Refer ได้สูงสุด 10 เคสต่อเวร', 'warning');
+      return;
+    }
+    const idx = cnt + 1;
+    const destOpts = ['รพ.ภูเขียว', 'รพ.ชุมแพ', 'รพ.ชัยภูมิ', 'รพ.ขอนแก่น', 'รพ.ศรีนครินทร์', 'อื่นๆ']
+      .map(d => `<option value="${d}" ${data.dest === d ? 'selected' : ''}>${d}</option>`).join('');
+    const etaInit = (!data.backTime && data.outTime && data.dest) ? calcReferEta(data.outTime, data.dest) : '';
+
+    list.append(`
+      <div class="ref-case-card border rounded-4 p-3 mb-2 bg-white shadow-sm" data-idx="${idx}">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <strong class="text-primary small"><i class="fas fa-ambulance me-1"></i> เคสส่งต่อที่ <span class="ref-case-num">${idx}</span></strong>
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2" onclick="removeReferCase(this)"><i class="fas fa-times"></i> ลบ</button>
+        </div>
+        <div class="row g-2">
+          <div class="col-12 col-md-6">
+            <label class="form-label small mb-1">รายละเอียดผู้ป่วย</label>
+            <input type="text" class="form-control form-control-sm ref-patient" placeholder="ชื่อ/HN/อาการ/Dx..." value="${escapeHtml(data.patient || '')}">
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label small mb-1">รพ.ปลายทาง</label>
+            <select class="form-select form-select-sm ref-dest" onchange="updateReferCaseEta(this)">
+              <option value="">-- เลือก รพ.ปลายทาง --</option>${destOpts}
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label small mb-1">พยาบาลคนที่ 1</label>
+            <select class="form-select form-select-sm ref-nurse1">${getReferDropdownOptions('nurses', data.nurse1)}</select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label small mb-1">พยาบาลคนที่ 2</label>
+            <select class="form-select form-select-sm ref-nurse2">${getReferDropdownOptions('nurses', data.nurse2)}</select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label small mb-1">พนักงานขับรถ</label>
+            <select class="form-select form-select-sm ref-driver">${getReferDropdownOptions('drivers', data.driver)}</select>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label small mb-1">เวลาออก</label>
+            <input type="time" class="form-control form-control-sm ref-out" value="${escapeHtml(data.outTime || '')}" onchange="updateReferCaseEta(this)">
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label small mb-1">เวลากลับฐาน (ถ้ามี)</label>
+            <input type="time" class="form-control form-control-sm ref-back" value="${escapeHtml(data.backTime || '')}" onchange="updateReferCaseEta(this)">
+          </div>
+          <div class="col-12 col-md-4 d-flex align-items-end">
+            <div class="small fw-semibold text-success ref-eta-display w-100 py-1 px-2 rounded-3 bg-light border">${etaInit ? 'คาดกลับฐาน: ' + etaInit + ' น.' : (data.dest === 'อื่นๆ' ? 'ไม่คำนวณ' : 'คาดกลับฐาน: -')}</div>
+          </div>
+        </div>
+      </div>
+    `);
+    $('#referCasesWrapper').slideDown(200);
+    updateRefCaseCount();
+  };
+
+  window.removeReferCase = function(btn) {
+    $(btn).closest('.ref-case-card').remove();
+    $('#referCasesList .ref-case-card').each((i, el) => $(el).find('.ref-case-num').text(i + 1));
+    updateRefCaseCount();
+  };
+
+  window.updateReferCaseEta = function(el) {
+    const card = $(el).closest('.ref-case-card');
+    const dest = card.find('.ref-dest').val();
+    const outT = card.find('.ref-out').val();
+    const backT = card.find('.ref-back').val();
+    const etaBox = card.find('.ref-eta-display');
+    if (backT) {
+      etaBox.html(`<i class="fas fa-check-circle text-success me-1"></i> กลับฐานแล้ว: ${backT} น.`);
+    } else if (dest === 'อื่นๆ') {
+      etaBox.text('ไม่คำนวณ');
+    } else {
+      const eta = calcReferEta(outT, dest);
+      etaBox.text(eta ? `คาดกลับฐาน: ${eta} น.` : 'คาดกลับฐาน: -');
+    }
+  };
+
+  window.collectReferCases = function() {
+    const arr = [];
+    $('#referCasesList .ref-case-card').each((_, el) => {
+      const c = $(el);
+      const dest = c.find('.ref-dest').val() || '';
+      const outTime = c.find('.ref-out').val() || '';
+      const backTime = c.find('.ref-back').val() || '';
+      const etaTime = (!backTime && dest && dest !== 'อื่นๆ') ? calcReferEta(outTime, dest) : '';
+      arr.push({
+        patient: c.find('.ref-patient').val().trim(),
+        dest,
+        nurse1: c.find('.ref-nurse1').val() || '',
+        nurse2: c.find('.ref-nurse2').val() || '',
+        driver: c.find('.ref-driver').val() || '',
+        outTime,
+        backTime,
+        etaTime
+      });
+    });
+    return arr;
+  };
+
+  window.updateActiveReferBanner = function() {
+    const banner = $('#activeReferBanner');
+    if (!banner.length || !window.allData) return;
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const todayIso = now.toISOString().slice(0, 10);
+    const active = [];
+
+    window.allData.forEach(r => {
+      if (r.ReportDate !== todayIso || !Array.isArray(r.ReferCases)) return;
+      r.ReferCases.forEach(c => {
+        if (!c.dest || !c.outTime || c.backTime || !c.etaTime) return;
+        const [eh, em] = c.etaTime.split(':').map(Number);
+        const [oh, om] = c.outTime.split(':').map(Number);
+        if (isNaN(eh) || isNaN(em) || isNaN(oh) || isNaN(om)) return;
+        const outMin = oh * 60 + om;
+        const etaMin = eh * 60 + em;
+        // Handle normal same-day and midnight crossover
+        const isActive = (etaMin >= outMin)
+          ? (nowMin >= outMin && nowMin < etaMin)
+          : (nowMin >= outMin || nowMin < etaMin);
+        if (isActive) active.push(c);
+      });
+    });
+
+    if (active.length === 0) {
+      banner.hide().empty();
+      return;
+    }
+
+    const itemsHtml = active.map(c => {
+      const staff = [c.nurse1, c.nurse2, c.driver ? `พขร. ${c.driver}` : ''].filter(Boolean).join(', ') || '-';
+      return `<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 py-1 border-bottom border-warning-subtle">
+        <div><i class="fas fa-ambulance text-danger me-1"></i> <strong>ปลายทาง: ${escapeHtml(c.dest)}</strong> • จนท.: ${escapeHtml(staff)}</div>
+        <span class="badge bg-warning text-dark rounded-pill px-3">คาดว่าจะถึงฐาน ${escapeHtml(c.etaTime)} น.</span>
+      </div>`;
+    }).join('');
+
+    banner.html(`
+      <div class="alert alert-warning border-warning rounded-4 shadow-sm mb-0">
+        <div class="fw-bold mb-1"><i class="fas fa-shipping-fast me-1"></i> สถานะรถ Refer ที่ยังไม่กลับฐาน (${active.length} คัน)</div>
+        ${itemsHtml}
+      </div>
+    `).show();
   };
 
 </script>
