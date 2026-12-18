@@ -21,6 +21,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
     :root {
@@ -1503,11 +1504,12 @@
     /* Bottom Signature Strip */
     .ig-p-sign-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: 1fr 1fr 1fr 118px;
+      gap: 10px;
       margin-top: 12px;
       position: relative;
       z-index: 2;
+      align-items: stretch;
     }
     .ig-p-sign-box {
       background: #ffffff;
@@ -2487,6 +2489,10 @@
         <div class="text-muted" id="ig_dir_pos1">ผู้อำนวยการโรงพยาบาล</div>
         <div class="text-muted" id="ig_dir_pos2"></div>
       </div>
+      <div class="ig-p-sign-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px;">
+        <div id="ig_pdf_qr" style="width:76px; height:76px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:3px;"></div>
+        <div style="font-size:9px; font-weight:800; color:#1d4ed8; margin-top:4px; line-height:1.15;">สแกนเปิดไฟล์<br>PDF รายงาน</div>
+      </div>
     </div>
     <div class="ig-p-footer-note">KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร จังหวัดชัยภูมิ • Generated One-Page Infographic</div>
   </div>
@@ -2663,7 +2669,7 @@
       <div class="bs-dashboard-shell">
         <div class="bs-greeting-bar">
           <div>
-            <h3 class="bs-greeting-title" id="bs_greeting_heading">สวัสดีพยาบาลตรวจการ &nbsp;&nbsp; Lead with vision, support with a heart.</h3>
+            <h3 class="bs-greeting-title" id="bs_greeting_heading">สวัสดี คุณพยาบาลตรวจการ &nbsp;&nbsp; Lead with vision, support with a heart.</h3>
             <div class="small text-muted fw-semibold">Khon San Hospital • ระบบติดตามสถิติผู้ป่วยและการส่งต่อแบบเรียลไทม์</div>
           </div>
           <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -3196,13 +3202,16 @@
 
       <div class="custom-card"><div class="card-title-bar"><span><i class="fas fa-ambulance"></i> 8. การส่งต่อ (Refer)</span></div><div class="card-body-custom">
         <div class="row g-2 mb-3">
-          <div class="col-12 col-md-4"><label class="form-label">ยอดรวม Refer (ราย)</label><input type="number" class="form-control" name="Refer_Total"></div>
-          <div class="col-4 col-md-4"><label class="form-label">ชัยภูมิ</label><input type="number" class="form-control text-center" name="Ref_CP"></div>
-          <div class="col-4 col-md-4"><label class="form-label">ชุมแพ</label><input type="number" class="form-control text-center" name="Ref_CP2"></div>
-          <div class="col-4 col-md-4"><label class="form-label">ภูเขียว</label><input type="number" class="form-control text-center" name="Ref_PK"></div>
-          <div class="col-6 col-md-4"><label class="form-label">ขอนแก่น</label><input type="number" class="form-control text-center" name="Ref_KK"></div>
-          <div class="col-6 col-md-4"><label class="form-label">อื่นๆ</label><input type="number" class="form-control text-center" name="Ref_Other"></div>
-          <div class="col-12"><input type="text" class="form-control" name="Ref_OtherName" placeholder="ระบุชื่อ รพ. ปลายทางอื่นๆ (ถ้ามี)"></div>
+          <div class="col-12">
+            <small class="text-primary fw-bold"><i class="fas fa-magic me-1"></i> ตารางสรุปยอด Refer ด้านล่างจะนับให้อัตโนมัติจากรายละเอียดเคสที่กรอก (ไม่ต้องกรอกเอง)</small>
+          </div>
+          <div class="col-12 col-md-4"><label class="form-label">ยอดรวม Refer (ราย)</label><input type="number" class="form-control fw-bold text-primary bg-light" name="Refer_Total" id="sum_Refer_Total" value="0" readonly></div>
+          <div class="col-4 col-md-4"><label class="form-label">ชัยภูมิ</label><input type="number" class="form-control text-center bg-light" name="Ref_CP" id="sum_Ref_CP" value="0" readonly></div>
+          <div class="col-4 col-md-4"><label class="form-label">ชุมแพ</label><input type="number" class="form-control text-center bg-light" name="Ref_CP2" id="sum_Ref_CP2" value="0" readonly></div>
+          <div class="col-4 col-md-4"><label class="form-label">ภูเขียว</label><input type="number" class="form-control text-center bg-light" name="Ref_PK" id="sum_Ref_PK" value="0" readonly></div>
+          <div class="col-6 col-md-4"><label class="form-label">ขอนแก่น</label><input type="number" class="form-control text-center bg-light" name="Ref_KK" id="sum_Ref_KK" value="0" readonly></div>
+          <div class="col-6 col-md-4"><label class="form-label">อื่นๆ</label><input type="number" class="form-control text-center bg-light" name="Ref_Other" id="sum_Ref_Other" value="0" readonly></div>
+          <div class="col-12"><input type="text" class="form-control bg-light" name="Ref_OtherName" id="sum_Ref_OtherName" placeholder="ชื่อ รพ. ปลายทางอื่นๆ (ระบบรวมให้อัตโนมัติ)" readonly></div>
         </div>
         <div class="stats-container">
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
@@ -3384,6 +3393,13 @@
   <div id="tableSection" class="section-content" style="display:none;">
     <!-- Desktop Table View -->
     <div id="desktopHistoryTableWrapper" class="custom-card card-body-custom">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h6 class="fw-bold mb-0 text-dark"><i class="fas fa-history text-primary me-1"></i> ประวัติรายงานประจำเวร</h6>
+        <select class="form-select form-select-sm rounded-pill fw-semibold" id="desktopReportSortOrder" onchange="syncReportSort('desktop')" style="width:auto; min-width:175px;">
+          <option value="newest" selected>เรียง: ใหม่ไปเก่า</option>
+          <option value="oldest">เรียง: เก่าไปใหม่</option>
+        </select>
+      </div>
       <div class="table-responsive">
         <table id="dataTable" class="table table-hover align-middle w-100">
           <thead class="table-light"><tr><th style="min-width:120px;">วันที่/เวร</th><th>ผู้ตรวจการ</th><th class="text-center" style="min-width:210px;">การจัดการไฟล์</th><th class="text-end" style="min-width:90px;">แก้ไข</th></tr></thead>
@@ -3400,18 +3416,24 @@
           <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" onclick="showSection('form')"><i class="fas fa-plus me-1"></i> บันทึกใหม่</button>
         </div>
         <div class="row g-2">
-          <div class="col-7">
+          <div class="col-12">
             <div class="input-group input-group-sm">
               <span class="input-group-text bg-white border-end-0 rounded-start-pill"><i class="fas fa-search text-muted"></i></span>
               <input type="text" class="form-control border-start-0 rounded-end-pill" id="mobHistSearch" placeholder="ค้นหาวันที่ / ผู้ตรวจการ..." oninput="renderMobileHistoryCards()">
             </div>
           </div>
-          <div class="col-5">
+          <div class="col-6">
             <select class="form-select form-select-sm rounded-pill fw-semibold" id="mobHistShiftFilter" onchange="renderMobileHistoryCards()">
               <option value="">ทุกเวร</option>
               <option value="ดึก">เวรดึก</option>
               <option value="เช้า">เวรเช้า</option>
               <option value="บ่าย">เวรบ่าย</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <select class="form-select form-select-sm rounded-pill fw-semibold" id="mobReportSortOrder" onchange="syncReportSort('mob')">
+              <option value="newest" selected>ใหม่ไปเก่า</option>
+              <option value="oldest">เก่าไปใหม่</option>
             </select>
           </div>
         </div>
@@ -4334,6 +4356,23 @@
             $('#ig_head_approve_date').text('');
         }
         if (r.DirectorSig) { $('#ig_dir_sig_img').attr('src', r.DirectorSig).show(); } else { $('#ig_dir_sig_img').hide(); }
+
+        // สร้าง QR Code ลิงก์ตรงไปยังไฟล์ PDF ของรายงานนี้
+        const qrContainer = document.getElementById('ig_pdf_qr');
+        if (qrContainer && typeof QRCode !== 'undefined') {
+          qrContainer.innerHTML = '';
+          const targetId = r.id || r.recId || '';
+          const baseUrl = window.location.origin + window.location.pathname;
+          const pdfLink = targetId ? `${baseUrl}?pdf=${encodeURIComponent(targetId)}` : baseUrl;
+          new QRCode(qrContainer, {
+            text: pdfLink,
+            width: 68,
+            height: 68,
+            colorDark: "#1e3a8a",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
   }
 
   async function renderInfographicPngDataUrl() {
@@ -4385,17 +4424,58 @@
       }
   }
 
+  window.reportSortOrder = 'newest';
+
+  window.syncReportSort = function(source) {
+    const val = source === 'mob' ? $('#mobReportSortOrder').val() : $('#desktopReportSortOrder').val();
+    window.reportSortOrder = val || 'newest';
+    $('#desktopReportSortOrder').val(window.reportSortOrder);
+    $('#mobReportSortOrder').val(window.reportSortOrder);
+    renderHistoryTables();
+  };
+
+  function getSortedReports(list) {
+    const arr = [...(list || [])];
+    const shiftWeight = { 'ดึก': 1, 'เช้า': 2, 'บ่าย': 3 };
+    arr.sort((a, b) => {
+      const dateA = new Date(a.ReportDate || 0).getTime();
+      const dateB = new Date(b.ReportDate || 0).getTime();
+      let diff = dateA !== dateB ? (dateB - dateA) : ((shiftWeight[b.Shift] || 0) - (shiftWeight[a.Shift] || 0));
+      return window.reportSortOrder === 'oldest' ? -diff : diff;
+    });
+    return arr;
+  }
+
+  window.renderHistoryTables = function() {
+    if ($.fn.DataTable.isDataTable('#dataTable')) { $('#dataTable').DataTable().destroy(); }
+    var tbody = $('#dataTable tbody').empty();
+    const sorted = getSortedReports(window.allData);
+
+    if (sorted.length === 0) {
+      tbody.append('<tr><td colspan="4" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>');
+    } else {
+      sorted.forEach(function(r) {
+        var shiftTxt = r.Shift ? ` <span class="badge bg-info text-dark ms-1">เวร${r.Shift}</span>` : '';
+        var imgBtn = `
+            <button class="btn btn-sm btn-outline-primary mb-1 me-1 rounded-pill" onclick="previewRecord('${r.id}')" title="ดูตัวอย่าง PDF"><i class="fas fa-eye"></i> ดูตัวอย่าง</button>
+            <button class="btn btn-sm btn-outline-danger mb-1 me-1 rounded-pill" onclick="downloadFromTable('${r.id}', 'pdf')" title="โหลด PDF"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button class="btn btn-sm btn-outline-success mb-1 rounded-pill" onclick="downloadFromTable('${r.id}', 'png')" title="โหลดภาพ Infographic 2 หน้า"><i class="fas fa-image"></i> PNG</button>
+        `;
+        tbody.append(`<tr><td class="text-nowrap">${formatDateDisplay(r.ReportDate)}${shiftTxt}</td><td>${r.SupervisorName || '-'}</td><td class="text-center text-nowrap">${imgBtn}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-warning me-1 mb-1 rounded-circle" onclick="editRecord('${r.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-light text-danger mb-1 rounded-circle" onclick="deleteRecord('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`);
+      });
+    }
+    $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:" } });
+    renderMobileHistoryCards();
+  };
+
   function loadTableData() {
     onSnapshot(collection(db, 'reports'), (snapshot) => {
       const data = {};
       snapshot.forEach(docSnap => { data[docSnap.id] = docSnap.data(); });
 
       window.allData = [];
-      if ($.fn.DataTable.isDataTable('#dataTable')) { $('#dataTable').DataTable().destroy(); }
-      var tbody = $('#dataTable tbody').empty();
       if (Object.keys(data).length === 0) {
-        tbody.append('<tr><td colspan="4" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>');
-        renderMobileHistoryCards();
+        renderHistoryTables();
         updateDashboardCards();
         return;
       }
@@ -4409,21 +4489,20 @@
           return (shiftWeight[b.Shift] || 0) - (shiftWeight[a.Shift] || 0); 
       });
 
-      window.allData.forEach(function(r) {
-        var shiftTxt = r.Shift ? ` <span class="badge bg-info text-dark ms-1">เวร${r.Shift}</span>` : '';
-        var imgBtn = `
-            <button class="btn btn-sm btn-outline-primary mb-1 me-1 rounded-pill" onclick="previewRecord('${r.id}')" title="ดูตัวอย่าง PDF"><i class="fas fa-eye"></i> ดูตัวอย่าง</button>
-            <button class="btn btn-sm btn-outline-danger mb-1 me-1 rounded-pill" onclick="downloadFromTable('${r.id}', 'pdf')" title="โหลด PDF"><i class="fas fa-file-pdf"></i> PDF</button>
-            <button class="btn btn-sm btn-outline-success mb-1 rounded-pill" onclick="downloadFromTable('${r.id}', 'png')" title="โหลดภาพ Infographic 2 หน้า"><i class="fas fa-image"></i> PNG</button>
-        `;
-        
-        tbody.append(`<tr><td class="text-nowrap">${formatDateDisplay(r.ReportDate)}${shiftTxt}</td><td>${r.SupervisorName || '-'}</td><td class="text-center text-nowrap">${imgBtn}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-warning me-1 mb-1 rounded-circle" onclick="editRecord('${r.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-light text-danger mb-1 rounded-circle" onclick="deleteRecord('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`);
-      });
-      $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:" } });
-      renderMobileHistoryCards();
+      renderHistoryTables();
       renderApproveList();
       updateDashboardCards();
       renderChart();
+
+      const urlPdfId = new URLSearchParams(window.location.search).get('pdf');
+      if (urlPdfId && !window._autoPdfOpened) {
+        const found = window.allData.find(x => x.id === urlPdfId);
+        if (found) {
+          window._autoPdfOpened = true;
+          showSection('table');
+          setTimeout(() => downloadFromTable(urlPdfId, 'pdf'), 600);
+        }
+      }
     });
   }
 
@@ -4433,7 +4512,7 @@
     const q = ($('#mobHistSearch').val() || '').trim().toLowerCase();
     const shiftFilter = $('#mobHistShiftFilter').val() || '';
 
-    let list = window.allData || [];
+    let list = getSortedReports(window.allData || []);
     if (shiftFilter) {
       list = list.filter(r => (r.Shift || '') === shiftFilter);
     }
@@ -4727,6 +4806,8 @@
       fd.DirectorSig = dirData.sig || '';
 
       fd.signatureBase64 = isCanvasBlank(canvas) ? null : canvas.toDataURL("image/png");
+      const recordId = fd.recId || `KSH_${Date.now()}`;
+      fd.id = recordId;
       populateCaptureArea(fd);
 
       const imgData = await renderInfographicPngDataUrl();
@@ -4738,7 +4819,6 @@
         <img src="${imgData}" class="saved-preview-img" style="width:100%; height:auto; border-radius:12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); border: 1px solid #CBD5E1;">
       `;
 
-      const recordId = fd.recId || `KSH_${Date.now()}`;
       const referCases = collectReferCases();
       referCases.forEach((rc, idx) => {
         if (idx < 6) {
