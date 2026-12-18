@@ -1504,7 +1504,7 @@
     /* Bottom Signature Strip */
     .ig-p-sign-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 118px;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
       margin-top: 12px;
       position: relative;
@@ -2297,10 +2297,14 @@
     </div>
 
     <!-- Main Title Ribbon -->
-    <div class="ig-p-title-strip">
+    <div class="ig-p-title-strip" style="position: relative; padding: 4px 104px;">
       <h1 class="ig-p-main-h1">รายงานประจำเวรพยาบาลตรวจการนอกเวลา</h1>
       <div class="ig-p-blue-ribbon">KHON SAN HOSPITAL • SHIFT SUMMARY POSTER</div>
       <div class="ig-p-motto-line">Lead with vision, support with a heart. &nbsp;|&nbsp; พลังสนับสนุนของทุกงาน ของทุกคน</div>
+      <div style="position: absolute; top: 50%; right: 0; transform: translateY(-50%); background: #ffffff; border: 1.5px solid #cbd5e1; border-top: 3px solid #2b6cb0; border-radius: 10px; padding: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);">
+        <div id="ig_pdf_qr" style="width:72px; height:72px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:2px;"></div>
+        <div style="font-size:8.5px; font-weight:800; color:#1d4ed8; margin-top:3px; line-height:1.1; text-align:center;">สแกนเปิดไฟล์<br>PDF รายงาน</div>
+      </div>
     </div>
 
     <!-- 2-Column Body -->
@@ -2489,10 +2493,7 @@
         <div class="text-muted" id="ig_dir_pos1">ผู้อำนวยการโรงพยาบาล</div>
         <div class="text-muted" id="ig_dir_pos2"></div>
       </div>
-      <div class="ig-p-sign-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px;">
-        <div id="ig_pdf_qr" style="width:76px; height:76px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:3px;"></div>
-        <div style="font-size:9px; font-weight:800; color:#1d4ed8; margin-top:4px; line-height:1.15;">สแกนเปิดไฟล์<br>PDF รายงาน</div>
-      </div>
+
     </div>
     <div class="ig-p-footer-note">KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร จังหวัดชัยภูมิ • Generated One-Page Infographic</div>
   </div>
@@ -4823,7 +4824,7 @@
       referCases.forEach((rc, idx) => {
         if (idx < 6) {
           const staffStr = [rc.nurse1, rc.nurse2, rc.driver ? `พขร.${rc.driver}` : ''].filter(Boolean).join('/');
-          fd[`Ref${idx+1}`] = `${rc.dest} (${rc.outTime || '-'}-${rc.backTime || (rc.etaTime ? 'คาด'+rc.etaTime : '-')}) ${rc.patient}${staffStr ? ' ['+staffStr+']' : ''}`.trim();
+          fd[`Ref${idx+1}`] = `${rc.dept ? '['+rc.dept+'] ' : ''}${rc.dest} (${rc.outTime || '-'}-${rc.backTime || (rc.etaTime ? 'คาด'+rc.etaTime : '-')}) ${rc.patient}${staffStr ? ' ['+staffStr+']' : ''}`.trim();
         }
       });
       const finalData = { ...fd, ReferCases: referCases, timestamp: new Date().toISOString() };
@@ -5375,13 +5376,32 @@
   // ============================================================
   // DYNAMIC REFER CASES (UP TO 10, COLLAPSIBLE + ETA + HOME BANNER)
   // ============================================================
+  const REF_DEST_LIST = [
+    'โรงพยาบาลภูเขียวเฉลิมพระเกียรติ',
+    'โรงพยาบาลชุมแพ',
+    'โรงพยาบาลชัยภูมิ',
+    'โรงพยาบาลขอนแก่น',
+    'โรงพยาบาลจิตเวชขอนแก่นราชนครินทร์',
+    'โรงพยาบาลธัญญารักษ์ ขอนแก่น',
+    'โรงพยาบาลศรีนครินทร์ คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น',
+    'ศูนย์หัวใจสิริกิติ์ ภาคตะวันออกเฉียงเหนือ',
+    'โรงพยาบาลมหาราชนครราชสีมา',
+    'อื่น ๆ'
+  ];
+
   const REF_DEST_MINUTES = {
-    'รพ.ภูเขียว': 150,      // 2 ชม. 30 นาที
-    'รพ.ชุมแพ': 120,       // 2 ชม.
-    'รพ.ชัยภูมิ': 240,      // 4 ชม.
-    'รพ.ขอนแก่น': 240,     // 4 ชม.
-    'รพ.ศรีนครินทร์': 240,  // 4 ชม.
-    'อื่นๆ': null           // ไม่คำนวณ
+    'โรงพยาบาลภูเขียวเฉลิมพระเกียรติ': 150,      // 2 ชม. 30 นาที
+    'รพ.ภูเขียว': 150,
+    'โรงพยาบาลชุมแพ': 120,                       // 2 ชม.
+    'รพ.ชุมแพ': 120,
+    'โรงพยาบาลชัยภูมิ': 240,                      // 4 ชม.
+    'รพ.ชัยภูมิ': 240,
+    'โรงพยาบาลขอนแก่น': 240,                     // 4 ชม.
+    'รพ.ขอนแก่น': 240,
+    'โรงพยาบาลศรีนครินทร์ คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น': 240, // 4 ชม.
+    'รพ.ศรีนครินทร์': 240,
+    'อื่น ๆ': null,
+    'อื่นๆ': null
   };
 
   window.calcReferEta = function(outTime, dest) {
@@ -5422,9 +5442,14 @@
       return;
     }
     const idx = cnt + 1;
-    const destOpts = ['รพ.ภูเขียว', 'รพ.ชุมแพ', 'รพ.ชัยภูมิ', 'รพ.ขอนแก่น', 'รพ.ศรีนครินทร์', 'อื่นๆ']
-      .map(d => `<option value="${d}" ${data.dest === d ? 'selected' : ''}>${d}</option>`).join('');
-    const etaInit = (!data.backTime && data.outTime && data.dest) ? calcReferEta(data.outTime, data.dest) : '';
+    const deptOpts = ['ER', 'LR', 'IPDหญิง', 'IPDชาย', 'OPD']
+      .map(dp => `<option value="${dp}" ${data.dept === dp ? 'selected' : ''}>${dp}</option>`).join('');
+    const isOtherDest = data.dest === 'อื่น ๆ' || data.dest === 'อื่นๆ' || (data.dest && !REF_DEST_LIST.includes(data.dest));
+    const selectedDestVal = isOtherDest ? 'อื่น ๆ' : (data.dest || '');
+    const destOtherText = data.destOther || (isOtherDest && data.dest !== 'อื่น ๆ' && data.dest !== 'อื่นๆ' ? data.dest : '');
+    const destOpts = REF_DEST_LIST
+      .map(d => `<option value="${d}" ${selectedDestVal === d ? 'selected' : ''}>${d}</option>`).join('');
+    const etaInit = (!data.backTime && data.outTime && selectedDestVal) ? calcReferEta(data.outTime, selectedDestVal) : '';
 
     list.append(`
       <div class="ref-case-card border rounded-4 p-3 mb-2 bg-white shadow-sm" data-idx="${idx}">
@@ -5433,15 +5458,25 @@
           <button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2" onclick="removeReferCase(this)"><i class="fas fa-times"></i> ลบ</button>
         </div>
         <div class="row g-2">
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-4">
+            <label class="form-label small mb-1">แผนกที่ Refer</label>
+            <select class="form-select form-select-sm ref-dept">
+              <option value="">-- เลือกแผนก --</option>${deptOpts}
+            </select>
+          </div>
+          <div class="col-12 col-md-8">
             <label class="form-label small mb-1">รายละเอียดผู้ป่วย</label>
             <input type="text" class="form-control form-control-sm ref-patient" placeholder="ชื่อ/HN/อาการ/Dx..." value="${escapeHtml(data.patient || '')}">
           </div>
           <div class="col-12 col-md-6">
             <label class="form-label small mb-1">รพ.ปลายทาง</label>
-            <select class="form-select form-select-sm ref-dest" onchange="updateReferCaseEta(this)">
+            <select class="form-select form-select-sm ref-dest" onchange="toggleRefDestOther(this); updateReferCaseEta(this); recalcReferSummary();">
               <option value="">-- เลือก รพ.ปลายทาง --</option>${destOpts}
             </select>
+          </div>
+          <div class="col-12 col-md-6 ref-dest-other-wrap" style="display:${isOtherDest ? 'block' : 'none'};">
+            <label class="form-label small mb-1">ระบุชื่อ รพ.ปลายทาง (อื่น ๆ)</label>
+            <input type="text" class="form-control form-control-sm ref-dest-other" placeholder="ระบุชื่อโรงพยาบาลปลายทาง..." value="${escapeHtml(destOtherText)}" oninput="recalcReferSummary();">
           </div>
           <div class="col-12 col-md-4">
             <label class="form-label small mb-1">พยาบาลคนที่ 1</label>
@@ -5473,10 +5508,49 @@
     updateRefCaseCount();
   };
 
+  window.toggleRefDestOther = function(el) {
+    const card = $(el).closest('.ref-case-card');
+    const val = card.find('.ref-dest').val();
+    if (val === 'อื่น ๆ' || val === 'อื่นๆ') {
+      card.find('.ref-dest-other-wrap').slideDown(150);
+    } else {
+      card.find('.ref-dest-other-wrap').slideUp(150);
+      card.find('.ref-dest-other').val('');
+    }
+  };
+
+  window.recalcReferSummary = function() {
+    let total = 0, cp = 0, cp2 = 0, pk = 0, kk = 0, other = 0;
+    const otherNames = [];
+    $('#referCasesList .ref-case-card').each((_, el) => {
+      const c = $(el);
+      const dest = c.find('.ref-dest').val() || '';
+      if (!dest) return;
+      total++;
+      if (dest === 'โรงพยาบาลชัยภูมิ' || dest === 'รพ.ชัยภูมิ') cp++;
+      else if (dest === 'โรงพยาบาลชุมแพ' || dest === 'รพ.ชุมแพ') cp2++;
+      else if (dest === 'โรงพยาบาลภูเขียวเฉลิมพระเกียรติ' || dest === 'รพ.ภูเขียว') pk++;
+      else if (dest === 'โรงพยาบาลขอนแก่น' || dest === 'รพ.ขอนแก่น') kk++;
+      else {
+        other++;
+        const customName = (dest === 'อื่น ๆ' || dest === 'อื่นๆ') ? c.find('.ref-dest-other').val().trim() : dest;
+        if (customName) otherNames.push(customName);
+      }
+    });
+    $('#sum_Refer_Total').val(total);
+    $('#sum_Ref_CP').val(cp);
+    $('#sum_Ref_CP2').val(cp2);
+    $('#sum_Ref_PK').val(pk);
+    $('#sum_Ref_KK').val(kk);
+    $('#sum_Ref_Other').val(other);
+    $('#sum_Ref_OtherName').val([...new Set(otherNames)].join(', '));
+  };
+
   window.removeReferCase = function(btn) {
     $(btn).closest('.ref-case-card').remove();
     $('#referCasesList .ref-case-card').each((i, el) => $(el).find('.ref-case-num').text(i + 1));
     updateRefCaseCount();
+    recalcReferSummary();
   };
 
   window.updateReferCaseEta = function(el) {
@@ -5487,7 +5561,7 @@
     const etaBox = card.find('.ref-eta-display');
     if (backT) {
       etaBox.html(`<i class="fas fa-check-circle text-success me-1"></i> กลับฐานแล้ว: ${backT} น.`);
-    } else if (dest === 'อื่นๆ') {
+    } else if (dest === 'อื่น ๆ' || dest === 'อื่นๆ' || !REF_DEST_MINUTES[dest]) {
       etaBox.text('ไม่คำนวณ');
     } else {
       const eta = calcReferEta(outT, dest);
@@ -5499,13 +5573,18 @@
     const arr = [];
     $('#referCasesList .ref-case-card').each((_, el) => {
       const c = $(el);
-      const dest = c.find('.ref-dest').val() || '';
+      const dept = c.find('.ref-dept').val() || '';
+      const destRaw = c.find('.ref-dest').val() || '';
+      const destOther = c.find('.ref-dest-other').val().trim();
+      const dest = (destRaw === 'อื่น ๆ' || destRaw === 'อื่นๆ') ? (destOther || 'อื่น ๆ') : destRaw;
       const outTime = c.find('.ref-out').val() || '';
       const backTime = c.find('.ref-back').val() || '';
-      const etaTime = (!backTime && dest && dest !== 'อื่นๆ') ? calcReferEta(outTime, dest) : '';
+      const etaTime = (!backTime && destRaw && REF_DEST_MINUTES[destRaw]) ? calcReferEta(outTime, destRaw) : '';
       arr.push({
+        dept,
         patient: c.find('.ref-patient').val().trim(),
         dest,
+        destOther: (destRaw === 'อื่น ๆ' || destRaw === 'อื่นๆ') ? destOther : '',
         nurse1: c.find('.ref-nurse1').val() || '',
         nurse2: c.find('.ref-nurse2').val() || '',
         driver: c.find('.ref-driver').val() || '',
