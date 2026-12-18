@@ -1989,6 +1989,64 @@
       }
     }
 
+
+    /* Approve & Settings Login Styles */
+    .approve-badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .approve-badge-done {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .settings-sig-pad {
+      width: 100%;
+      height: 150px;
+      touch-action: none;
+      cursor: crosshair;
+      background: #fff;
+      display: block;
+    }
+    .approve-readonly-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 767px) {
+      .approve-readonly-grid { grid-template-columns: 1fr; }
+    }
+    .approve-info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .approve-info-card h6 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sf-navy);
+      margin-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 4px;
+    }
+
   </style>
 </head>
 <body>
@@ -2026,10 +2084,57 @@
   <li class="nav-item"><button class="nav-link active mob-tab" data-sec="dashboard" onclick="showSection('dashboard')"><i class="fas fa-home"></i><span>หน้าหลัก</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="form" onclick="showSection('form')"><i class="fas fa-plus"></i><span>บันทึกเวร</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="table" onclick="showSection('table')"><i class="fas fa-list-alt"></i><span>ประวัติ</span></button></li>
+  <li class="nav-item"><button class="nav-link mob-tab" data-sec="approve" onclick="showSection('approve')"><i class="fas fa-check-double"></i><span>Approve</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="event" onclick="showSection('event')"><i class="fas fa-link"></i><span>Event</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="handout" onclick="showSection('handout')"><i class="fas fa-book-medical"></i><span>คู่มือ</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="settings" onclick="showSection('settings')"><i class="fas fa-cog"></i><span>ตั้งค่า</span></button></li>
 </ul>
+
+
+<!-- Modal สำหรับหัวหน้าพยาบาลตรวจรับรายงาน (APPROVE) -->
+<div class="modal fade" id="approveModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content text-dark rounded-4 border-0 shadow">
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, #065f46, #0d9488);">
+        <h5 class="modal-title fw-bold"><i class="fas fa-clipboard-check me-2"></i> ตรวจสอบและรับรายงานเวร (สำหรับหัวหน้าพยาบาล)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body bg-light">
+        <input type="hidden" id="approve_rec_id">
+        <div id="approveReportStatusBanner" class="mb-3"></div>
+
+        <!-- ส่วนแสดงข้อมูลรายงานแบบอ่านอย่างเดียว (Read-only) -->
+        <div id="approveReportReadonlyBody" class="mb-4"></div>
+
+        <!-- ส่วนที่หัวหน้าพยาบาลแก้ไขได้เท่านั้น: ข้อแสดงความเห็น และ ลงวันที่ -->
+        <div class="card border-success shadow-sm rounded-4">
+          <div class="card-header bg-success bg-opacity-10 text-success fw-bold">
+            <i class="fas fa-comment-medical me-2"></i> ส่วนบันทึกการตรวจสอบของหัวหน้าพยาบาล (แก้ไขได้เฉพาะส่วนนี้)
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-8">
+                <label class="form-label fw-bold">ข้อแสดงความเห็น / ประเด็นข้อเสนอแนะต่างๆ</label>
+                <textarea class="form-control border-success" id="approve_comment_input" rows="3" placeholder="ระบุข้อคิดเห็นหรือข้อเสนอแนะของหัวหน้าพยาบาล..."></textarea>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label fw-bold">ลงวันที่ตรวจสอบ / รับรายงาน</label>
+                <input type="date" class="form-control border-success" id="approve_date_input">
+                <small class="text-muted d-block mt-2"><i class="fas fa-info-circle me-1"></i> เมื่อกดบันทึก ระบบจะประทับสถานะ <strong>APPROVED</strong> และนำลายเซ็นหัวหน้าพยาบาลไปแสดงในรายงาน PDF / PNG</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">ปิด</button>
+        <button type="button" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm" onclick="saveApproveReport()">
+          <i class="fas fa-check-circle me-1"></i> บันทึกการตรวจรับรายงาน (APPROVED)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Modal ป็อปอัพแสดงเมื่อกด "ดูตัวอย่าง" -->
 <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
@@ -2149,6 +2254,7 @@
             <p style="margin-bottom: 0;">(<span id="c_head_name"></span>)</p>
             <p style="margin-bottom: 0;" id="c_head_pos1">หัวหน้ากลุ่มงานการพยาบาลฯ</p>
             <p style="margin-bottom: 0;" id="c_head_pos2"></p>
+            <p style="margin-bottom: 0; font-size: 12px; color: #0f766e;" id="c_head_approve_date"></p>
         </div>
         <div style="width: 33%;">
             <div style="height: 50px; margin-bottom: 5px; display: flex; align-items: end; justify-content: center;">
@@ -2371,6 +2477,7 @@
         <div>(<span id="ig_head_name">-</span>)</div>
         <div class="text-muted" id="ig_head_pos1">หัวหน้ากลุ่มงานการพยาบาลฯ</div>
         <div class="text-muted" id="ig_head_pos2"></div>
+        <div style="font-size:9.5px; color:#0f766e; font-weight:700;" id="ig_head_approve_date"></div>
       </div>
       <div class="ig-p-sign-box">
         <div style="height:40px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:3px;">
@@ -2431,7 +2538,7 @@
         <div class="sf-motto-hero-box">
           <div class="sf-motto-badge-icon"><i class="fas fa-shield-heart"></i></div>
           <div>
-            <div class="sf-motto-title">SUPERVISOR &amp; Supporter</div>
+            <div class="sf-motto-title">SUPERVISOR &amp; SUPER-SUPPORTER</div>
             <div class="sf-motto-sub">
               <span class="sf-motto-pill"><i class="fas fa-sparkles text-warning"></i> พลังสนับสนุนของทุกงาน ของทุกคน</span>
               <span class="small text-muted fw-semibold d-none d-sm-inline">• โรงพยาบาลคอนสาร</span>
@@ -2525,6 +2632,9 @@
       </button>
       <button type="button" class="sf-folder-tab desk-tab" data-sec="table" onclick="showSection('table')">
         <i class="fas fa-history"></i> ประวัติ &amp; ส่งออก PDF/PNG
+      </button>
+      <button type="button" class="sf-folder-tab desk-tab" data-sec="approve" onclick="showSection('approve')">
+        <i class="fas fa-check-double text-success"></i> APPROVE (ตรวจรับรายงาน)
       </button>
       <button type="button" class="sf-folder-tab desk-tab" data-sec="event" onclick="showSection('event')">
         <i class="fas fa-link"></i> คลังลิงก์ Event
@@ -2837,8 +2947,34 @@
 
   <!-- ================= 2. SETTINGS SECTION ================= -->
   <div id="settingsSection" class="section-content" style="display:none;">
-    <div class="custom-card p-3 mb-4">
-      <i class="fas fa-info-circle me-2" style="color: var(--teal-btn);"></i> เพิ่มหรือลบรายชื่อต่างๆ ได้ที่นี่ ระบบจะอัปเดตไปที่ช่องให้เลือกตอนบันทึกเวร และใน PDF โดยอัตโนมัติ
+    <!-- Login Box for Settings -->
+    <div id="settingsLoginGate" class="custom-card p-4 mx-auto" style="max-width: 460px;">
+      <div class="text-center mb-3">
+        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle text-white shadow" style="width:64px; height:64px; background: linear-gradient(135deg, #3b2d71, #6366f1); font-size:1.6rem;">
+          <i class="fas fa-user-lock"></i>
+        </div>
+        <h5 class="fw-bold mb-1">เข้าสู่ระบบเมนูตั้งค่า</h5>
+        <small class="text-muted">กรุณายืนยันตัวตนเพื่อจัดการรายชื่อและลายเซ็น</small>
+      </div>
+      <form onsubmit="handleSettingsLogin(event)">
+        <div class="mb-3">
+          <label class="form-label">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" class="form-control" id="settingsLoginUser" placeholder="ระบุ User..." required autocomplete="username">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">รหัสผ่าน (Password)</label>
+          <input type="password" class="form-control" id="settingsLoginPass" placeholder="ระบุ Password..." required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+          <i class="fas fa-sign-in-alt me-1"></i> เข้าสู่ระบบตั้งค่า
+        </button>
+      </form>
+    </div>
+
+    <div id="settingsProtectedContent" style="display:none;">
+    <div class="custom-card p-3 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div><i class="fas fa-info-circle me-2" style="color: var(--teal-btn);"></i> เพิ่มหรือลบรายชื่อต่างๆ และลายเซ็นได้ที่นี่ ระบบจะอัปเดตไปที่ช่องให้เลือกตอนบันทึกเวร และใน PDF โดยอัตโนมัติ</div>
+      <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold" onclick="logoutSettings()"><i class="fas fa-sign-out-alt me-1"></i> ออกจากระบบตั้งค่า</button>
     </div>
     <div class="row g-3">
       <div class="col-md-6"><div class="setting-card"><div class="setting-header">ผู้ตรวจการ</div><div class="card-body-custom"><div class="input-group mb-2"><input type="text" id="add_supervisors" class="form-control" placeholder="ระบุชื่อ..."><button class="btn btn-primary" onclick="addDropdownItem('supervisors')">เพิ่ม</button></div><div id="list_supervisors" class="bg-light rounded-3 overflow-hidden"></div></div></div></div>
@@ -2858,7 +2994,17 @@
               <div class="col-12"><input type="text" id="add_head_name" class="form-control" placeholder="ระบุชื่อ..."></div>
               <div class="col-6"><input type="text" id="add_head_pos1" class="form-control" placeholder="ตำแหน่งที่ 1..."></div>
               <div class="col-6"><input type="text" id="add_head_pos2" class="form-control" placeholder="ตำแหน่งที่ 2 (ถ้ามี)..."></div>
-              <div class="col-12"><input type="file" id="add_head_sig" class="form-control" accept="image/*" title="อัปโหลดลายเซ็น"></div>
+              <div class="col-12">
+                <label class="form-label small mb-1"><i class="fas fa-upload me-1"></i> อัปโหลดรูปลายเซ็น (หรือวาดด้านล่าง)</label>
+                <input type="file" id="add_head_sig" class="form-control" accept="image/*" title="อัปโหลดลายเซ็น">
+              </div>
+              <div class="col-12">
+                <label class="form-label small mb-1"><i class="fas fa-pen-nib me-1"></i> หรือวาดลายเซ็นหัวหน้าพยาบาลที่นี่</label>
+                <div class="signature-wrapper">
+                  <button type="button" class="btn btn-sm btn-light border btn-clear-sig" onclick="clearSettingSig('head')"><i class="fas fa-eraser"></i> ลบ</button>
+                  <canvas id="headSigPad" class="settings-sig-pad"></canvas>
+                </div>
+              </div>
               <div class="col-12"><button class="btn btn-primary w-100" onclick="addDropdownItemComplex('head')">เพิ่ม / อัปเดต</button></div>
             </div>
             <div id="list_head" class="bg-light rounded-3 overflow-hidden mt-2"></div>
@@ -2873,7 +3019,17 @@
               <div class="col-12"><input type="text" id="add_director_name" class="form-control" placeholder="ระบุชื่อ..."></div>
               <div class="col-6"><input type="text" id="add_director_pos1" class="form-control" placeholder="ตำแหน่งที่ 1..."></div>
               <div class="col-6"><input type="text" id="add_director_pos2" class="form-control" placeholder="ตำแหน่งที่ 2 (ถ้ามี)..."></div>
-              <div class="col-12"><input type="file" id="add_director_sig" class="form-control" accept="image/*" title="อัปโหลดลายเซ็น"></div>
+              <div class="col-12">
+                <label class="form-label small mb-1"><i class="fas fa-upload me-1"></i> อัปโหลดรูปลายเซ็น (หรือวาดด้านล่าง)</label>
+                <input type="file" id="add_director_sig" class="form-control" accept="image/*" title="อัปโหลดลายเซ็น">
+              </div>
+              <div class="col-12">
+                <label class="form-label small mb-1"><i class="fas fa-pen-nib me-1"></i> หรือวาดลายเซ็นผู้อำนวยการที่นี่</label>
+                <div class="signature-wrapper">
+                  <button type="button" class="btn btn-sm btn-light border btn-clear-sig" onclick="clearSettingSig('director')"><i class="fas fa-eraser"></i> ลบ</button>
+                  <canvas id="directorSigPad" class="settings-sig-pad"></canvas>
+                </div>
+              </div>
               <div class="col-12"><button class="btn btn-primary w-100" onclick="addDropdownItemComplex('director')">เพิ่ม / อัปเดต</button></div>
             </div>
             <div id="list_director" class="bg-light rounded-3 overflow-hidden mt-2"></div>
@@ -2881,6 +3037,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /#settingsProtectedContent -->
   </div>
 
   <!-- ================= 3. FORM SECTION ================= -->
@@ -3160,6 +3317,51 @@
         </button>
       </div>
     </form>
+  </div>
+
+  
+  <!-- ================= NEW: APPROVE SECTION ================= -->
+  <div id="approveSection" class="section-content" style="display:none;">
+    <div class="custom-card mb-3">
+      <div class="card-title-bar">
+        <span><i class="fas fa-check-double text-success"></i> เมนู APPROVE — ตรวจรับรายงานประจำเวร (สำหรับหัวหน้าพยาบาล)</span>
+        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2">
+          Approved: <span id="approve_count_done">0</span> | รอตรวจ: <span id="approve_count_pending">0</span>
+        </span>
+      </div>
+      <div class="card-body-custom">
+        <div class="alert alert-info border-0 rounded-4 small mb-3">
+          <i class="fas fa-info-circle me-1"></i> ในเมนูนี้ผู้ตรวจสอบสามารถกดเข้าไปอ่านรายงานและ<strong>แก้ไขได้เฉพาะข้อแสดงความเห็นและลงวันที่เท่านั้น</strong> เมื่อบันทึกแล้วสถานะจะเปลี่ยนเป็น <strong>ได้รับการตรวจสอบแล้ว (APPROVED)</strong> และลายเซ็นหัวหน้าพยาบาลจะแสดงในรายงาน PDF/PNG อัตโนมัติ (หากต้องการแก้ไขข้อมูลอื่นหรือลบรายการ ให้เข้าไปที่เมนู <strong>ประวัติ</strong>)
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-md-6">
+            <input type="text" class="form-control" id="approveSearchInput" placeholder="ค้นหาวันที่ / ผู้ตรวจการ..." oninput="renderApproveList()">
+          </div>
+          <div class="col-12 col-md-6">
+            <select class="form-select" id="approveStatusFilter" onchange="renderApproveList()">
+              <option value="all">แสดงทั้งหมด</option>
+              <option value="pending">ยังไม่รับรายงาน / ยังไม่ตรวจสอบ</option>
+              <option value="approved">ได้รับการตรวจสอบแล้ว (APPROVED)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive d-none d-md-block">
+          <table class="table table-hover align-middle w-100">
+            <thead class="table-light">
+              <tr>
+                <th>วันที่/เวร</th>
+                <th>ผู้ตรวจการ</th>
+                <th class="text-center">สถานะการตรวจสอบ</th>
+                <th>วันที่ตรวจรับ</th>
+                <th class="text-end">ดำเนินการ</th>
+              </tr>
+            </thead>
+            <tbody id="approveTableBody"></tbody>
+          </table>
+        </div>
+        <div class="d-md-none" id="approveMobileList"></div>
+      </div>
+    </div>
   </div>
 
   <!-- ================= 4. HISTORY TABLE & MOBILE CARD SECTION ================= -->
@@ -3891,12 +4093,15 @@
       Swal.fire({ title: 'กำลังบันทึกข้อมูล...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
       
       let sigBase64 = '';
+      const padCanvas = document.getElementById(category === 'head' ? 'headSigPad' : 'directorSigPad');
       if (fileInput.files && fileInput.files[0]) {
           try {
               sigBase64 = await resizeImageToBase64(fileInput.files[0], 300, 300);
           } catch(e) {
               Swal.fire('Error', 'ไม่สามารถประมวลผลรูปภาพได้', 'error'); return;
           }
+      } else if (padCanvas && !isCanvasBlank(padCanvas)) {
+          sigBase64 = padCanvas.toDataURL('image/png');
       } else {
           if(window.dropdownData && window.dropdownData[category] && Object.values(window.dropdownData[category]).length > 0) {
               let oldVal = Object.values(window.dropdownData[category])[0];
@@ -3910,7 +4115,7 @@
       try {
           const id = "1"; 
           await setDoc(doc(db, 'settings', 'dropdowns'), { [category]: { [id]: val } }, { merge: true });
-          nameInput.val(''); pos1Input.val(''); pos2Input.val(''); fileInput.value = '';
+          nameInput.val(''); pos1Input.val(''); pos2Input.val(''); fileInput.value = ''; clearSettingSig(category);
           window.playFx('success');
           Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'อัปเดตข้อมูลเรียบร้อย', showConfirmButton: false, timer: 1000 });
       } catch(err) { Swal.fire('Error', err.message, 'error'); }
@@ -4003,7 +4208,13 @@
         $('#c_dir_pos2').text(r.DirectorPos2 || '').toggle(!!r.DirectorPos2);
         
         if (r.signatureBase64) { $('#c_sig_img').attr('src', r.signatureBase64).show(); } else { $('#c_sig_img').hide(); }
-        if (r.HeadNurseSig) { $('#c_head_sig_img').attr('src', r.HeadNurseSig).show(); } else { $('#c_head_sig_img').hide(); }
+        if (r.ApprovalStatus === 'APPROVED' && r.HeadNurseSig) {
+            $('#c_head_sig_img').attr('src', r.HeadNurseSig).show();
+            $('#c_head_approve_date').text(r.ApproveDate ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
+        } else {
+            $('#c_head_sig_img').hide();
+            $('#c_head_approve_date').text('');
+        }
         if (r.DirectorSig) { $('#c_dir_sig_img').attr('src', r.DirectorSig).show(); } else { $('#c_dir_sig_img').hide(); }
 
         const ipdRemainTotal = (Number(r.StatIPD2_Remain) || 0) + (Number(r.StatIPD3_Remain) || 0);
@@ -4069,7 +4280,13 @@
         $('#ig_dir_pos2').text(r.DirectorPos2 || '');
 
         if (r.signatureBase64) { $('#ig_sig_img').attr('src', r.signatureBase64).show(); } else { $('#ig_sig_img').hide(); }
-        if (r.HeadNurseSig) { $('#ig_head_sig_img').attr('src', r.HeadNurseSig).show(); } else { $('#ig_head_sig_img').hide(); }
+        if (r.ApprovalStatus === 'APPROVED' && r.HeadNurseSig) {
+            $('#ig_head_sig_img').attr('src', r.HeadNurseSig).show();
+            $('#ig_head_approve_date').text(r.ApproveDate ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
+        } else {
+            $('#ig_head_sig_img').hide();
+            $('#ig_head_approve_date').text('');
+        }
         if (r.DirectorSig) { $('#ig_dir_sig_img').attr('src', r.DirectorSig).show(); } else { $('#ig_dir_sig_img').hide(); }
   }
 
@@ -4158,6 +4375,7 @@
       });
       $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:" } });
       renderMobileHistoryCards();
+      renderApproveList();
       updateDashboardCards();
       renderChart();
     });
@@ -4454,7 +4672,8 @@
       fd.HeadNurseName = headData.name || ''; 
       fd.HeadNursePos1 = headData.pos1 || 'หัวหน้ากลุ่มงานการพยาบาลฯ';
       fd.HeadNursePos2 = headData.pos2 || '';
-      fd.HeadNurseSig = headData.sig || '';
+      fd.HeadNurseSig = (fd.recId && window.allData.find(x => x.id === fd.recId)?.ApprovalStatus === 'APPROVED') ? (headData.sig || '') : '';
+      if (!fd.recId) { fd.ApprovalStatus = 'PENDING'; fd.ApproveDate = ''; }
       
       fd.DirectorName = dirData.name || ''; 
       fd.DirectorPos1 = dirData.pos1 || 'ผู้อำนวยการโรงพยาบาล';
@@ -4709,6 +4928,8 @@
     }
 
     if(sec === 'form') { setTimeout(resizeCanvas, 200); }
+    if(sec === 'settings') { updateSettingsAuthUI(); }
+    if(sec === 'approve') { renderApproveList(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -4745,6 +4966,269 @@
     const p = new Uint32Array(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.buffer);
     return !p.some(color => color !== 0);
   }
+
+  // ============================================================
+  // SETTINGS LOGIN (User: Admin / Pass: 1234)
+  // ============================================================
+  window.isSettingsLoggedIn = sessionStorage.getItem('ksh_settings_auth') === '1';
+
+  window.updateSettingsAuthUI = function() {
+    if (window.isSettingsLoggedIn) {
+      $('#settingsLoginGate').hide();
+      $('#settingsProtectedContent').show();
+      setTimeout(() => { initSettingSigPad('head'); initSettingSigPad('director'); }, 150);
+    } else {
+      $('#settingsLoginGate').show();
+      $('#settingsProtectedContent').hide();
+    }
+  };
+
+  window.handleSettingsLogin = function(e) {
+    e.preventDefault();
+    const u = ($('#settingsLoginUser').val() || '').trim();
+    const p = ($('#settingsLoginPass').val() || '').trim();
+    if (u === 'Admin' && p === '1234') {
+      window.isSettingsLoggedIn = true;
+      sessionStorage.setItem('ksh_settings_auth', '1');
+      $('#settingsLoginUser').val('');
+      $('#settingsLoginPass').val('');
+      window.playFx('success');
+      updateSettingsAuthUI();
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'เข้าสู่ระบบตั้งค่าสำเร็จ', showConfirmButton: false, timer: 1400 });
+    } else {
+      window.playFx('alert');
+      Swal.fire('เข้าสู่ระบบไม่สำเร็จ', 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', 'error');
+    }
+  };
+
+  window.logoutSettings = function() {
+    window.isSettingsLoggedIn = false;
+    sessionStorage.removeItem('ksh_settings_auth');
+    updateSettingsAuthUI();
+    Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: 'ออกจากระบบตั้งค่าแล้ว', showConfirmButton: false, timer: 1200 });
+  };
+
+  // ============================================================
+  // SETTINGS SIGNATURE PADS (HEAD NURSE & DIRECTOR)
+  // ============================================================
+  const settingPads = {};
+  window.initSettingSigPad = function(category) {
+    const id = category === 'head' ? 'headSigPad' : 'directorSigPad';
+    const c = document.getElementById(id);
+    if (!c) return;
+    if (!c.dataset.initialized) {
+      const cCtx = c.getContext('2d');
+      let drawing = false;
+      const getP = (ev) => {
+        const rect = c.getBoundingClientRect();
+        const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      };
+      c.addEventListener('mousedown', ev => { drawing = true; cCtx.beginPath(); const p = getP(ev); cCtx.moveTo(p.x, p.y); });
+      c.addEventListener('mousemove', ev => { if (drawing) { const p = getP(ev); cCtx.lineTo(p.x, p.y); cCtx.stroke(); } });
+      c.addEventListener('mouseup', () => { drawing = false; });
+      c.addEventListener('mouseleave', () => { drawing = false; });
+      c.addEventListener('touchstart', ev => { ev.preventDefault(); drawing = true; cCtx.beginPath(); const p = getP(ev); cCtx.moveTo(p.x, p.y); }, { passive: false });
+      c.addEventListener('touchmove', ev => { ev.preventDefault(); if (drawing) { const p = getP(ev); cCtx.lineTo(p.x, p.y); cCtx.stroke(); } }, { passive: false });
+      c.addEventListener('touchend', () => { drawing = false; });
+      c.dataset.initialized = '1';
+      settingPads[category] = { canvas: c, ctx: cCtx };
+    }
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const w = c.offsetWidth || 320;
+    const h = c.offsetHeight || 150;
+    if (c.width !== w * ratio || c.height !== h * ratio) {
+      c.width = w * ratio;
+      c.height = h * ratio;
+      const cCtx = c.getContext('2d');
+      cCtx.scale(ratio, ratio);
+      cCtx.lineWidth = 2;
+      cCtx.lineCap = 'round';
+      cCtx.strokeStyle = '#000080';
+    }
+  };
+
+  window.clearSettingSig = function(category) {
+    const id = category === 'head' ? 'headSigPad' : 'directorSigPad';
+    const c = document.getElementById(id);
+    if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  };
+
+  // ============================================================
+  // APPROVE WORKFLOW (HEAD NURSE REVIEW & SIGNATURE)
+  // ============================================================
+  window.renderApproveList = function() {
+    const tbody = $('#approveTableBody');
+    const mobList = $('#approveMobileList');
+    if (!tbody.length && !mobList.length) return;
+
+    const all = window.allData || [];
+    const doneCount = all.filter(x => x.ApprovalStatus === 'APPROVED').length;
+    const pendCount = all.length - doneCount;
+    $('#approve_count_done').text(doneCount);
+    $('#approve_count_pending').text(pendCount);
+
+    const q = ($('#approveSearchInput').val() || '').trim().toLowerCase();
+    const st = $('#approveStatusFilter').val() || 'all';
+    const filtered = all.filter(r => {
+      const isApp = r.ApprovalStatus === 'APPROVED';
+      if (st === 'approved' && !isApp) return false;
+      if (st === 'pending' && isApp) return false;
+      if (q) {
+        const dStr = formatDateDisplay(r.ReportDate).toLowerCase();
+        const sup = (r.SupervisorName || '').toLowerCase();
+        const sh = (r.Shift || '').toLowerCase();
+        return dStr.includes(q) || sup.includes(q) || sh.includes(q);
+      }
+      return true;
+    });
+
+    tbody.empty();
+    mobList.empty();
+
+    if (filtered.length === 0) {
+      tbody.append('<tr><td colspan="5" class="text-center text-muted py-4">ไม่พบรายการรายงาน</td></tr>');
+      mobList.html('<div class="text-center text-muted py-4 bg-light rounded-4 border">ไม่พบรายการรายงาน</div>');
+      return;
+    }
+
+    filtered.forEach(r => {
+      const isApp = r.ApprovalStatus === 'APPROVED';
+      const badge = isApp
+        ? '<span class="approve-badge-done"><i class="fas fa-check-circle"></i> ได้รับการตรวจสอบแล้ว (APPROVED)</span>'
+        : '<span class="approve-badge-pending"><i class="fas fa-clock"></i> ยังไม่รับรายงาน / ยังไม่ตรวจสอบ</span>';
+      const dateTxt = `${formatDateDisplay(r.ReportDate)} ${r.Shift ? '(เวร'+r.Shift+')' : ''}`;
+      const appDateTxt = r.ApproveDate ? formatDateDisplay(r.ApproveDate) : '-';
+      const btnTxt = isApp ? 'ดู / แก้ไขความเห็น' : 'รับรายงาน / ตรวจสอบ';
+      const btnCls = isApp ? 'btn-outline-success' : 'btn-success';
+
+      tbody.append(`
+        <tr>
+          <td class="text-nowrap fw-semibold">${dateTxt}</td>
+          <td>${escapeHtml(r.SupervisorName || '-')}</td>
+          <td class="text-center">${badge}</td>
+          <td class="text-nowrap">${appDateTxt}</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm ${btnCls} rounded-pill px-3 fw-bold" onclick="openApproveModal('${r.id}')">
+              <i class="fas fa-clipboard-check me-1"></i> ${btnTxt}
+            </button>
+          </td>
+        </tr>
+      `);
+
+      mobList.append(`
+        <div class="mob-hist-card">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <div class="fw-bold text-dark">${dateTxt}</div>
+              <small class="text-muted">ผู้ตรวจการ: ${escapeHtml(r.SupervisorName || '-')}</small>
+            </div>
+          </div>
+          <div class="mb-2">${badge}</div>
+          <div class="small text-muted mb-2">วันที่ตรวจรับ: ${appDateTxt}</div>
+          <button type="button" class="btn btn-sm ${btnCls} w-100 rounded-pill fw-bold" onclick="openApproveModal('${r.id}')">
+            <i class="fas fa-clipboard-check me-1"></i> ${btnTxt}
+          </button>
+        </div>
+      `);
+    });
+  };
+
+  window.openApproveModal = function(id) {
+    const r = window.allData.find(x => x.id === id);
+    if (!r) return;
+    $('#approve_rec_id').val(r.id);
+
+    const isApp = r.ApprovalStatus === 'APPROVED';
+    $('#approveReportStatusBanner').html(isApp
+      ? `<div class="alert alert-success rounded-4 py-2 mb-0"><i class="fas fa-check-circle me-1"></i> สถานะปัจจุบัน: <strong>ได้รับการตรวจสอบแล้ว (APPROVED)</strong> ${r.ApproveDate ? 'เมื่อวันที่ ' + formatDateDisplay(r.ApproveDate) : ''}</div>`
+      : `<div class="alert alert-warning rounded-4 py-2 mb-0"><i class="fas fa-clock me-1"></i> สถานะปัจจุบัน: <strong>ยังไม่รับรายงาน / ยังไม่ตรวจสอบ</strong></div>`
+    );
+
+    const j = (arr) => arr.filter(Boolean).join(', ') || '-';
+    let probs = [];
+    for (let i = 1; i <= 9; i++) {
+      if (r['Prob' + i] === 'พบ') probs.push(`ข้อ ${i}${r['Prob'+i+'_Detail'] ? ': '+r['Prob'+i+'_Detail'] : ''}`);
+    }
+    const probText = probs.length > 0 ? probs.join('<br>') : 'ไม่พบปัญหา';
+
+    $('#approveReportReadonlyBody').html(`
+      <div class="approve-readonly-grid">
+        <div class="approve-info-card">
+          <h6><i class="fas fa-user-nurse me-1"></i> 1. ข้อมูลทั่วไป</h6>
+          <div><strong>วันที่/เวร:</strong> ${formatDateDisplay(r.ReportDate)} (เวร${escapeHtml(r.Shift || '-')})</div>
+          <div><strong>เวลา:</strong> ${escapeHtml(r.ShiftTimeDisplay || '-')}</div>
+          <div><strong>ผู้ตรวจการ:</strong> ${escapeHtml(r.SupervisorName || '-')} (${escapeHtml(r.Position || '-')})</div>
+          <div><strong>แพทย์ ER / Ward:</strong> ${escapeHtml(r.DoctorER || '-')} / ${escapeHtml(r.DoctorWard || '-')}</div>
+        </div>
+        <div class="approve-info-card">
+          <h6><i class="fas fa-users me-1"></i> 2. อัตรากำลัง</h6>
+          <div><strong>ER:</strong> ${escapeHtml(j([r.NurseER1,r.NurseER2,r.NurseER3,r.NurseER4]))} | EMT: ${escapeHtml(r.EMT || '-')}</div>
+          <div><strong>LR:</strong> ${escapeHtml(j([r.NurseLR1,r.NurseLR2]))} | NA: ${escapeHtml(r.HelperLR || '-')}</div>
+          <div><strong>IPD หญิง:</strong> ${escapeHtml(j([r.NurseIPD2_1,r.NurseIPD2_2,r.NurseIPD2_3]))}</div>
+          <div><strong>IPD ชาย:</strong> ${escapeHtml(j([r.NurseIPD3_1,r.NurseIPD3_2,r.NurseIPD3_3]))}</div>
+        </div>
+        <div class="approve-info-card">
+          <h6><i class="fas fa-chart-line me-1"></i> 3. สถิติผู้ป่วย &amp; Refer</h6>
+          <div><strong>ER:</strong> รวม ${r.StatER_Total||0} | Refer ${r.StatER_Refer||0} | EMS ${r.StatER_EMS||0} | Dead ${r.StatER_Dead||0}</div>
+          <div><strong>LR คงเหลือ:</strong> ${r.StatLR_Remain||0} | <strong>IPD2 คงเหลือ:</strong> ${r.StatIPD2_Remain||0} | <strong>IPD3 คงเหลือ:</strong> ${r.StatIPD3_Remain||0}</div>
+          <div><strong>Refer รวม:</strong> ${r.Refer_Total||0} ราย (ชย:${r.Ref_CP||0}, ภข:${r.Ref_PK||0}, ชพ:${r.Ref_CP2||0}, ขก:${r.Ref_KK||0}, อื่นๆ:${r.Ref_Other||0})</div>
+        </div>
+        <div class="approve-info-card">
+          <h6><i class="fas fa-exclamation-triangle me-1"></i> 4. ปัญหาที่พบ &amp; ความปลอดภัย</h6>
+          <div>${probText}</div>
+          ${r.Problem_Detail ? `<div class="mt-1"><strong>รายละเอียดเพิ่มเติม:</strong> ${escapeHtml(r.Problem_Detail)}</div>` : ''}
+          <div class="mt-1"><strong>ประตู/ความปลอดภัย:</strong> ${escapeHtml(r.Security || '-')}</div>
+          <div><strong>อื่นๆ:</strong> ${escapeHtml(r.Other_Detail || '-')}</div>
+        </div>
+      </div>
+    `);
+
+    $('#approve_comment_input').val(r.HeadNurse_Comment || '');
+    const todayIso = new Date().toISOString().slice(0, 10);
+    $('#approve_date_input').val(r.ApproveDate || todayIso);
+
+    new bootstrap.Modal(document.getElementById('approveModal')).show();
+  };
+
+  window.saveApproveReport = async function() {
+    const id = $('#approve_rec_id').val();
+    if (!id) return;
+    const comment = $('#approve_comment_input').val().trim();
+    const approveDate = $('#approve_date_input').val();
+    if (!approveDate) {
+      Swal.fire('แจ้งเตือน', 'กรุณาลงวันที่ตรวจสอบ', 'warning');
+      return;
+    }
+
+    // ดึงลายเซ็นหัวหน้าพยาบาลจากหน้าตั้งค่ามาประทับเมื่อ APPROVED
+    let headSig = '';
+    if (window.dropdownData && window.dropdownData['head'] && Object.values(window.dropdownData['head']).length > 0) {
+      const headStr = Object.values(window.dropdownData['head'])[0];
+      const parts = headStr.split('|');
+      if (parts.length === 3 && parts[2].startsWith('data:image')) headSig = parts[2];
+      else if (parts.length >= 4) headSig = parts[3] || '';
+    }
+
+    try {
+      await updateDoc(doc(db, 'reports', id), {
+        ApprovalStatus: 'APPROVED',
+        HeadNurse_Comment: comment,
+        ApproveDate: approveDate,
+        HeadNurseSig: headSig,
+        ApprovedAt: new Date().toISOString()
+      });
+      const modalEl = document.getElementById('approveModal');
+      const inst = bootstrap.Modal.getInstance(modalEl);
+      if (inst) inst.hide();
+      window.playFx('success');
+      Swal.fire('สำเร็จ', 'หัวหน้างานพยาบาล ได้ทำการตรวจรับรายงานและแสดงข้อคิดเห็นแล้ว', 'success');
+    } catch (err) {
+      Swal.fire('ผิดพลาด', err.message, 'error');
+    }
+  };
+
 </script>
 </body>
 </html>
