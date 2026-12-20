@@ -2087,6 +2087,7 @@
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="form" onclick="showSection('form')"><i class="fas fa-plus"></i><span>บันทึกเวร</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="table" onclick="showSection('table')"><i class="fas fa-list-alt"></i><span>ประวัติ</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="approve" onclick="showSection('approve')"><i class="fas fa-check-double"></i><span>Approve</span></button></li>
+  <li class="nav-item"><button class="nav-link mob-tab" data-sec="director" onclick="showSection('director')"><i class="fas fa-user-tie"></i><span>Director</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="event" onclick="showSection('event')"><i class="fas fa-link"></i><span>Event</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="handout" onclick="showSection('handout')"><i class="fas fa-book-medical"></i><span>คู่มือ</span></button></li>
   <li class="nav-item"><button class="nav-link mob-tab" data-sec="settings" onclick="showSection('settings')"><i class="fas fa-cog"></i><span>ตั้งค่า</span></button></li>
@@ -2132,6 +2133,59 @@
         <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">ปิด</button>
         <button type="button" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm" onclick="saveApproveReport()">
           <i class="fas fa-check-circle me-1"></i> บันทึกการตรวจรับรายงาน (APPROVED)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal สำหรับผู้อำนวยการตรวจรับรองรายงาน (DIRECTOR) -->
+<div class="modal fade" id="directorModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content text-dark rounded-4 border-0 shadow">
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, #1e1b4b, #3b2d71);">
+        <h5 class="modal-title fw-bold"><i class="fas fa-user-tie me-2"></i> ตรวจสอบและรับรองรายงานเวร (สำหรับผู้อำนวยการ)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body bg-light">
+        <input type="hidden" id="director_rec_id">
+        <div id="directorReportStatusBanner" class="mb-3"></div>
+
+        <!-- ปุ่มดูไฟล์ PDF / PNG / ตัวอย่าง -->
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" id="btnDirModalPreview"><i class="fas fa-eye me-1"></i> ดูตัวอย่างรายงาน</button>
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold" id="btnDirModalPdf"><i class="fas fa-file-pdf me-1"></i> ดาวน์โหลด PDF</button>
+          <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-bold" id="btnDirModalPng"><i class="fas fa-image me-1"></i> ดู/ดาวน์โหลด PNG</button>
+        </div>
+
+        <!-- ส่วนแสดงข้อมูลรายงานแบบอ่านอย่างเดียว (Read-only) -->
+        <div id="directorReportReadonlyBody" class="mb-4"></div>
+
+        <!-- ส่วนที่ผู้อำนวยการแก้ไขได้: ข้อแสดงความเห็น และ ลงวันที่ -->
+        <div class="card border-primary shadow-sm rounded-4">
+          <div class="card-header bg-primary bg-opacity-10 text-primary fw-bold">
+            <i class="fas fa-signature me-2"></i> ส่วนบันทึกการรับรองของผู้อำนวยการ
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-8">
+                <label class="form-label fw-bold">ความคิดเห็น / ข้อสั่งการของผู้อำนวยการ</label>
+                <textarea class="form-control border-primary" id="director_comment_input" rows="3" placeholder="ระบุความคิดเห็นหรือข้อสั่งการของผู้อำนวยการ..."></textarea>
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label fw-bold">ลงวันที่รับรองรายงาน</label>
+                <input type="date" class="form-control border-primary" id="director_date_input">
+                <small class="text-muted d-block mt-2"><i class="fas fa-info-circle me-1"></i> เมื่อกดบันทึก ระบบจะบันทึกลายเซ็นผู้อำนวยการและเปลี่ยนสถานะเป็น <strong>รายงานสมบูรณ์ (CERTIFIED)</strong></small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-white">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">ปิด</button>
+        <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" onclick="saveDirectorReport()">
+          <i class="fas fa-stamp me-1"></i> ผู้อำนวยการบันทึกรับรอง
         </button>
       </div>
     </div>
@@ -2265,6 +2319,7 @@
             <p style="margin-bottom: 0;">(<span id="c_dir_name"></span>)</p>
             <p style="margin-bottom: 0;" id="c_dir_pos1">ผู้อำนวยการโรงพยาบาล</p>
             <p style="margin-bottom: 0;" id="c_dir_pos2"></p>
+            <p style="margin-bottom: 0; font-size: 12px; color: #1e3a8a;" id="c_dir_approve_date"></p>
         </div>
     </div>
   </div>
@@ -2492,6 +2547,7 @@
         <div>(<span id="ig_dir_name">-</span>)</div>
         <div class="text-muted" id="ig_dir_pos1">ผู้อำนวยการโรงพยาบาล</div>
         <div class="text-muted" id="ig_dir_pos2"></div>
+        <div style="font-size:9.5px; color:#1e3a8a; font-weight:700;" id="ig_dir_approve_date"></div>
       </div>
 
     </div>
@@ -2642,6 +2698,9 @@
       </button>
       <button type="button" class="sf-folder-tab desk-tab" data-sec="approve" onclick="showSection('approve')">
         <i class="fas fa-check-double text-success"></i> APPROVE (ตรวจรับรายงาน)
+      </button>
+      <button type="button" class="sf-folder-tab desk-tab" data-sec="director" onclick="showSection('director')">
+        <i class="fas fa-user-tie text-primary"></i> DIRECTOR (ผอ.รับรอง)
       </button>
       <button type="button" class="sf-folder-tab desk-tab" data-sec="event" onclick="showSection('event')">
         <i class="fas fa-link"></i> คลังลิงก์ Event
@@ -3386,6 +3445,52 @@
           </table>
         </div>
         <div class="d-md-none" id="approveMobileList"></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ================= NEW: DIRECTOR SECTION ================= -->
+  <div id="directorSection" class="section-content" style="display:none;">
+    <div class="custom-card mb-3">
+      <div class="card-title-bar">
+        <span><i class="fas fa-user-tie text-primary"></i> เมนู DIRECTOR — ตรวจรับรองรายงานประจำเวร (สำหรับผู้อำนวยการ)</span>
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2">
+          รับรองแล้ว (สมบูรณ์): <span id="director_count_done">0</span> | รอ ผอ.รับรอง: <span id="director_count_pending">0</span>
+        </span>
+      </div>
+      <div class="card-body-custom">
+        <div class="alert alert-primary border-0 rounded-4 small mb-3">
+          <i class="fas fa-info-circle me-1"></i> เมนูนี้จะแสดงเฉพาะรายการที่ <strong>ผ่านการ Approve จากหัวหน้าพยาบาลแล้วเท่านั้น</strong> ผู้อำนวยการสามารถดูตัวอย่าง, ดาวน์โหลดไฟล์ PDF / PNG, แสดงความคิดเห็น และกด <strong>"ผู้อำนวยการบันทึกรับรอง"</strong> เพื่อบันทึกลายเซ็นและทำให้รายงานสมบูรณ์
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-md-6">
+            <input type="text" class="form-control" id="directorSearchInput" placeholder="ค้นหาวันที่ / ผู้ตรวจการ..." oninput="renderDirectorList()">
+          </div>
+          <div class="col-12 col-md-6">
+            <select class="form-select" id="directorStatusFilter" onchange="renderDirectorList()">
+              <option value="all">แสดงทั้งหมด (ที่ผ่านหัวหน้าพยาบาลแล้ว)</option>
+              <option value="pending">รอผู้อำนวยการรับรอง</option>
+              <option value="certified">ผู้อำนวยการรับรองแล้ว (สมบูรณ์)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive d-none d-md-block">
+          <table class="table table-hover align-middle w-100">
+            <thead class="table-light">
+              <tr>
+                <th>วันที่/เวร</th>
+                <th>ผู้ตรวจการ</th>
+                <th class="text-center">สถานะการรับรอง</th>
+                <th class="text-center">ไฟล์รายงาน</th>
+                <th>วันที่รับรอง</th>
+                <th class="text-end">ดำเนินการ</th>
+              </tr>
+            </thead>
+            <tbody id="directorTableBody"></tbody>
+          </table>
+        </div>
+        <div class="d-md-none" id="directorMobileList"></div>
       </div>
     </div>
   </div>
@@ -4306,7 +4411,13 @@
             $('#c_head_sig_img').hide();
             $('#c_head_approve_date').text(r.ApproveDate && r.ApprovalStatus === 'APPROVED' ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
         }
-        if (dirSigToUse) { $('#c_dir_sig_img').attr('src', dirSigToUse).show(); } else { $('#c_dir_sig_img').hide(); }
+        if (r.DirectorStatus === 'CERTIFIED' && dirSigToUse) {
+            $('#c_dir_sig_img').attr('src', dirSigToUse).show();
+            $('#c_dir_approve_date').text(r.DirectorApproveDate ? `ลงวันที่ ${formatDateDisplay(r.DirectorApproveDate)}` : '');
+        } else {
+            $('#c_dir_sig_img').hide();
+            $('#c_dir_approve_date').text('');
+        }
 
         const ipdRemainTotal = (Number(r.StatIPD2_Remain) || 0) + (Number(r.StatIPD3_Remain) || 0);
         $('#ig_date_badge').text(formattedDate);
@@ -4378,7 +4489,13 @@
             $('#ig_head_sig_img').hide();
             $('#ig_head_approve_date').text(r.ApproveDate && r.ApprovalStatus === 'APPROVED' ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
         }
-        if (dirSigToUse) { $('#ig_dir_sig_img').attr('src', dirSigToUse).show(); } else { $('#ig_dir_sig_img').hide(); }
+        if (r.DirectorStatus === 'CERTIFIED' && dirSigToUse) {
+            $('#ig_dir_sig_img').attr('src', dirSigToUse).show();
+            $('#ig_dir_approve_date').text(r.DirectorApproveDate ? `ลงวันที่ ${formatDateDisplay(r.DirectorApproveDate)}` : '');
+        } else {
+            $('#ig_dir_sig_img').hide();
+            $('#ig_dir_approve_date').text('');
+        }
 
         // สร้าง QR Code ลิงก์ตรงไปยังไฟล์ PDF ของรายงานนี้
         const qrContainer = document.getElementById('ig_pdf_qr');
@@ -4532,6 +4649,7 @@
 
       renderHistoryTables();
       renderApproveList();
+      if (typeof renderDirectorList === 'function') renderDirectorList();
       updateDashboardCards();
       renderChart();
 
@@ -4844,7 +4962,9 @@
       fd.DirectorName = dirData.name || ''; 
       fd.DirectorPos1 = dirData.pos1 || 'ผู้อำนวยการโรงพยาบาล';
       fd.DirectorPos2 = dirData.pos2 || '';
-      fd.DirectorSig = dirData.sig || '';
+      const existingRec = fd.recId ? window.allData.find(x => x.id === fd.recId) : null;
+      fd.DirectorSig = (existingRec && existingRec.DirectorStatus === 'CERTIFIED') ? (existingRec.DirectorSig || dirData.sig || '') : '';
+      if (!fd.recId) { fd.DirectorStatus = 'PENDING'; fd.DirectorApproveDate = ''; fd.Director_Comment = ''; }
 
       fd.signatureBase64 = isCanvasBlank(canvas) ? null : canvas.toDataURL("image/png");
       const recordId = fd.recId || `KSH_${Date.now()}`;
@@ -5113,6 +5233,7 @@
     if(sec === 'form') { setTimeout(resizeCanvas, 200); }
     if(sec === 'settings') { updateSettingsAuthUI(); }
     if(sec === 'approve') { renderApproveList(); }
+    if(sec === 'director' && typeof renderDirectorList === 'function') { renderDirectorList(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -5495,6 +5616,227 @@
     Swal.fire({
       title: 'สำเร็จ',
       text: 'หัวหน้างานพยาบาล ได้ทำการตรวจรับรายงานและแสดงข้อคิดเห็นแล้ว',
+      icon: 'success',
+      confirmButtonText: 'OK (ดูตัวอย่าง PNG)'
+    }).then(() => {
+      if (typeof window.downloadFromTable === 'function') {
+        window.downloadFromTable(id, 'png');
+      }
+    });
+  };
+
+
+  // ============================================================
+  
+  // ============================================================
+  // DIRECTOR WORKFLOW (CERTIFY APPROVED REPORTS & SIGNATURE)
+  // ============================================================
+  window.renderDirectorList = function() {
+    const tbody = $('#directorTableBody');
+    const mobList = $('#directorMobileList');
+    if (!tbody.length && !mobList.length) return;
+
+    // แสดงเฉพาะรายการที่ผ่านการ Approve จากหัวหน้าพยาบาลแล้วเท่านั้น
+    const approvedList = (window.allData || []).filter(x => x.ApprovalStatus === 'APPROVED');
+    const doneCount = approvedList.filter(x => x.DirectorStatus === 'CERTIFIED').length;
+    const pendCount = approvedList.length - doneCount;
+    $('#director_count_done').text(doneCount);
+    $('#director_count_pending').text(pendCount);
+
+    const q = ($('#directorSearchInput').val() || '').trim().toLowerCase();
+    const st = $('#directorStatusFilter').val() || 'all';
+    const filtered = approvedList.filter(r => {
+      const isCert = r.DirectorStatus === 'CERTIFIED';
+      if (st === 'certified' && !isCert) return false;
+      if (st === 'pending' && isCert) return false;
+      if (q) {
+        const dStr = formatDateDisplay(r.ReportDate).toLowerCase();
+        const sup = (r.SupervisorName || '').toLowerCase();
+        const sh = (r.Shift || '').toLowerCase();
+        return dStr.includes(q) || sup.includes(q) || sh.includes(q);
+      }
+      return true;
+    });
+
+    tbody.empty();
+    mobList.empty();
+
+    if (filtered.length === 0) {
+      tbody.append('<tr><td colspan="6" class="text-center text-muted py-4">ไม่พบรายการที่ผ่านการ Approve จากหัวหน้าพยาบาล</td></tr>');
+      mobList.html('<div class="text-center text-muted py-4 bg-light rounded-4 border">ไม่พบรายการที่ผ่านการ Approve จากหัวหน้าพยาบาล</div>');
+      return;
+    }
+
+    filtered.forEach(r => {
+      const isCert = r.DirectorStatus === 'CERTIFIED';
+      const badge = isCert
+        ? '<span class="approve-badge-done" style="background:#dbeafe; color:#1e3a8a; border-color:#93c5fd;"><i class="fas fa-award"></i> ผู้อำนวยการรับรองแล้ว (สมบูรณ์)</span>'
+        : '<span class="approve-badge-pending"><i class="fas fa-hourglass-half"></i> รอผู้อำนวยการรับรอง</span>';
+      const dateTxt = `${formatDateDisplay(r.ReportDate)} ${r.Shift ? '(เวร'+r.Shift+')' : ''}`;
+      const certDateTxt = r.DirectorApproveDate ? formatDateDisplay(r.DirectorApproveDate) : '-';
+      const btnTxt = isCert ? 'ดู / แก้ไขความเห็น ผอ.' : 'ตรวจสอบและรับรอง';
+      const btnCls = isCert ? 'btn-outline-primary' : 'btn-primary';
+
+      const fileBtns = `
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill me-1 mb-1" onclick="previewRecord('${r.id}')" title="ดูตัวอย่าง"><i class="fas fa-eye"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill me-1 mb-1" onclick="downloadFromTable('${r.id}', 'pdf')" title="PDF"><i class="fas fa-file-pdf"></i></button>
+        <button type="button" class="btn btn-sm btn-outline-success rounded-pill mb-1" onclick="downloadFromTable('${r.id}', 'png')" title="PNG"><i class="fas fa-image"></i></button>
+      `;
+
+      tbody.append(`
+        <tr>
+          <td class="text-nowrap fw-semibold">${dateTxt}</td>
+          <td>${escapeHtml(r.SupervisorName || '-')}</td>
+          <td class="text-center">${badge}</td>
+          <td class="text-center text-nowrap">${fileBtns}</td>
+          <td class="text-nowrap">${certDateTxt}</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm ${btnCls} rounded-pill px-3 fw-bold" onclick="openDirectorModal('${r.id}')">
+              <i class="fas fa-stamp me-1"></i> ${btnTxt}
+            </button>
+          </td>
+        </tr>
+      `);
+
+      mobList.append(`
+        <div class="mob-hist-card">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <div class="fw-bold text-dark">${dateTxt}</div>
+              <small class="text-muted">ผู้ตรวจการ: ${escapeHtml(r.SupervisorName || '-')}</small>
+            </div>
+          </div>
+          <div class="mb-2">${badge}</div>
+          <div class="small text-muted mb-2">วันที่รับรอง: ${certDateTxt}</div>
+          <div class="mob-hist-actions mb-2">
+            <button type="button" class="btn btn-outline-primary" onclick="previewRecord('${r.id}')"><i class="fas fa-eye"></i> ตัวอย่าง</button>
+            <button type="button" class="btn btn-outline-danger" onclick="downloadFromTable('${r.id}', 'pdf')"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button type="button" class="btn btn-outline-success" onclick="downloadFromTable('${r.id}', 'png')"><i class="fas fa-image"></i> PNG</button>
+          </div>
+          <button type="button" class="btn btn-sm ${btnCls} w-100 rounded-pill fw-bold" onclick="openDirectorModal('${r.id}')">
+            <i class="fas fa-stamp me-1"></i> ${btnTxt}
+          </button>
+        </div>
+      `);
+    });
+  };
+
+  window.openDirectorModal = function(id) {
+    const r = window.allData.find(x => x.id === id);
+    if (!r) return;
+    $('#director_rec_id').val(r.id);
+
+    $('#btnDirModalPreview').off('click').on('click', () => previewRecord(r.id));
+    $('#btnDirModalPdf').off('click').on('click', () => downloadFromTable(r.id, 'pdf'));
+    $('#btnDirModalPng').off('click').on('click', () => downloadFromTable(r.id, 'png'));
+
+    const isCert = r.DirectorStatus === 'CERTIFIED';
+    $('#directorReportStatusBanner').html(isCert
+      ? `<div class="alert alert-primary rounded-4 py-2 mb-0"><i class="fas fa-award me-1"></i> สถานะปัจจุบัน: <strong>ผู้อำนวยการบันทึกรับรองแล้ว (รายงานสมบูรณ์)</strong> ${r.DirectorApproveDate ? 'เมื่อวันที่ ' + formatDateDisplay(r.DirectorApproveDate) : ''}</div>`
+      : `<div class="alert alert-warning rounded-4 py-2 mb-0"><i class="fas fa-hourglass-half me-1"></i> สถานะปัจจุบัน: <strong>ผ่านการ Approve จากหัวหน้าพยาบาลแล้ว — รอผู้อำนวยการรับรอง</strong></div>`
+    );
+
+    const j = (arr) => arr.filter(Boolean).join(', ') || '-';
+    let eventsList = [];
+    if (Number(r.StatER_EMS) >= 1 && r.EMS_Detail) eventsList.push(`<li><strong>ER (EMS):</strong> ${escapeHtml(r.EMS_Detail)}</li>`);
+    if (Number(r.StatER_Dead) >= 1 && r.ER_Dead_Detail) eventsList.push(`<li><strong>ER (Dead):</strong> ${escapeHtml(r.ER_Dead_Detail)}</li>`);
+    if (Number(r.StatER_Autopsy) >= 1 && r.Autopsy_Detail) eventsList.push(`<li><strong>ER (ชันสูตร):</strong> ${escapeHtml(r.Autopsy_Detail)}</li>`);
+    if (Number(r.StatLR_Dead) >= 1 && r.LR_Dead_Detail) eventsList.push(`<li><strong>LR (Dead):</strong> ${escapeHtml(r.LR_Dead_Detail)}</li>`);
+    if (Number(r.StatLR_Refuse) >= 1 && r.LR_Refuse_Detail) eventsList.push(`<li><strong>LR (ปฏิเสธการรักษา):</strong> ${escapeHtml(r.LR_Refuse_Detail)}</li>`);
+    if (Number(r.StatIPD2_Dead) >= 1 && r.IPD2_Dead_Detail) eventsList.push(`<li><strong>IPD หญิง (Dead):</strong> ${escapeHtml(r.IPD2_Dead_Detail)}</li>`);
+    if (Number(r.StatIPD2_Refuse) >= 1 && r.IPD2_Refuse_Detail) eventsList.push(`<li><strong>IPD หญิง (ปฏิเสธการรักษา):</strong> ${escapeHtml(r.IPD2_Refuse_Detail)}</li>`);
+    if (Number(r.StatIPD3_Dead) >= 1 && r.IPD3_Dead_Detail) eventsList.push(`<li><strong>IPD ชาย (Dead):</strong> ${escapeHtml(r.IPD3_Dead_Detail)}</li>`);
+    if (Number(r.StatIPD3_Refuse) >= 1 && r.IPD3_Refuse_Detail) eventsList.push(`<li><strong>IPD ชาย (ปฏิเสธการรักษา):</strong> ${escapeHtml(r.IPD3_Refuse_Detail)}</li>`);
+    const eventsHtml = eventsList.length > 0 ? `<ul class="mb-0 ps-3">${eventsList.join('')}</ul>` : '<span class="text-muted">ไม่มีเหตุการณ์สำคัญ</span>';
+
+    $('#directorReportReadonlyBody').html(`
+      <div class="approve-readonly-grid">
+        <div class="approve-info-card">
+          <h6><i class="fas fa-user-clock me-1"></i> 1. ข้อมูลทั่วไป</h6>
+          <div><strong>วันที่/เวร:</strong> ${formatDateDisplay(r.ReportDate)} (เวร${escapeHtml(r.Shift || '-')})</div>
+          <div><strong>เวลาปฏิบัติงาน:</strong> ${escapeHtml(r.ShiftTimeDisplay || `${r.StartTime || '-'} - ${r.EndTime || '-'}`)}</div>
+          <div><strong>ผู้ตรวจการ:</strong> ${escapeHtml(r.SupervisorName || '-')} (${escapeHtml(r.Position || '-')})</div>
+          <div><strong>แพทย์เวร ER:</strong> ${escapeHtml(r.DoctorER || '-')}</div>
+          <div><strong>แพทย์เวร Ward:</strong> ${escapeHtml(r.DoctorWard || '-')}</div>
+        </div>
+
+        <div class="approve-info-card">
+          <h6><i class="fas fa-clipboard-check me-1 text-success"></i> ผลการตรวจรับจากหัวหน้าพยาบาล</h6>
+          <div><strong>สถานะ:</strong> <span class="text-success fw-bold">APPROVED</span></div>
+          <div><strong>วันที่ตรวจรับ:</strong> ${r.ApproveDate ? formatDateDisplay(r.ApproveDate) : '-'}</div>
+          <div><strong>ความเห็นหัวหน้าพยาบาล:</strong> ${escapeHtml(r.HeadNurse_Comment || '-')}</div>
+          ${r.HeadNurseSig ? `<img src="${r.HeadNurseSig}" style="max-height:48px; margin-top:6px; border:1px dashed #cbd5e1; border-radius:6px; padding:2px; background:#fff;">` : ''}
+        </div>
+
+        <div class="approve-info-card" style="grid-column: 1 / -1;">
+          <h6><i class="fas fa-chart-line me-1"></i> สถิติผู้ป่วยรายแผนก</h6>
+          <div class="mb-1"><strong>ER:</strong> รวม ${r.StatER_Total||0} | Refer ${r.StatER_Refer||0} | EMS ${r.StatER_EMS||0} | Dead ${r.StatER_Dead||0} | ชันสูตร ${r.StatER_Autopsy||0}</div>
+          <div class="mb-1"><strong>LR:</strong> ยกมา ${r.StatLR_Carry||0} | รับใหม่ ${r.StatLR_New||0} | คงเหลือ ${r.StatLR_Remain||0} | คลอด ${r.StatLR_Birth||0}</div>
+          <div class="mb-1"><strong>IPD หญิง:</strong> คงเหลือ ${r.StatIPD2_Remain||0} | รับใหม่ ${r.StatIPD2_New||0} | Refer ${r.StatIPD2_Refer||0} | Dead ${r.StatIPD2_Dead||0}</div>
+          <div><strong>IPD ชาย:</strong> คงเหลือ ${r.StatIPD3_Remain||0} | รับใหม่ ${r.StatIPD3_New||0} | Refer ${r.StatIPD3_Refer||0} | Dead ${r.StatIPD3_Dead||0}</div>
+        </div>
+
+        <div class="approve-info-card" style="grid-column: 1 / -1;">
+          <h6><i class="fas fa-bell me-1 text-danger"></i> เหตุการณ์สำคัญ</h6>
+          ${eventsHtml}
+        </div>
+      </div>
+    `);
+
+    $('#director_comment_input').val(r.Director_Comment || '');
+    const todayIso = new Date().toISOString().slice(0, 10);
+    $('#director_date_input').val(r.DirectorApproveDate || todayIso);
+
+    new bootstrap.Modal(document.getElementById('directorModal')).show();
+  };
+
+  window.saveDirectorReport = function() {
+    const id = $('#director_rec_id').val();
+    if (!id) return;
+    const comment = $('#director_comment_input').val().trim();
+    const approveDate = $('#director_date_input').val();
+    if (!approveDate) {
+      Swal.fire('แจ้งเตือน', 'กรุณาลงวันที่รับรองรายงาน', 'warning');
+      return;
+    }
+
+    // ดึงลายเซ็นผู้อำนวยการจากหน้าตั้งค่ามาประทับเมื่อ CERTIFIED
+    let dirSig = '';
+    if (window.dropdownData && window.dropdownData['director'] && Object.values(window.dropdownData['director']).length > 0) {
+      const dirStr = Object.values(window.dropdownData['director'])[0];
+      const parts = dirStr.split('|');
+      if (parts.length === 3 && parts[2].startsWith('data:image')) dirSig = parts[2];
+      else if (parts.length >= 4) dirSig = parts[3] || '';
+    }
+
+    const updatedFields = {
+      DirectorStatus: 'CERTIFIED',
+      Director_Comment: comment,
+      DirectorApproveDate: approveDate,
+      DirectorSig: dirSig,
+      DirectorApprovedAt: new Date().toISOString()
+    };
+
+    const targetRec = window.allData.find(x => x.id === id);
+    if (targetRec) {
+      Object.assign(targetRec, updatedFields);
+    }
+
+    const modalEl = document.getElementById('directorModal');
+    const inst = bootstrap.Modal.getInstance(modalEl);
+    if (inst) inst.hide();
+
+    renderDirectorList();
+    window.playFx('success');
+
+    updateDoc(doc(db, 'reports', id), updatedFields).catch(err => {
+      console.error('Director certify error:', err);
+      Swal.fire('แจ้งเตือน', 'บันทึกขึ้นคลาวด์ไม่สำเร็จ: ' + err.message, 'error');
+    });
+
+    Swal.fire({
+      title: 'ผู้อำนวยการบันทึกรับรองสำเร็จ',
+      text: 'บันทึกลายเซ็นผู้อำนวยการเรียบร้อยแล้ว รายงานฉบับนี้สมบูรณ์',
       icon: 'success',
       confirmButtonText: 'OK (ดูตัวอย่าง PNG)'
     }).then(() => {
