@@ -4899,7 +4899,7 @@
       if(r.StatLR_Refuse >= 1) $('#box_LR_Refuse_Detail').show(); else $('#box_LR_Refuse_Detail').hide();
       if(r.StatIPD2_Dead >= 1) $('#box_IPD2_Dead_Detail').show(); else $('#box_IPD2_Dead_Detail').hide();
       if(r.StatIPD2_Refuse >= 1) $('#box_IPD2_Refuse_Detail').show(); else $('#box_IPD2_Refuse_Detail').hide();
-      if(r.StatIPD3_Dead >= 1) $('#box_IPD3_Dead_Detail').show(); else $('#box_IPD3_Refuse_Detail').hide();
+      if(r.StatIPD3_Dead >= 1) $('#box_IPD3_Dead_Detail').show(); else $('#box_IPD3_Dead_Detail').hide();
       if(r.StatIPD3_Refuse >= 1) $('#box_IPD3_Refuse_Detail').show(); else $('#box_IPD3_Refuse_Detail').hide();
 
       $('#referCasesList').empty();
@@ -5405,7 +5405,7 @@
     new bootstrap.Modal(document.getElementById('approveModal')).show();
   };
 
-  window.saveApproveReport = async function() {
+  window.saveApproveReport = function() {
     const id = $('#approve_rec_id').val();
     if (!id) return;
     const comment = $('#approve_comment_input').val().trim();
@@ -5424,22 +5424,44 @@
       else if (parts.length >= 4) headSig = parts[3] || '';
     }
 
-    try {
-      await updateDoc(doc(db, 'reports', id), {
-        ApprovalStatus: 'APPROVED',
-        HeadNurse_Comment: comment,
-        ApproveDate: approveDate,
-        HeadNurseSig: headSig,
-        ApprovedAt: new Date().toISOString()
-      });
-      const modalEl = document.getElementById('approveModal');
-      const inst = bootstrap.Modal.getInstance(modalEl);
-      if (inst) inst.hide();
-      window.playFx('success');
-      Swal.fire('สำเร็จ', 'หัวหน้างานพยาบาล ได้ทำการตรวจรับรายงานและแสดงข้อคิดเห็นแล้ว', 'success');
-    } catch (err) {
-      Swal.fire('ผิดพลาด', err.message, 'error');
+    const updatedFields = {
+      ApprovalStatus: 'APPROVED',
+      HeadNurse_Comment: comment,
+      ApproveDate: approveDate,
+      HeadNurseSig: headSig,
+      ApprovedAt: new Date().toISOString()
+    };
+
+    // อัปเดตข้อมูลในเครื่องทันที (Optimistic UI) เพื่อให้ pop-up เด้งทันทีบนมือถือ
+    const targetRec = window.allData.find(x => x.id === id);
+    if (targetRec) {
+      Object.assign(targetRec, updatedFields);
     }
+
+    const modalEl = document.getElementById('approveModal');
+    const inst = bootstrap.Modal.getInstance(modalEl);
+    if (inst) inst.hide();
+
+    renderApproveList();
+    window.playFx('success');
+
+    // บันทึกขึ้น Firebase เบื้องหลัง (ไม่บล็อกการขึ้น pop-up)
+    updateDoc(doc(db, 'reports', id), updatedFields).catch(err => {
+      console.error('Approve update error:', err);
+      Swal.fire('แจ้งเตือน', 'บันทึกขึ้นคลาวด์ไม่สำเร็จ: ' + err.message, 'error');
+    });
+
+    // แสดง pop-up ทันที เมื่อกด OK ให้เปิดตัวอย่าง PNG ฉบับที่ตรวจรับแล้วทันที
+    Swal.fire({
+      title: 'สำเร็จ',
+      text: 'หัวหน้างานพยาบาล ได้ทำการตรวจรับรายงานและแสดงข้อคิดเห็นแล้ว',
+      icon: 'success',
+      confirmButtonText: 'OK (ดูตัวอย่าง PNG)'
+    }).then(() => {
+      if (typeof window.downloadFromTable === 'function') {
+        window.downloadFromTable(id, 'png');
+      }
+    });
   };
 
 
@@ -5561,12 +5583,12 @@
             <select class="form-select form-select-sm ref-driver">${getReferDropdownOptions('drivers', data.driver)}</select>
           </div>
           <div class="col-6 col-md-4">
-            <label class="form-label small mb-1">เวลาออก</label>
-            <input type="time" class="form-control form-control-sm ref-out" value="${escapeHtml(data.outTime || '')}" onchange="updateReferCaseEta(this)">
+            <label class="form-label small mb-1">เวลาออก (ชม:นาที)</label>
+            <input type="time" class="form-control form-control-sm ref-out" step="60" lang="th-TH" placeholder="HH:MM" value="${escapeHtml(data.outTime || '')}" oninput="updateReferCaseEta(this)" onchange="updateReferCaseEta(this)">
           </div>
           <div class="col-6 col-md-4">
-            <label class="form-label small mb-1">เวลากลับฐาน (ถ้ามี)</label>
-            <input type="time" class="form-control form-control-sm ref-back" value="${escapeHtml(data.backTime || '')}" onchange="updateReferCaseEta(this)">
+            <label class="form-label small mb-1">เวลากลับฐาน (ชม:นาที)</label>
+            <input type="time" class="form-control form-control-sm ref-back" step="60" lang="th-TH" placeholder="HH:MM" value="${escapeHtml(data.backTime || '')}" oninput="updateReferCaseEta(this)" onchange="updateReferCaseEta(this)">
           </div>
           <div class="col-12 col-md-4 d-flex align-items-end">
             <div class="small fw-semibold text-success ref-eta-display w-100 py-1 px-2 rounded-3 bg-light border">${etaInit ? 'คาดกลับฐาน: ' + etaInit + ' น.' : (data.dest === 'อื่นๆ' ? 'ไม่คำนวณ' : 'คาดกลับฐาน: -')}</div>
