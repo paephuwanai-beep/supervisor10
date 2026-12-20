@@ -4276,15 +4276,37 @@
         $('#c_dir_pos1').text(r.DirectorPos1 || r.DirectorPos || 'ผู้อำนวยการโรงพยาบาล');
         $('#c_dir_pos2').text(r.DirectorPos2 || '').toggle(!!r.DirectorPos2);
         
+        // ดึงลายเซ็นหัวหน้าพยาบาล (ถ้าในรายงานไม่มี ให้ดึงจากหน้าตั้งค่ามาแสดงอัตโนมัติเมื่อ APPROVED)
+        let headSigToUse = r.HeadNurseSig || '';
+        if (!headSigToUse && r.ApprovalStatus === 'APPROVED' && window.dropdownData && window.dropdownData['head']) {
+            const headValues = Object.values(window.dropdownData['head']);
+            if (headValues.length > 0) {
+                const parts = String(headValues[0]).split('|');
+                if (parts.length === 3 && parts[2].startsWith('data:image')) headSigToUse = parts[2];
+                else if (parts.length >= 4) headSigToUse = parts[3] || '';
+            }
+        }
+
+        // ดึงลายเซ็นผู้อำนวยการ (fallback จากหน้าตั้งค่าหากในรายงานว่าง)
+        let dirSigToUse = r.DirectorSig || '';
+        if (!dirSigToUse && window.dropdownData && window.dropdownData['director']) {
+            const dirValues = Object.values(window.dropdownData['director']);
+            if (dirValues.length > 0) {
+                const parts = String(dirValues[0]).split('|');
+                if (parts.length === 3 && parts[2].startsWith('data:image')) dirSigToUse = parts[2];
+                else if (parts.length >= 4) dirSigToUse = parts[3] || '';
+            }
+        }
+
         if (r.signatureBase64) { $('#c_sig_img').attr('src', r.signatureBase64).show(); } else { $('#c_sig_img').hide(); }
-        if (r.ApprovalStatus === 'APPROVED' && r.HeadNurseSig) {
-            $('#c_head_sig_img').attr('src', r.HeadNurseSig).show();
+        if (r.ApprovalStatus === 'APPROVED' && headSigToUse) {
+            $('#c_head_sig_img').attr('src', headSigToUse).show();
             $('#c_head_approve_date').text(r.ApproveDate ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
         } else {
             $('#c_head_sig_img').hide();
-            $('#c_head_approve_date').text('');
+            $('#c_head_approve_date').text(r.ApproveDate && r.ApprovalStatus === 'APPROVED' ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
         }
-        if (r.DirectorSig) { $('#c_dir_sig_img').attr('src', r.DirectorSig).show(); } else { $('#c_dir_sig_img').hide(); }
+        if (dirSigToUse) { $('#c_dir_sig_img').attr('src', dirSigToUse).show(); } else { $('#c_dir_sig_img').hide(); }
 
         const ipdRemainTotal = (Number(r.StatIPD2_Remain) || 0) + (Number(r.StatIPD3_Remain) || 0);
         $('#ig_date_badge').text(formattedDate);
@@ -4349,14 +4371,14 @@
         $('#ig_dir_pos2').text(r.DirectorPos2 || '');
 
         if (r.signatureBase64) { $('#ig_sig_img').attr('src', r.signatureBase64).show(); } else { $('#ig_sig_img').hide(); }
-        if (r.ApprovalStatus === 'APPROVED' && r.HeadNurseSig) {
-            $('#ig_head_sig_img').attr('src', r.HeadNurseSig).show();
+        if (r.ApprovalStatus === 'APPROVED' && headSigToUse) {
+            $('#ig_head_sig_img').attr('src', headSigToUse).show();
             $('#ig_head_approve_date').text(r.ApproveDate ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
         } else {
             $('#ig_head_sig_img').hide();
-            $('#ig_head_approve_date').text('');
+            $('#ig_head_approve_date').text(r.ApproveDate && r.ApprovalStatus === 'APPROVED' ? `ลงวันที่ ${formatDateDisplay(r.ApproveDate)}` : '');
         }
-        if (r.DirectorSig) { $('#ig_dir_sig_img').attr('src', r.DirectorSig).show(); } else { $('#ig_dir_sig_img').hide(); }
+        if (dirSigToUse) { $('#ig_dir_sig_img').attr('src', dirSigToUse).show(); } else { $('#ig_dir_sig_img').hide(); }
 
         // สร้าง QR Code ลิงก์ตรงไปยังไฟล์ PDF ของรายงานนี้
         const qrContainer = document.getElementById('ig_pdf_qr');
@@ -4376,6 +4398,23 @@
         }
   }
 
+  async function waitForImagesLoaded(container) {
+      const imgs = Array.from(container.querySelectorAll('img')).filter(img => {
+          const src = img.getAttribute('src') || '';
+          return src.length > 0 && img.style.display !== 'none';
+      });
+      await Promise.all(imgs.map(img => {
+          if (img.complete && img.naturalWidth > 0) {
+              return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+          }
+          return new Promise(resolve => {
+              img.addEventListener('load', () => resolve(), { once: true });
+              img.addEventListener('error', () => resolve(), { once: true });
+              setTimeout(resolve, 1500);
+          });
+      }));
+  }
+
   async function renderInfographicPngDataUrl() {
       const igArea = document.getElementById('infographicCaptureArea');
       const origStyle = igArea.getAttribute('style') || '';
@@ -4386,7 +4425,8 @@
       if (document.fonts && document.fonts.ready) {
           try { await document.fonts.ready; } catch(e) {}
       }
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await waitForImagesLoaded(igArea);
+      await new Promise(resolve => setTimeout(resolve, 250));
       const targetScale = window.innerWidth < 768 ? 1.5 : 2;
       const canvasRender = await html2canvas(igArea, {
           scale: targetScale,
