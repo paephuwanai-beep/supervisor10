@@ -4453,7 +4453,7 @@
     const sorted = getSortedReports(window.allData);
 
     if (sorted.length === 0) {
-      tbody.append('<tr><td colspan="4" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>');
+      // Do not insert a colspan row into tbody; let DataTables render emptyTable cleanly
     } else {
       sorted.forEach(function(r) {
         var shiftTxt = r.Shift ? ` <span class="badge bg-info text-dark ms-1">เวร${r.Shift}</span>` : '';
@@ -4465,7 +4465,7 @@
         tbody.append(`<tr><td class="text-nowrap">${formatDateDisplay(r.ReportDate)}${shiftTxt}</td><td>${r.SupervisorName || '-'}</td><td class="text-center text-nowrap">${imgBtn}</td><td class="text-end text-nowrap"><button class="btn btn-sm btn-warning me-1 mb-1 rounded-circle" onclick="editRecord('${r.id}')"><i class="fas fa-pen"></i></button><button class="btn btn-sm btn-light text-danger mb-1 rounded-circle" onclick="deleteRecord('${r.id}')"><i class="fas fa-trash"></i></button></td></tr>`);
       });
     }
-    $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:" } });
+    $('#dataTable').DataTable({ "order": [], "responsive": true, "language": { "search": "ค้นหา:", "emptyTable": "ไม่พบข้อมูลรายงานเวร" } });
     renderMobileHistoryCards();
   };
 
@@ -5296,34 +5296,104 @@
     }
     const probText = probs.length > 0 ? probs.join('<br>') : 'ไม่พบปัญหา';
 
+    // เหตุการณ์สำคัญครบทุกแผนก
+    let eventsList = [];
+    if (Number(r.StatER_EMS) >= 1 && r.EMS_Detail) eventsList.push(`<li><strong>ER (EMS):</strong> ${escapeHtml(r.EMS_Detail)}</li>`);
+    if (Number(r.StatER_Dead) >= 1 && r.ER_Dead_Detail) eventsList.push(`<li><strong>ER (Dead):</strong> ${escapeHtml(r.ER_Dead_Detail)}</li>`);
+    if (Number(r.StatER_Autopsy) >= 1 && r.Autopsy_Detail) eventsList.push(`<li><strong>ER (ชันสูตร):</strong> ${escapeHtml(r.Autopsy_Detail)}</li>`);
+    if (Number(r.StatLR_Dead) >= 1 && r.LR_Dead_Detail) eventsList.push(`<li><strong>LR (Dead):</strong> ${escapeHtml(r.LR_Dead_Detail)}</li>`);
+    if (Number(r.StatLR_Refuse) >= 1 && r.LR_Refuse_Detail) eventsList.push(`<li><strong>LR (ปฏิเสธการรักษา):</strong> ${escapeHtml(r.LR_Refuse_Detail)}</li>`);
+    if (Number(r.StatIPD2_Dead) >= 1 && r.IPD2_Dead_Detail) eventsList.push(`<li><strong>IPD หญิง (Dead):</strong> ${escapeHtml(r.IPD2_Dead_Detail)}</li>`);
+    if (Number(r.StatIPD2_Refuse) >= 1 && r.IPD2_Refuse_Detail) eventsList.push(`<li><strong>IPD หญิง (ปฏิเสธการรักษา):</strong> ${escapeHtml(r.IPD2_Refuse_Detail)}</li>`);
+    if (Number(r.StatIPD3_Dead) >= 1 && r.IPD3_Dead_Detail) eventsList.push(`<li><strong>IPD ชาย (Dead):</strong> ${escapeHtml(r.IPD3_Dead_Detail)}</li>`);
+    if (Number(r.StatIPD3_Refuse) >= 1 && r.IPD3_Refuse_Detail) eventsList.push(`<li><strong>IPD ชาย (ปฏิเสธการรักษา):</strong> ${escapeHtml(r.IPD3_Refuse_Detail)}</li>`);
+    const eventsHtml = eventsList.length > 0 ? `<ul class="mb-0 ps-3">${eventsList.join('')}</ul>` : '<span class="text-muted">ไม่มีเหตุการณ์สำคัญ</span>';
+
+    // รายละเอียดการส่งต่อ (Refer)
+    let refCasesHtml = '';
+    if (Array.isArray(r.ReferCases) && r.ReferCases.length > 0) {
+      refCasesHtml = r.ReferCases.map((rc, idx) => {
+        const staffStr = [rc.nurse1, rc.nurse2, rc.driver ? `พขร. ${rc.driver}` : ''].filter(Boolean).join(', ') || '-';
+        const timeStr = `ออก ${rc.outTime || '-'} น. / ${rc.backTime ? `กลับฐาน ${rc.backTime} น.` : (rc.etaTime ? `คาดกลับฐาน ${rc.etaTime} น.` : 'ยังไม่ระบุเวลากลับ')}`;
+        return `<div class="border rounded-3 p-2 mb-2 bg-white">
+          <div class="fw-bold text-primary">เคสที่ ${idx + 1} ${rc.dept ? `[${escapeHtml(rc.dept)}]` : ''} &rarr; ${escapeHtml(rc.dest || '-')}</div>
+          <div><strong>ผู้ป่วย:</strong> ${escapeHtml(rc.patient || '-')}</div>
+          <div><strong>จนท.นำส่ง:</strong> ${escapeHtml(staffStr)}</div>
+          <div><strong>เวลา:</strong> ${escapeHtml(timeStr)}</div>
+        </div>`;
+      }).join('');
+    } else {
+      let legacyRefs = [];
+      [r.Ref1, r.Ref2, r.Ref3, r.Ref4, r.Ref5, r.Ref6].forEach((rx, i) => { if (rx) legacyRefs.push(`<div><strong>รอบ ${i+1}:</strong> ${escapeHtml(rx)}</div>`); });
+      refCasesHtml = legacyRefs.length > 0 ? legacyRefs.join('') : '<span class="text-muted">ไม่มีรายการส่งต่อในเวรนี้</span>';
+    }
+
+    // ปัญหาที่พบทั้ง 9 ข้อ
+    const probNames = ["", "ขาดคน/ลาป่วย", "การแต่งกาย", "เล่นเกม/ใช้คอมฯ", "ต่อเวรเกิน", "พฤติกรรมบริการ", "Incident/ความเสี่ยง", "อุปกรณ์ไม่พร้อม", "การสื่อสาร", "อื่นๆ (รปภ/สวน)"];
+    let probItemsHtml = '';
+    let foundProbCount = 0;
+    for (let i = 1; i <= 9; i++) {
+      if (r['Prob' + i] === 'พบ') {
+        foundProbCount++;
+        probItemsHtml += `<li class="text-danger"><strong>ข้อ ${i} (${probNames[i]}):</strong> พบ ${r['Prob'+i+'_Detail'] ? `— ${escapeHtml(r['Prob'+i+'_Detail'])}` : ''}</li>`;
+      }
+    }
+    const probFullHtml = foundProbCount > 0 ? `<ul class="mb-1 ps-3">${probItemsHtml}</ul>` : '<div class="text-success fw-semibold"><i class="fas fa-check-circle me-1"></i> ไม่พบปัญหาทั้ง 9 ประเด็น</div>';
+
     $('#approveReportReadonlyBody').html(`
       <div class="approve-readonly-grid">
         <div class="approve-info-card">
-          <h6><i class="fas fa-user-nurse me-1"></i> 1. ข้อมูลทั่วไป</h6>
+          <h6><i class="fas fa-user-clock me-1"></i> 1. ข้อมูลทั่วไป</h6>
           <div><strong>วันที่/เวร:</strong> ${formatDateDisplay(r.ReportDate)} (เวร${escapeHtml(r.Shift || '-')})</div>
-          <div><strong>เวลา:</strong> ${escapeHtml(r.ShiftTimeDisplay || '-')}</div>
+          <div><strong>เวลาปฏิบัติงาน:</strong> ${escapeHtml(r.ShiftTimeDisplay || `${r.StartTime || '-'} - ${r.EndTime || '-'}`)}</div>
           <div><strong>ผู้ตรวจการ:</strong> ${escapeHtml(r.SupervisorName || '-')} (${escapeHtml(r.Position || '-')})</div>
-          <div><strong>แพทย์ ER / Ward:</strong> ${escapeHtml(r.DoctorER || '-')} / ${escapeHtml(r.DoctorWard || '-')}</div>
+          <div><strong>แพทย์เวร ER:</strong> ${escapeHtml(r.DoctorER || '-')}</div>
+          <div><strong>แพทย์เวร Ward:</strong> ${escapeHtml(r.DoctorWard || '-')}</div>
         </div>
+
         <div class="approve-info-card">
-          <h6><i class="fas fa-users me-1"></i> 2. อัตรากำลัง</h6>
-          <div><strong>ER:</strong> ${escapeHtml(j([r.NurseER1,r.NurseER2,r.NurseER3,r.NurseER4]))} | EMT: ${escapeHtml(r.EMT || '-')}</div>
+          <h6><i class="fas fa-users me-1"></i> 2. อัตรากำลังผู้ปฏิบัติงาน</h6>
+          <div><strong>ER:</strong> ${escapeHtml(j([r.NurseER1,r.NurseER2,r.NurseER3,r.NurseER4]))}</div>
+          <div class="small text-muted mb-1">EMT: ${escapeHtml(r.EMT || '-')} | NA: ${escapeHtml(r.HelperER || '-')}</div>
           <div><strong>LR:</strong> ${escapeHtml(j([r.NurseLR1,r.NurseLR2]))} | NA: ${escapeHtml(r.HelperLR || '-')}</div>
-          <div><strong>IPD หญิง:</strong> ${escapeHtml(j([r.NurseIPD2_1,r.NurseIPD2_2,r.NurseIPD2_3]))}</div>
-          <div><strong>IPD ชาย:</strong> ${escapeHtml(j([r.NurseIPD3_1,r.NurseIPD3_2,r.NurseIPD3_3]))}</div>
+          <div><strong>IPD หญิง (IPD2):</strong> ${escapeHtml(j([r.NurseIPD2_1,r.NurseIPD2_2,r.NurseIPD2_3]))} | NA: ${escapeHtml(r.HelperIPD2 || '-')}</div>
+          <div><strong>IPD ชาย (IPD3):</strong> ${escapeHtml(j([r.NurseIPD3_1,r.NurseIPD3_2,r.NurseIPD3_3]))} | NA: ${escapeHtml(r.HelperIPD3 || '-')}</div>
+          <div><strong>สนับสนุน:</strong> ห้องบัตร ${escapeHtml(j([r.CardStaff1,r.CardStaff2]))} | เปล ${escapeHtml(j([r.Porter1,r.Porter2]))}</div>
         </div>
-        <div class="approve-info-card">
-          <h6><i class="fas fa-chart-line me-1"></i> 3. สถิติผู้ป่วย &amp; Refer</h6>
-          <div><strong>ER:</strong> รวม ${r.StatER_Total||0} | Refer ${r.StatER_Refer||0} | EMS ${r.StatER_EMS||0} | Dead ${r.StatER_Dead||0}</div>
-          <div><strong>LR คงเหลือ:</strong> ${r.StatLR_Remain||0} | <strong>IPD2 คงเหลือ:</strong> ${r.StatIPD2_Remain||0} | <strong>IPD3 คงเหลือ:</strong> ${r.StatIPD3_Remain||0}</div>
-          <div><strong>Refer รวม:</strong> ${r.Refer_Total||0} ราย (ชย:${r.Ref_CP||0}, ภข:${r.Ref_PK||0}, ชพ:${r.Ref_CP2||0}, ขก:${r.Ref_KK||0}, อื่นๆ:${r.Ref_Other||0})</div>
+
+        <div class="approve-info-card" style="grid-column: 1 / -1;">
+          <h6><i class="fas fa-chart-line me-1"></i> 3. สถิติผู้ป่วยรายแผนก (ครบทุกช่อง)</h6>
+          <div class="mb-1"><strong>ER:</strong> รวม ${r.StatER_Total||0} | Refer ${r.StatER_Refer||0} | EMS ${r.StatER_EMS||0} | Dead ${r.StatER_Dead||0} | ชันสูตร ${r.StatER_Autopsy||0}</div>
+          <div class="mb-1"><strong>LR:</strong> ยกมา ${r.StatLR_Carry||0} | รับใหม่ ${r.StatLR_New||0} | ย้ายไป ${r.StatLR_Move||0} | Refer ${r.StatLR_Refer||0} | D/C ${r.StatLR_DC||0} | ปฏิเสธ ${r.StatLR_Refuse||0} | คลอด ${r.StatLR_Birth||0} | Dead ${r.StatLR_Dead||0} | <strong>คงเหลือ ${r.StatLR_Remain||0}</strong></div>
+          <div class="mb-1"><strong>IPD หญิง (IPD2):</strong> ยกมา ${r.StatIPD2_Carry||0} | รับใหม่ ${r.StatIPD2_New||0} | รับย้าย ${r.StatIPD2_RecMove||0} | ย้ายไป ${r.StatIPD2_Move||0} | Refer ${r.StatIPD2_Refer||0} | D/C ${r.StatIPD2_DC||0} | ปฏิเสธ ${r.StatIPD2_Refuse||0} | Dead ${r.StatIPD2_Dead||0} | <strong>คงเหลือ ${r.StatIPD2_Remain||0}</strong> | HW ${r.StatIPD2_HW||0}</div>
+          <div><strong>IPD ชาย (IPD3):</strong> ยกมา ${r.StatIPD3_Carry||0} | รับใหม่ ${r.StatIPD3_New||0} | รับย้าย ${r.StatIPD3_RecMove||0} | ย้ายไป ${r.StatIPD3_Move||0} | Refer ${r.StatIPD3_Refer||0} | D/C ${r.StatIPD3_DC||0} | ปฏิเสธ ${r.StatIPD3_Refuse||0} | Dead ${r.StatIPD3_Dead||0} | <strong>คงเหลือ ${r.StatIPD3_Remain||0}</strong> | HW ${r.StatIPD3_HW||0}</div>
         </div>
+
         <div class="approve-info-card">
-          <h6><i class="fas fa-exclamation-triangle me-1"></i> 4. ปัญหาที่พบ &amp; ความปลอดภัย</h6>
-          <div>${probText}</div>
-          ${r.Problem_Detail ? `<div class="mt-1"><strong>รายละเอียดเพิ่มเติม:</strong> ${escapeHtml(r.Problem_Detail)}</div>` : ''}
-          <div class="mt-1"><strong>ประตู/ความปลอดภัย:</strong> ${escapeHtml(r.Security || '-')}</div>
-          <div><strong>อื่นๆ:</strong> ${escapeHtml(r.Other_Detail || '-')}</div>
+          <h6><i class="fas fa-bell me-1 text-danger"></i> 4. เหตุการณ์สำคัญ (EMS / Dead / ปฏิเสธ / ชันสูตร)</h6>
+          ${eventsHtml}
+        </div>
+
+        <div class="approve-info-card">
+          <h6><i class="fas fa-ambulance me-1 text-primary"></i> 5. การส่งต่อผู้ป่วย (Refer)</h6>
+          <div class="mb-2"><strong>รวมทั้งหมด:</strong> ${r.Refer_Total||0} ราย (ชัยภูมิ: ${r.Ref_CP||0}, ภูเขียวฯ: ${r.Ref_PK||0}, ชุมแพ: ${r.Ref_CP2||0}, ขอนแก่น: ${r.Ref_KK||0}, อื่นๆ: ${r.Ref_Other||0}${r.Ref_OtherName ? ` [${escapeHtml(r.Ref_OtherName)}]` : ''})</div>
+          ${refCasesHtml}
+        </div>
+
+        <div class="approve-info-card">
+          <h6><i class="fas fa-exclamation-triangle me-1 text-warning"></i> 6. ปัญหาที่พบ (ทั้ง 9 ประเด็น)</h6>
+          ${probFullHtml}
+          ${r.Problem_Detail ? `<div class="mt-2 pt-2 border-top"><strong>รายละเอียดปัญหา/การแก้ไขเพิ่มเติม:</strong> ${escapeHtml(r.Problem_Detail)}</div>` : ''}
+        </div>
+
+        <div class="approve-info-card">
+          <h6><i class="fas fa-shield-alt me-1"></i> 7. ความปลอดภัยและอื่นๆ</h6>
+          <div class="mb-1"><strong>ระบบล็อคประตู/ความปลอดภัย:</strong> ${escapeHtml(r.Security || '-')}</div>
+          <div class="mb-2"><strong>รายละเอียดอื่นๆ:</strong> ${escapeHtml(r.Other_Detail || '-')}</div>
+          <div class="pt-2 border-top">
+            <strong>ลายเซ็นผู้ตรวจการเวร:</strong><br>
+            ${r.signatureBase64 ? `<img src="${r.signatureBase64}" style="max-height:60px; margin-top:4px; border:1px dashed #cbd5e1; border-radius:8px; padding:4px; background:#fff;">` : '<span class="text-muted">ไม่มีลายเซ็น</span>'}
+          </div>
         </div>
       </div>
     `);
