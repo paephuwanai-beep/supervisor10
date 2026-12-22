@@ -2068,49 +2068,55 @@
       0% { background-position: 0% center; }
       100% { background-position: 300% center; }
     }
-    .sister-acronym-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+    .sister-credit-ticker {
+      position: relative;
+      height: 22px;
+      overflow: hidden;
+      margin-top: 4px;
       margin-bottom: 4px;
-    }
-    .sister-word-pill {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #334155;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(59, 45, 113, 0.14);
-      padding: 2px 8px;
-      border-radius: 50px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      opacity: 0;
-      transform: translateY(6px);
-      animation: sisterPillFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .sister-word-pill b {
+    .sister-credit-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 22px;
+      line-height: 22px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: sisterCreditCycle 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+    .sister-credit-item b {
       color: #3b2d71;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      margin-right: 2px;
-      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      margin-right: 4px;
     }
-    .sister-word-pill:nth-child(1) { animation-delay: 0.05s; }
-    .sister-word-pill:nth-child(2) { animation-delay: 0.14s; }
-    .sister-word-pill:nth-child(3) { animation-delay: 0.23s; }
-    .sister-word-pill:nth-child(4) { animation-delay: 0.32s; }
-    .sister-word-pill:nth-child(5) { animation-delay: 0.41s; }
-    .sister-word-pill:nth-child(6) { animation-delay: 0.50s; }
-    @keyframes sisterPillFadeIn {
-      to { opacity: 1; transform: translateY(0); }
+    .sister-credit-item span.dash {
+      color: #94a3b8;
+      margin-right: 4px;
+      font-weight: 400;
     }
-    .sister-word-pill:hover {
-      background: #ffffff;
-      transform: translateY(-2px);
-      border-color: #6366f1;
-      transition: all 0.2s ease;
+    .sister-credit-item:nth-child(1) { animation-delay: 0s; }
+    .sister-credit-item:nth-child(2) { animation-delay: 3s; }
+    .sister-credit-item:nth-child(3) { animation-delay: 6s; }
+    .sister-credit-item:nth-child(4) { animation-delay: 9s; }
+    .sister-credit-item:nth-child(5) { animation-delay: 12s; }
+    .sister-credit-item:nth-child(6) { animation-delay: 15s; }
+    @keyframes sisterCreditCycle {
+      0% { opacity: 0; transform: translateY(10px); }
+      3% { opacity: 0.92; transform: translateY(0); }
+      14% { opacity: 0.92; transform: translateY(0); }
+      17% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 0; transform: translateY(-10px); }
     }
 
   </style>
@@ -2669,13 +2675,13 @@
               <span class="sister-animated-title" style="font-size:1.65rem; line-height:1.1;">SISTER</span>
               <span class="badge rounded-pill bg-white text-dark border shadow-sm fw-bold" style="font-size:0.72rem;">SUPERVISOR : SUPER-SUPPORTER</span>
             </div>
-            <div class="sister-acronym-bar">
-              <span class="sister-word-pill"><b>S</b>upervisor</span>
-              <span class="sister-word-pill"><b>I</b>nformation</span>
-              <span class="sister-word-pill"><b>S</b>ystem</span>
-              <span class="sister-word-pill"><b>T</b>eam</span>
-              <span class="sister-word-pill"><b>E</b>mpowering</span>
-              <span class="sister-word-pill"><b>R</b>eport</span>
+            <div class="sister-credit-ticker" aria-label="SISTER: Supervisor Information System Team Empowering Report">
+              <span class="sister-credit-item"><b>S</b><span class="dash">–</span>Supervisor</span>
+              <span class="sister-credit-item"><b>I</b><span class="dash">–</span>Information</span>
+              <span class="sister-credit-item"><b>S</b><span class="dash">–</span>System</span>
+              <span class="sister-credit-item"><b>T</b><span class="dash">–</span>Team</span>
+              <span class="sister-credit-item"><b>E</b><span class="dash">–</span>Empowering</span>
+              <span class="sister-credit-item"><b>R</b><span class="dash">–</span>Report</span>
             </div>
             <div class="sf-motto-sub mt-1">
               <span class="sf-motto-pill"><i class="fas fa-sparkles text-warning"></i> พลังสนับสนุนของทุกงาน ของทุกคน</span>
