@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร</title>
+  <title>SISTER • KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร</title>
   
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%230d9488' d='M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C71.2 304 0 375.2 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 375.2 376.8 304 269.7 304H178.3zm72.9-41.2l-22.5 78.8c-1.3 4.6-5.5 7.7-10.2 7.7s-8.9-3.2-10.2-7.7l-22.5-78.8c3.1-1.3 6.4-2.1 9.9-2.6L224 285.3l28.2-24.9c3.5.4 6.8 1.3 9.9 2.6z'/%3E%3C/svg%3E">
 
@@ -2049,6 +2049,70 @@
       padding-bottom: 4px;
     }
 
+
+    /* ============================================================
+       SISTER BRANDING & ANIMATION
+       ============================================================ */
+    .sister-animated-title {
+      font-family: 'Montserrat', 'Google Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #3b2d71, #0d9488, #6366f1, #ec4899, #3b2d71);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: sisterGradientFlow 5s linear infinite;
+      display: inline-block;
+    }
+    @keyframes sisterGradientFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    .sister-acronym-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+    }
+    .sister-word-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(59, 45, 113, 0.14);
+      padding: 2px 8px;
+      border-radius: 50px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      opacity: 0;
+      transform: translateY(6px);
+      animation: sisterPillFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .sister-word-pill b {
+      color: #3b2d71;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      margin-right: 2px;
+      font-size: 0.78rem;
+    }
+    .sister-word-pill:nth-child(1) { animation-delay: 0.05s; }
+    .sister-word-pill:nth-child(2) { animation-delay: 0.14s; }
+    .sister-word-pill:nth-child(3) { animation-delay: 0.23s; }
+    .sister-word-pill:nth-child(4) { animation-delay: 0.32s; }
+    .sister-word-pill:nth-child(5) { animation-delay: 0.41s; }
+    .sister-word-pill:nth-child(6) { animation-delay: 0.50s; }
+    @keyframes sisterPillFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sister-word-pill:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      transition: all 0.2s ease;
+    }
+
   </style>
 </head>
 <body>
@@ -2064,7 +2128,7 @@
   <div class="mobile-wallet-brand" onclick="showSection('dashboard')">
     <div class="mobile-wallet-logo"><i class="fas fa-shield-heart"></i></div>
     <div>
-      <div class="mobile-wallet-title">KSH Supervisor</div>
+      <div class="mobile-wallet-title"><span class="sister-animated-title" style="font-size:1.05rem;">SISTER</span> <span class="text-muted fw-normal" style="font-size:0.75rem;">• KSH</span></div>
       <div class="mobile-wallet-sub" id="mobile_date_badge">โรงพยาบาลคอนสาร</div>
     </div>
   </div>
@@ -2551,7 +2615,7 @@
       </div>
 
     </div>
-    <div class="ig-p-footer-note">KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร จังหวัดชัยภูมิ • Generated One-Page Infographic</div>
+    <div class="ig-p-footer-note">SISTER (Supervisor Information System Team Empowering Report) • KSH SUPERVISOR SYSTEM • โรงพยาบาลคอนสาร จังหวัดชัยภูมิ</div>
   </div>
 </div>
 
@@ -2569,7 +2633,7 @@
     <header class="sf-topbar">
       <div class="sf-brand-group">
         <div class="sf-brand-mark" onclick="showSection('dashboard')">
-          <span>KSH.</span>
+          <span class="sister-animated-title" style="font-size:1.45rem;">SISTER</span>
           <span class="sf-brand-dot"><i class="fas fa-shield-heart"></i></span>
         </div>
         <div class="sf-page-crumb">
@@ -2601,8 +2665,19 @@
         <div class="sf-motto-hero-box">
           <div class="sf-motto-badge-icon"><i class="fas fa-shield-heart"></i></div>
           <div>
-            <div class="sf-motto-title">SUPERVISOR &amp; SUPER-SUPPORTER</div>
-            <div class="sf-motto-sub">
+            <div class="d-flex align-items-center flex-wrap gap-2">
+              <span class="sister-animated-title" style="font-size:1.65rem; line-height:1.1;">SISTER</span>
+              <span class="badge rounded-pill bg-white text-dark border shadow-sm fw-bold" style="font-size:0.72rem;">SUPERVISOR : SUPER-SUPPORTER</span>
+            </div>
+            <div class="sister-acronym-bar">
+              <span class="sister-word-pill"><b>S</b>upervisor</span>
+              <span class="sister-word-pill"><b>I</b>nformation</span>
+              <span class="sister-word-pill"><b>S</b>ystem</span>
+              <span class="sister-word-pill"><b>T</b>eam</span>
+              <span class="sister-word-pill"><b>E</b>mpowering</span>
+              <span class="sister-word-pill"><b>R</b>eport</span>
+            </div>
+            <div class="sf-motto-sub mt-1">
               <span class="sf-motto-pill"><i class="fas fa-sparkles text-warning"></i> พลังสนับสนุนของทุกงาน ของทุกคน</span>
               <span class="small text-muted fw-semibold d-none d-sm-inline">• โรงพยาบาลคอนสาร</span>
             </div>
@@ -5889,12 +5964,40 @@
   };
 
   window.getReferDropdownOptions = function(cat, selectedVal) {
-    const items = (window.dropdownData && window.dropdownData[cat]) ? Object.values(window.dropdownData[cat]) : [];
-    let opts = '<option value="">-- เลือก --</option>';
-    items.forEach(v => {
-      const sel = (v === selectedVal) ? 'selected' : '';
-      opts += `<option value="${escapeHtml(v)}" ${sel}>${escapeHtml(v)}</option>`;
-    });
+    const groups = Array.isArray(cat) ? cat : [cat];
+    const seen = new Set();
+    let opts = '<option value="">-- เลือก / พิมพ์ค้นหา --</option>';
+    const groupLabels = {
+      nurses: 'พยาบาล',
+      emt: 'EMT',
+      helpers: 'ผู้ช่วยเหลือคนไข้ (NA)',
+      porters: 'พนักงานเปล',
+      drivers: 'พนักงานขับรถ (พขร.)'
+    };
+    if (groups.length > 1) {
+      groups.forEach(g => {
+        const items = (window.dropdownData && window.dropdownData[g]) ? Object.values(window.dropdownData[g]) : [];
+        if (items.length === 0) return;
+        opts += `<optgroup label="${groupLabels[g] || g}">`;
+        items.forEach(v => {
+          const val = String(v || '').trim();
+          if (!val || seen.has(val)) return;
+          seen.add(val);
+          const sel = (val === selectedVal) ? 'selected' : '';
+          opts += `<option value="${escapeHtml(val)}" ${sel}>${escapeHtml(val)}</option>`;
+        });
+        opts += '</optgroup>';
+      });
+    } else {
+      const items = (window.dropdownData && window.dropdownData[groups[0]]) ? Object.values(window.dropdownData[groups[0]]) : [];
+      items.forEach(v => {
+        const val = String(v || '').trim();
+        if (!val || seen.has(val)) return;
+        seen.add(val);
+        const sel = (val === selectedVal) ? 'selected' : '';
+        opts += `<option value="${escapeHtml(val)}" ${sel}>${escapeHtml(val)}</option>`;
+      });
+    }
     return opts;
   };
 
@@ -5953,16 +6056,16 @@
             <input type="text" class="form-control form-control-sm ref-dest-other" placeholder="ระบุชื่อโรงพยาบาลปลายทาง..." value="${escapeHtml(destOtherText)}" oninput="recalcReferSummary();">
           </div>
           <div class="col-12 col-md-4">
-            <label class="form-label small mb-1">พยาบาลคนที่ 1</label>
-            <select class="form-select form-select-sm ref-nurse1">${getReferDropdownOptions('nurses', data.nurse1)}</select>
+            <label class="form-label small mb-1">เจ้าหน้าที่ 1</label>
+            <select class="form-select form-select-sm ref-nurse1 ref-select2">${getReferDropdownOptions(['nurses', 'emt', 'helpers', 'porters'], data.nurse1)}</select>
           </div>
           <div class="col-12 col-md-4">
-            <label class="form-label small mb-1">พยาบาลคนที่ 2</label>
-            <select class="form-select form-select-sm ref-nurse2">${getReferDropdownOptions('nurses', data.nurse2)}</select>
+            <label class="form-label small mb-1">เจ้าหน้าที่ 2</label>
+            <select class="form-select form-select-sm ref-nurse2 ref-select2">${getReferDropdownOptions(['nurses', 'emt', 'helpers', 'porters'], data.nurse2)}</select>
           </div>
           <div class="col-12 col-md-4">
-            <label class="form-label small mb-1">พนักงานขับรถ</label>
-            <select class="form-select form-select-sm ref-driver">${getReferDropdownOptions('drivers', data.driver)}</select>
+            <label class="form-label small mb-1">พนักงานขับรถ (พขร.)</label>
+            <select class="form-select form-select-sm ref-driver ref-select2">${getReferDropdownOptions('drivers', data.driver)}</select>
           </div>
           <div class="col-6 col-md-4">
             <label class="form-label small mb-1">เวลาออก (ชม:นาที)</label>
@@ -5978,6 +6081,12 @@
         </div>
       </div>
     `);
+    list.find('.ref-case-card').last().find('.ref-select2').select2({
+      theme: 'bootstrap-5',
+      width: '100%',
+      placeholder: 'เลือก / พิมพ์ค้นหาชื่อ...',
+      allowClear: true
+    });
     $('#referCasesWrapper').slideDown(200);
     updateRefCaseCount();
   };
