@@ -4237,19 +4237,9 @@
   }
 
   function loadSettings() {
-    onSnapshot(doc(db, 'settings', 'dropdowns'), (docSnap) => {
-      if (!docSnap.exists()) {
-          const defaultSettings = {
-              supervisors: { 1: "คุณปิยณัฐ", 2: "คุณภูวนัย", 3: "คุณสุวนันท์", 4: "คุณสุรีย์พร", 5: "คุณพรพิมล", 6: "คุณปราณี" },
-              positions: { 1: "พยาบาลวิชาชีพชำนาญการพิเศษ", 2: "พยาบาลวิชาชีพชำนาญการ", 3: "พยาบาลวิชาชีพปฏิบัติการ" },
-              head: { 1: "หัวหน้ากลุ่มงานการพยาบาล|พยาบาลวิชาชีพชำนาญการพิเศษ||" },
-              director: { 1: "ผู้อำนวยการโรงพยาบาล|นายแพทย์เชี่ยวชาญ||" }
-          };
-          setDoc(doc(db, 'settings', 'dropdowns'), defaultSettings);
-          return; 
-      }
-
-      window.dropdownData = docSnap.data() || {};
+    const CACHE_KEY = 'ksh_sister_settings_backup';
+    const renderSettingsUI = (dataObj) => {
+      window.dropdownData = dataObj || {};
       const categories = ['supervisors', 'positions', 'doctors', 'nurses', 'emt', 'helpers', 'porters', 'cardStaff', 'drivers', 'head', 'director'];
       
       categories.forEach(cat => {
@@ -4260,7 +4250,7 @@
         else {
            Object.keys(items).forEach(key => {
              if (cat === 'head' || cat === 'director') {
-                const parts = items[key].split('|');
+                const parts = String(items[key] || '').split('|');
                 const name = parts[0] || ''; 
                 const pos1 = parts[1] || ''; 
                 let pos2 = '', sig = '';
@@ -4288,6 +4278,33 @@
         }
       });
       $('.select2-input').select2({ theme: 'bootstrap-5', width: '100%', placeholder: 'เลือก...' });
+    };
+
+    // โหลดข้อมูลสำรองจาก localStorage มาแสดงก่อนทันทีระหว่างรอ Firebase
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) renderSettingsUI(JSON.parse(cached));
+    } catch(e) {}
+
+    onSnapshot(doc(db, 'settings', 'dropdowns'), (docSnap) => {
+      if (!docSnap.exists()) {
+          // ป้องกันการเขียนค่าเริ่มต้นทับข้อมูลจริงหากอ่านจาก Cache ชั่วคราว
+          if (docSnap.metadata && docSnap.metadata.fromCache) return;
+          const defaultSettings = {
+              supervisors: { 1: "คุณปิยณัฐ", 2: "คุณภูวนัย", 3: "คุณสุวนันท์", 4: "คุณสุรีย์พร", 5: "คุณพรพิมล", 6: "คุณปราณี" },
+              positions: { 1: "พยาบาลวิชาชีพชำนาญการพิเศษ", 2: "พยาบาลวิชาชีพชำนาญการ", 3: "พยาบาลวิชาชีพปฏิบัติการ" },
+              head: { 1: "หัวหน้ากลุ่มงานการพยาบาล|พยาบาลวิชาชีพชำนาญการพิเศษ||" },
+              director: { 1: "ผู้อำนวยการโรงพยาบาล|นายแพทย์เชี่ยวชาญ||" }
+          };
+          setDoc(doc(db, 'settings', 'dropdowns'), defaultSettings, { merge: true });
+          return; 
+      }
+
+      const data = docSnap.data() || {};
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch(e) {}
+      renderSettingsUI(data);
+    }, (err) => {
+      console.error('Settings sync error:', err);
     });
   }
 
