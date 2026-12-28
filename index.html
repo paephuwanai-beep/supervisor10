@@ -2069,71 +2069,50 @@
       100% { background-position: 300% center; }
     }
     .sister-acronym-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: inline-grid;
+      align-items: center;
+      justify-items: start;
       margin-top: 6px;
       margin-bottom: 4px;
+      min-height: 26px;
     }
     .sister-word-pill {
+      grid-area: 1 / 1;
       display: inline-flex;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: #475569;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(59, 45, 113, 0.14);
-      padding: 2px 8px;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(59, 45, 113, 0.16);
+      padding: 3px 12px;
       border-radius: 50px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      opacity: 0.42;
-      transform: scale(0.97);
-      animation: sisterPillBlink 6s ease-in-out infinite;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(5px);
+      pointer-events: none;
+      animation: sisterPillCycle 10.8s ease-in-out infinite;
     }
     .sister-word-pill b {
       color: #3b2d71;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      margin-right: 2px;
-      font-size: 0.78rem;
-      animation: sisterLetterBlink 6s ease-in-out infinite;
+      margin-right: 1px;
+      font-size: 0.82rem;
     }
-    .sister-word-pill:nth-child(1), .sister-word-pill:nth-child(1) b { animation-delay: 0s; }
-    .sister-word-pill:nth-child(2), .sister-word-pill:nth-child(2) b { animation-delay: 1s; }
-    .sister-word-pill:nth-child(3), .sister-word-pill:nth-child(3) b { animation-delay: 2s; }
-    .sister-word-pill:nth-child(4), .sister-word-pill:nth-child(4) b { animation-delay: 3s; }
-    .sister-word-pill:nth-child(5), .sister-word-pill:nth-child(5) b { animation-delay: 4s; }
-    .sister-word-pill:nth-child(6), .sister-word-pill:nth-child(6) b { animation-delay: 5s; }
-    @keyframes sisterPillBlink {
-      0%, 100% {
-        opacity: 0.42;
-        transform: scale(0.97) translateY(0);
-        background: rgba(255, 255, 255, 0.65);
-        border-color: rgba(59, 45, 113, 0.14);
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        color: #475569;
-      }
-      5%, 14% {
-        opacity: 1;
-        transform: scale(1.06) translateY(-2px);
-        background: linear-gradient(135deg, #3b2d71, #6366f1);
-        border-color: #6366f1;
-        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.38);
-        color: #ffffff;
-      }
-      20% {
-        opacity: 0.42;
-        transform: scale(0.97) translateY(0);
-        background: rgba(255, 255, 255, 0.65);
-        border-color: rgba(59, 45, 113, 0.14);
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        color: #475569;
-      }
-    }
-    @keyframes sisterLetterBlink {
-      0%, 100% { color: #3b2d71; }
-      5%, 14% { color: #fef08a; }
-      20% { color: #3b2d71; }
+    .sister-word-pill:nth-child(1) { animation-delay: 0s; }
+    .sister-word-pill:nth-child(2) { animation-delay: 1.8s; }
+    .sister-word-pill:nth-child(3) { animation-delay: 3.6s; }
+    .sister-word-pill:nth-child(4) { animation-delay: 5.4s; }
+    .sister-word-pill:nth-child(5) { animation-delay: 7.2s; }
+    .sister-word-pill:nth-child(6) { animation-delay: 9.0s; }
+    @keyframes sisterPillCycle {
+      0% { opacity: 0; transform: translateY(6px); }
+      3% { opacity: 1; transform: translateY(0); }
+      13.5% { opacity: 1; transform: translateY(0); }
+      16.66% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 0; transform: translateY(-6px); }
     }
     .sister-word-pill:hover {
       animation-play-state: paused;
