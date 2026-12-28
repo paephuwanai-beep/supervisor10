@@ -2080,15 +2080,15 @@
       align-items: center;
       font-size: 0.72rem;
       font-weight: 600;
-      color: #334155;
-      background: rgba(255, 255, 255, 0.75);
+      color: #475569;
+      background: rgba(255, 255, 255, 0.65);
       border: 1px solid rgba(59, 45, 113, 0.14);
       padding: 2px 8px;
       border-radius: 50px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      opacity: 0;
-      transform: translateY(6px);
-      animation: sisterPillFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0.42;
+      transform: scale(0.97);
+      animation: sisterPillBlink 6s ease-in-out infinite;
     }
     .sister-word-pill b {
       color: #3b2d71;
@@ -2096,21 +2096,57 @@
       font-weight: 800;
       margin-right: 2px;
       font-size: 0.78rem;
+      animation: sisterLetterBlink 6s ease-in-out infinite;
     }
-    .sister-word-pill:nth-child(1) { animation-delay: 0.05s; }
-    .sister-word-pill:nth-child(2) { animation-delay: 0.14s; }
-    .sister-word-pill:nth-child(3) { animation-delay: 0.23s; }
-    .sister-word-pill:nth-child(4) { animation-delay: 0.32s; }
-    .sister-word-pill:nth-child(5) { animation-delay: 0.41s; }
-    .sister-word-pill:nth-child(6) { animation-delay: 0.50s; }
-    @keyframes sisterPillFadeIn {
-      to { opacity: 1; transform: translateY(0); }
+    .sister-word-pill:nth-child(1), .sister-word-pill:nth-child(1) b { animation-delay: 0s; }
+    .sister-word-pill:nth-child(2), .sister-word-pill:nth-child(2) b { animation-delay: 1s; }
+    .sister-word-pill:nth-child(3), .sister-word-pill:nth-child(3) b { animation-delay: 2s; }
+    .sister-word-pill:nth-child(4), .sister-word-pill:nth-child(4) b { animation-delay: 3s; }
+    .sister-word-pill:nth-child(5), .sister-word-pill:nth-child(5) b { animation-delay: 4s; }
+    .sister-word-pill:nth-child(6), .sister-word-pill:nth-child(6) b { animation-delay: 5s; }
+    @keyframes sisterPillBlink {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.97) translateY(0);
+        background: rgba(255, 255, 255, 0.65);
+        border-color: rgba(59, 45, 113, 0.14);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        color: #475569;
+      }
+      5%, 14% {
+        opacity: 1;
+        transform: scale(1.06) translateY(-2px);
+        background: linear-gradient(135deg, #3b2d71, #6366f1);
+        border-color: #6366f1;
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.38);
+        color: #ffffff;
+      }
+      20% {
+        opacity: 0.42;
+        transform: scale(0.97) translateY(0);
+        background: rgba(255, 255, 255, 0.65);
+        border-color: rgba(59, 45, 113, 0.14);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        color: #475569;
+      }
+    }
+    @keyframes sisterLetterBlink {
+      0%, 100% { color: #3b2d71; }
+      5%, 14% { color: #fef08a; }
+      20% { color: #3b2d71; }
     }
     .sister-word-pill:hover {
+      animation-play-state: paused;
+      opacity: 1;
       background: #ffffff;
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.04);
       border-color: #6366f1;
+      color: #1e293b;
       transition: all 0.2s ease;
+    }
+    .sister-word-pill:hover b {
+      animation-play-state: paused;
+      color: #3b2d71;
     }
 
   </style>
